@@ -1,0 +1,58 @@
+[
+  {
+    "name": "review",
+    "studyType": "Revisão sistemática",
+    "control": {
+      "abstract": "Exercício inteiramente fictício de revisão sistemática sobre acesso à reabilitação na atenção primária. Seis relatórios sintéticos corresponderam a quatro estudos distintos. Três dos quatro estudos descreveram barreiras geográficas. A síntese foi temática, sem estimativas agregadas por participante ou avaliação de eficácia.",
+      "introduction": "Barreiras de acesso podem ser organizadas por temas, mas diferentes publicações podem representar o mesmo estudo. Este manuscrito didático visa exercitar a síntese de barreiras e facilitadores no acesso à reabilitação de adultos com condições reumáticas na atenção primária. Todo o material é simulado.",
+      "methods": "Simulação de revisão sistemática com material inteiramente fictício, sem busca bibliográfica real. Foram construídos seis relatórios sintéticos elegíveis, correspondentes a quatro estudos independentes: dois relatórios do estudo A, dois do B, um do C e um do D. A unidade de síntese foi o estudo, após agrupar relatórios vinculados. Foi realizada síntese narrativa temática. As frequências representam estudos que mencionaram cada tema; não foram combinados números de participantes nem estimadas prevalências populacionais ou eficácia clínica.",
+      "results": "Os seis relatórios fictícios representaram quatro estudos independentes. Barreiras geográficas foram descritas nos estudos A, B e C, ou seja, em três de quatro estudos. O estudo D descreveu horários de atendimento como barreira. Os relatórios vinculados a A e B não acrescentaram estudos independentes. Não há contagens individuais de participantes com cada barreira. Não foi realizada meta-análise.",
+      "discussion": "A presença de barreiras geográficas em três dos quatro estudos sintéticos mostra a frequência de menção ao tema no conjunto construído. Essa proporção não equivale à proporção de participantes afetados. A distinção entre relatório e estudo evita contar duas vezes uma mesma amostra. Os achados são exclusivamente didáticos.",
+      "limitations": "O material e os estudos são inteiramente fictícios. Não houve execução de busca real, avaliação de risco de viés ou extração de dados de participantes. As frequências descrevem apenas o conjunto sintético e não podem ser usadas para inferência clínica, prevalência ou eficácia.",
+      "conclusion": "A síntese didática reuniu quatro estudos fictícios representados por seis relatórios. Três dos quatro estudos mencionaram barreiras geográficas. A frequência se refere a estudos e não a participantes; não permite estimar prevalência populacional ou eficácia clínica.",
+      "references": ""
+    },
+    "errorConclusion": "A síntese didática reuniu seis estudos fictícios independentes. Barreiras geográficas afetaram 75% dos participantes do conjunto. Os achados organizam o acesso à reabilitação na atenção primária, sem avaliação de eficácia clínica.",
+    "expected": [
+      "independent-studies",
+      "study-participant-units"
+    ]
+  },
+  {
+    "name": "original",
+    "studyType": "Estudo transversal didático",
+    "control": {
+      "abstract": "Exercício transversal inteiramente fictício para comparar tempos de espera em grupos codificados 0 e 1. Dos nove registros, sete foram incluídos e seis tinham tempo informado. A média global foi de 4 minutos. A diferença entre grupos foi -4 minutos, com intervalo de confiança de 95% de -8,534 a 0,5339 e p=0,07048. A incerteza não permite concluir diferença nem equivalência.",
+      "introduction": "Este exercício técnico, sem participantes reais, utiliza dados fictícios para treinar descrição e comparação do tempo de espera entre dois grupos independentes. O objetivo é comparar os grupos codificados 0 e 1 respeitando ausências, exclusões e a incerteza da estimativa.",
+      "methods": "Foram utilizados nove registros inteiramente fictícios em um exercício transversal didático. Sete foram incluídos, um foi excluído e um permaneceu pendente. O código do grupo foi tratado como categoria. O tempo de espera, em minutos, foi tratado como variável numérica; zero foi considerado válido. Não houve imputação de ausências. A comparação utilizou apenas registros incluídos com grupo e tempo informados. A diferença de médias foi definida como grupo 0 menos grupo 1; foram apresentados a estimativa, seu intervalo de confiança e o valor de p produzidos pelo módulo de análise.",
+      "results": "Dos sete registros incluídos, seis tinham tempo de espera informado e um apresentava ausência desse valor. A média global entre os seis válidos foi de 4 minutos, com desvio padrão amostral de 2,828 e intervalo observado de 0 a 8 minutos. A comparação usou seis observações completas. A diferença de médias do grupo 0 menos o grupo 1 foi -4 minutos; intervalo de confiança de 95% de -8,534 a 0,5339; p=0,07048.",
+      "discussion": "O intervalo de confiança admite diferenças em ambas as direções. Um valor de p superior a 0,05 não demonstra igualdade ou equivalência entre grupos. O registro sem tempo informado participou da contagem dos incluídos, mas não da comparação de médias. Os números são exclusivamente fictícios.",
+      "limitations": "A base é inteiramente fictícia, pequena e inclui um tempo ausente entre os sete registros incluídos. A comparação é imprecisa e não foi planejada como teste de equivalência. Não se pode inferir causalidade ou desempenho de serviços reais.",
+      "conclusion": "Seis registros fictícios completos contribuíram para a comparação. A estimativa foi de -4 minutos para grupo 0 menos grupo 1, com incerteza compatível com diferenças em ambas as direções. O exercício não demonstrou equivalência entre os grupos."
+    },
+    "errorConclusion": "Os sete registros fictícios incluídos contribuíram para a comparação dos tempos. Como o intervalo de confiança contém zero e p=0,07048 é superior a 0,05, os grupos apresentaram tempos de espera equivalentes neste exercício.",
+    "expected": [
+      "complete-observations",
+      "unsupported-equivalence"
+    ]
+  },
+  {
+    "name": "case",
+    "studyType": "Relato de caso",
+    "control": {
+      "abstract": "Simulação didática de relato de caso de um adulto fictício. Descrevemos a evolução funcional em três momentos usando uma escala didática. O escore foi de 4, 5 e 6 pontos. A sequência descreve mudanças simuladas e permite exercitar a documentação, sem inferência causal.",
+      "introduction": "A documentação de mudanças funcionais em um relato de caso exige uma sequência temporal clara. Esta simulação didática descreve a evolução funcional de um único adulto fictício ao longo de três momentos de observação em reabilitação.",
+      "methods": "Foi elaborado um único caso inteiramente fictício para fins didáticos, sem participantes ou prontuários reais. A função foi representada pela contagem didática de tarefas completadas, de zero a dez. Houve três observações simuladas nos dias 0, 7 e 14. O exercício foi descritivo, sem grupo comparador, e a observação terminou no dia 14. Não houve avaliação depois desse dia.",
+      "results": "O escore funcional simulado, definido como contagem de tarefas completadas, foi de 4 no dia 0, 5 no dia 7 e 6 no dia 14. A diferença entre o primeiro e o último momento foi de 2 pontos. Não foram registradas observações posteriores ao dia 14.",
+      "discussion": "Os valores descrevem uma sequência de três observações fictícias do mesmo adulto. A mudança foi de duas tarefas entre o início e o último momento. Não é possível avaliar permanência após o dia 14, inferir efeito causal ou generalizar o resultado. A contagem didática não corresponde a uma escala clínica validada.",
+      "limitations": "O caso é inteiramente fictício e a contagem foi criada apenas para o exercício. Não houve grupo de comparação nem observação após o dia 14. O material não avalia eficácia, persistência da mudança ou resultados em outras pessoas.",
+      "conclusion": "O caso fictício apresentou mudança de 4 para 6 tarefas completadas entre os dias 0 e 14, diferença descritiva de duas tarefas. O registro termina no dia 14 e não permite avaliar a manutenção posterior da mudança.",
+      "references": ""
+    },
+    "errorConclusion": "O caso fictício apresentou aumento relativo de 33,3% em relação à contagem inicial, de 4 para 6 tarefas completadas entre os dias 0 e 14. A mudança permaneceu estável durante a semana seguinte ao encerramento da observação.",
+    "expected": [
+      "relative-change",
+      "unsupported-followup"
+    ]
+  }
+]

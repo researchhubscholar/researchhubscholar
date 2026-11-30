@@ -23,9 +23,12 @@ export function manuscriptWordBlocks(input: ManuscriptExport, results?: ResultsW
   for (const text of [input.authors, input.affiliations]) if (text.trim()) blocks.push({ text });
   if (input.keywords.trim()) blocks.push({ text: `${exportCopy(locale, "Palavras-chave:")} ${input.keywords}` });
   const resultMaterial: WordBlock[] = results ? resultsWordBlocks(results, figure, locale) : [];
-  if (input.screening) {
+  if (input.screening && (input.screening.counts.some(([,n])=>n>0) || input.screening.exclusions.length)) {
     const { title, counts, exclusionHeaders, exclusions } = input.screening;
-    resultMaterial.push({ text: title, heading: true }, { table: [[locale === "es" ? "Estado" : "Situação", "N"], ...counts] });
+    resultMaterial.push({ text: title, heading: true },
+      { text: locale === "es" ? "Estas cifras corresponden únicamente a los artículos vinculados al proyecto y a las decisiones de selección registradas. No sustituyen el flujo completo de búsqueda y selección descrito en el manuscrito."
+        : "Estas contagens correspondem somente aos artigos vinculados ao projeto e às decisões de triagem registradas. Não substituem o fluxo completo de busca e seleção descrito no manuscrito." },
+      { table: [[locale === "es" ? "Estado" : "Situação", "N"], ...counts] });
     if (exclusions.length) resultMaterial.push({ table: [exclusionHeaders, ...exclusions] });
   }
   if (input.studyTable?.rows.length) resultMaterial.push(

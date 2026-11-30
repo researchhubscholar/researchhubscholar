@@ -11,6 +11,13 @@ import { collectionDataset, type ClinicalCollection } from "./collection";
 export function selectionCounts(collection: ClinicalCollection) {
   return { total: collection.records.length, included: collection.records.filter(r => r.status === "included").length, excluded: collection.records.filter(r => r.status === "excluded").length, pending: collection.records.filter(r => r.status === "pending").length };
 }
+export function collectionSelectionFlow(collection: ClinicalCollection,locale:Locale="pt-BR") {
+  const counts=selectionCounts(collection),es=locale==="es";
+  return [{label:es?"Registros recopilados":"Registros cadastrados",count:counts.total},
+    {label:es?"Pendientes de revisión":"Pendentes de conferência",count:counts.pending},
+    {label:es?"Excluidos":"Excluídos",count:counts.excluded},
+    {label:es?"Incluidos en la recopilación":"Incluídos na coleta",count:counts.included}];
+}
 export function profileRows(collection: ClinicalCollection, locale:Locale="pt-BR"): (string | number)[][] {
 const copy=(source:string)=>statCopy(locale,source);
 const format=(value:number|null)=>value===null?"—":value.toLocaleString(intlLocale(locale),{maximumFractionDigits:2});
@@ -30,7 +37,7 @@ const format=(value:number|null)=>value===null?"—":value.toLocaleString(intlLo
   return rows;
 }
 export function syncCollection(workspace: ResultsWorkspace, collection: ClinicalCollection): ResultsWorkspace {
-  const dataset = collectionDataset(collection), counts = selectionCounts(collection);
+  const dataset = collectionDataset(collection);
   const column = dataset.columns.includes(workspace.figure.column) ? workspace.figure.column : dataset.columns[0] || "";
   const kind = collection.fields.find(field => field.label === column)?.kind === "number" ? workspace.figure.kind : "bar";
   const sameData = JSON.stringify(dataset) === JSON.stringify(workspace.dataset);
@@ -40,7 +47,7 @@ export function syncCollection(workspace: ResultsWorkspace, collection: Clinical
   const adjusted = validAdjusted(workspace.adjusted, collection) ? { ...workspace.adjusted, confirmed: sameData && sameParticipants && JSON.stringify(workspace.collection?.fields) === JSON.stringify(collection.fields) ? workspace.adjusted.confirmed : false } : undefined;
   return { ...workspace, collection, comparison, adjusted, repeated: workspace.repeated ? { ...workspace.repeated, confirmed: sameData && sameParticipants ? workspace.repeated.confirmed : false } : undefined, paired: workspace.paired ? { ...workspace.paired, confirmed: sameData && sameParticipants ? workspace.paired.confirmed : false } : undefined, dataset, analysis: sameData ? workspace.analysis : undefined,
     figure: { ...workspace.figure, column, kind },
-    flow: [{ label: "Prontuários registrados", count: counts.total }, { label: "Pendentes de conferência", count: counts.pending }, { label: "Excluídos", count: counts.excluded }, { label: "Incluídos na análise", count: counts.included }] };
+    flow: collectionSelectionFlow(collection) };
 }
 export function collectionWorkbook(collection: ClinicalCollection, comparison?: ResultsWorkspace["comparison"], followup?: ResultsWorkspace["followup"], paired?: ResultsWorkspace["paired"], repeated?: ResultsWorkspace["repeated"], adjusted?: ResultsWorkspace["adjusted"], locale:Locale="pt-BR") {
 const copy=(source:string)=>statCopy(locale,source);

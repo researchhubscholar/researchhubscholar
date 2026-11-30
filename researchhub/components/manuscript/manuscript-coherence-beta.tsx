@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { AIRequestError, postAI, readAIUsage, type AIUsage } from "@/lib/ai/client-request";
 import { isAssistantOutput } from "@/lib/ai/assist";
-import type { AuditFinding, ManuscriptAudit, ManuscriptAuditSection } from "@/lib/ai/manuscript-coherence";
+import type { AuditFinding, AuditRejection, ManuscriptAudit, ManuscriptAuditSection } from "@/lib/ai/manuscript-coherence";
 import type { ManuscriptReadiness } from "@/lib/ai/manuscript-readiness";
 
 const names:Record<string,string>={
@@ -23,7 +23,7 @@ const kinds:Record<AuditFinding["level"],{text:string;klass:string}>={
 };
 const ordered:AuditFinding["level"][]=["critical","review","improve"];
 type Preparation={missing:string[];provisional:string[];analyzed:number;truncated?:string[];focus?:string|null};
-type SavedReport={audit:ManuscriptAudit;preparation:Preparation;operationId:string;usage:AIUsage|null;signature:string;rejected:number};
+type SavedReport={audit:ManuscriptAudit;preparation:Preparation;operationId:string;usage:AIUsage|null;signature:string;rejected:number;rejections:AuditRejection[]};
 
 export default function ManuscriptCoherenceBeta({
   projectId,dirty,saving,signature,onNavigate,readiness
@@ -60,7 +60,7 @@ export default function ManuscriptCoherenceBeta({
     const before=signature;
     try {
       const {data}=await postAI<{output:unknown;operationId?:string;usage?:unknown;mode?:string;
-        auditPreparation?:Preparation;auditRejected?:number}>("/api/ai/assist",{
+        auditPreparation?:Preparation;auditRejected?:number;auditRejections?:AuditRejection[]}>("/api/ai/assist",{
           feature:"writing",projectId,context:{task:"coherence_review",language:locale,focus:focus==="all"?null:focus}
         });
       if(data.mode==="simulation")throw new Error("O relatório científico requer uma licença de IA ativa.");
@@ -78,7 +78,7 @@ export default function ManuscriptCoherenceBeta({
       }
       setReport({audit:parsed,preparation:data.auditPreparation,
         operationId:data.operationId||"",usage:readAIUsage(data.usage),signature:before,
-        rejected:Math.max(0,data.auditRejected||0)});
+        rejected:Math.max(0,data.auditRejected||0),rejections:data.auditRejections||[]});
       setStatus({});setFilter("all");setNotice("");setRegenerateArmed(false);
     }catch(cause){
       if(cause instanceof AIRequestError)setErrorOperation(cause.operationId);
@@ -251,7 +251,17 @@ export default function ManuscriptCoherenceBeta({
             </p>}
           </div>}
         {report.rejected>0&&<div role="status" className="rounded-card border border-amber-200 bg-amber-50 p-3">
-          <p className="text-sm text-amber-950"><strong>{report.rejected} alerta(s) descartado(s)</strong> porque não passaram pela conferência de trechos ou eram repetidos. Não foram mostrados como fatos científicos.</p>
+          <p className="text-sm text-amber-950"><strong>{report.rejected} {es?"propuestas no incorporadas":"propostas não incorporadas"}</strong>. {es?"Revisa los motivos; no se presentan como hechos científicos.":"Confira os motivos; elas não são apresentadas como fatos científicos."}</p>
+          {report.rejections.length>0&&<details className="mt-2 text-xs text-amber-950">
+            <summary className="cursor-pointer">{es?"Ver motivos":"Ver motivos"}</summary>
+            <ul className="mt-2 space-y-2">{report.rejections.map((item,i)=><li key={i}>
+              <span>{es?"Propuesta de la IA, no confirmada":"Proposta da IA, não confirmada"}: {item.title||"—"}. </span>
+              {item.reason==="duplicate"?(es?"Repetida o ya cubierta por una comprobación verificada.":"Repetida ou já coberta por uma conferência verificada."):
+                item.reason==="contradicted"?(es?"La información señalada como ausente ya aparece en el resumen.":"A informação apontada como ausente já aparece no resumo."):
+                  item.reason==="limit"?(es?"Supera el límite de hallazgos de este informe.":"Excede o limite de apontamentos deste relatório."):
+                    (es?"El pasaje, el campo o el formato no pudo verificarse.":"O trecho, o campo ou o formato não pôde ser verificado.")}
+            </li>)}</ul>
+          </details>}
         </div>}
         {!report.audit.findings.length&&<p className="text-sm bg-paper rounded-card p-4">
           {report.rejected>0

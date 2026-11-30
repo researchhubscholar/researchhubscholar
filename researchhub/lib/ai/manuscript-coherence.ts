@@ -1,4 +1,5 @@
 import type { JSONSchema7 } from "ai";
+import { deterministicAuditChecks, duplicatesAuditCheck, falselyMissingSimulation } from "./manuscript-consistency-checks";
 
 export const manuscriptAuditSections = [
   "abstract","introduction","methods","results","discussion","limitations","conclusion"
@@ -29,6 +30,41 @@ export type AuditFinding = {
   evidence: AuditEvidence[];
 };
 export type ManuscriptAudit = {overview:string;findings:AuditFinding[]};
+
+export type AuditRejection = {title:string;reason:"evidence"|"duplicate"|"contradicted"|"limit"};
+export function manuscriptAuditEvidenceIndex(source:AuditSource): (AuditEvidence & {id:string})[] {
+  const entries:(AuditEvidence & {id:string})[]=[];
+  const add=(origin:AuditEvidence["origin"],field:string,value:string)=>{
+    for(const part of value.split("[EXCERPT OMITTED]")) {
+      let remaining=part.trim();
+      while(remaining.length) {
+        let end=Math.min(220,remaining.length);
+        if(end<remaining.length) {
+          const space=remaining.lastIndexOf(" ",end);
+          if(space>100)end=space;
+        }
+        const quote=remaining.slice(0,end).trim();
+        if(quote.length>=15)entries.push({id:"E"+(entries.length+1),origin,field,quote});
+        remaining=remaining.slice(end).trim();
+      }
+    }
+  };
+  for(const field of manuscriptAuditProtocolFields)add("project",field,source.project[field]);
+  for(const field of manuscriptAuditSections)add("section",field,source.sections[field]);
+  return entries;
+}
+
+/** The indexed passages replace duplicated section text in the prompt. IDs are
+ * resolved back to literal, server-owned passages before any finding is used. */
+export function manuscriptAuditPromptContext(context:unknown,language:string):unknown {
+  const input=context as {source?:AuditSource}|null;
+  if(!input?.source?.sections||!input.source.project||
+    !manuscriptAuditSections.every(k=>typeof input.source?.sections[k]==="string"))return context;
+  return {...input,source:{focus:input.source.focus,
+    truncatedSections:input.source.truncatedSections},
+    evidenceIndex:manuscriptAuditEvidenceIndex(input.source),
+    checkedDiscrepancies:deterministicAuditChecks(input.source,language).map(check=>check.finding)};
+}
 
 const limitText=(value:unknown,limit:number)=>typeof value==="string"?value.trim().slice(0,limit):"";
 /** Balanced, bounded sampling of long sections. Never claim full coverage.
@@ -151,9 +187,10 @@ export type ValidatedAuditReview = {
   audit: ManuscriptAudit;
   rejected: number;
   received: number;
+  rejections: AuditRejection[];
 };
 export function reviewManuscriptAuditContent(
-  json:string,source:AuditSource
+  json:string,source:AuditSource,language="pt-BR"
 ):ValidatedAuditReview {
   let raw:unknown;
   try { raw=JSON.parse(json); } catch {
@@ -165,29 +202,50 @@ export function reviewManuscriptAuditContent(
     !Array.isArray(data.findings) || data.findings.length>10){
     throw new Error("O relatório gerado não corresponde ao formato esperado.");
   }
-  const accepted:AuditFinding[]=[];
+  const checks=deterministicAuditChecks(source,language);
+  const accepted:AuditFinding[]=checks.map(check=>validateManuscriptAuditContent(
+    JSON.stringify({overview:"Verificação textual e aritmética com trechos registrados.",findings:[check.finding]}),source
+  ).findings[0]);
+  const index=manuscriptAuditEvidenceIndex(source);
   const seen=new Set<string>();
-  let rejected=0;
+  const rejections:AuditRejection[]=[];
+  const reject=(finding:AuditFinding,reason:AuditRejection["reason"])=>rejections.push({
+    title:typeof finding?.title==="string"?finding.title.slice(0,120):"",reason
+  });
   for(const finding of data.findings){
     try{
+      const resolved={...finding,evidence:Array.isArray(finding?.evidence)?finding.evidence.map(q=>{
+        const anchor=typeof q?.quote==="string"&&/^E\d+$/.test(q.quote)?index.find(e=>e.id===q.quote):null;
+        return anchor&&anchor.origin===q.origin&&anchor.field===q.field?{origin:q.origin,field:q.field,quote:anchor.quote}:q;
+      }):finding?.evidence};
       const validated=validateManuscriptAuditContent(
-        JSON.stringify({overview:data.overview,findings:[finding]}),source
+        JSON.stringify({overview:data.overview,findings:[resolved]}),source
       ).findings[0];
-      // Duplicate findings with the same underlying passages offer no new value.
-      const key=validated.evidence.map(e=>e.origin+":"+e.field+":"+e.quote.toLowerCase())
+      if(falselyMissingSimulation(validated,source)){reject(finding,"contradicted");continue;}
+      if(checks.some(check=>duplicatesAuditCheck(validated,check))){reject(finding,"duplicate");continue;}
+      // Different errors can share the same paragraphs. Passage identity alone
+      // must never discard a second discrepancy.
+      const key=validated.title.toLowerCase()+"|"+validated.evidence.map(e=>e.origin+":"+e.field+":"+e.quote.toLowerCase())
         .sort().join("|");
-      if(seen.has(key)){rejected++;continue;}
+      if(seen.has(key)){reject(finding,"duplicate");continue;}
       seen.add(key);
       // "Important" requires an observable cross-field discrepancy.
       // One well-formed quotation alone is not proof of inconsistency.
       const distinct=new Set(validated.evidence.map(q=>q.origin+":"+q.field));
       const calibrated=validated.level==="critical" && distinct.size<2
         ? {...validated,level:"review" as const} : validated;
-      if(accepted.length<5)accepted.push(calibrated);
-      else rejected++;
-    }catch{rejected++;}
+      if(accepted.length<10)accepted.push(calibrated);
+      else reject(finding,"limit");
+    }catch{reject(finding,"evidence");}
   }
-  return {audit:{overview:data.overview.trim(),findings:accepted},rejected,received:data.findings.length};
+  accepted.sort((a,b)=>["critical","review","improve"].indexOf(a.level)-["critical","review","improve"].indexOf(b.level));
+  // Do not retain an unverified overview claiming an issue that was discarded.
+  const overview=rejections.length||checks.length
+    ?language==="es"?`Se presentan ${accepted.length} hallazgos con pasajes verificables. Revisa cada hallazgo; el informe no certifica la validez científica.`
+      :language==="en"?`${accepted.length} findings with verifiable passages are presented. Review each finding; this report does not certify scientific validity.`
+      :`Foram apresentados ${accepted.length} apontamentos com trechos verificáveis. Confira cada apontamento; o relatório não certifica a validade científica.`
+    :data.overview.trim();
+  return {audit:{overview,findings:accepted},rejected:rejections.length,received:data.findings.length,rejections};
 }
 
 export function manuscriptAuditPreparation(source:AuditSource):{

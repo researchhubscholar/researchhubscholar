@@ -166,7 +166,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
   stateRef.current = { title, subtitle, authors, affiliations, keywords, articleType, targetJournal, citationStyle, citationIds, status, sections, manuscriptId };
 
   const totalWords = useMemo(() => sections.reduce((sum, section) => sum + wordCount(section.content), 0), [sections]);
-  const completed = sections.filter(section => wordCount(section.content) >= (section.section_key === "abstract" ? 80 : 40)).length;
+  const completed = sections.filter(section => section.content.trim().length > 0).length;
   const progress = Math.round(completed / sections.length * 100);
 
   useEffect(() => {
@@ -432,7 +432,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
     [Boolean(authors.trim()), "Autores informados"],
     [Boolean(affiliations.trim()), "Afiliações informadas"],
     [keywords.split(",").filter(value => value.trim()).length >= 3, "Ao menos três palavras-chave"],
-    [wordCount(sections.find(section => section.section_key === "abstract")?.content || "") >= 80, "Resumo iniciado"],
+    [Boolean(sections.find(section => section.section_key === "abstract")?.content.trim()), "Resumo iniciado"],
     [sections.filter(section => !["abstract", "references"].includes(section.section_key)).every(section => section.content.trim()), "Seções principais preenchidas"],
     [citationIds.length > 0, "Referências citadas no texto"],
   ] as const;

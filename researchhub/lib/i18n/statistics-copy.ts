@@ -2,6 +2,7 @@ import type { Locale } from "./locale";
 import { formatNumber } from "./format";
 // Only static product text/templates. Values are inserted literally, never translated.
 const spanish:Record<string,string> = {
+  "{0} valores válidos · {1} ausentes · base: {2} registros · frequência absoluta": "{0} valores válidos · {1} ausentes · base: {2} registros · frecuencia absoluta",
   "categórica": "categórica",
   "numérica": "numérica",
   "Valor": "Valor",

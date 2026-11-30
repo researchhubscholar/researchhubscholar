@@ -7,7 +7,7 @@ import { pairedData, pairedTest, pairedResultRows, pairedNarrative, pairedNote }
 import { followupNote, followupProfile, followupSummary, validFollowup } from "../clinical/followup";
 import { comparisonData, comparisonNarrative } from "../clinical/comparison";
 import { assertAnalysisKinds } from "../clinical/collection";
-import { profileRows, selectionCounts } from "../clinical/summary";
+import { profileRows, selectionCounts, collectionSelectionFlow } from "../clinical/summary";
 import { describe, type ResultsWorkspace } from "./data";
 import { analyze, analysisRows, analysisTable } from "./inference";
 import type { WordBlock } from "../exports/ooxml";
@@ -51,7 +51,7 @@ const format=(value:unknown)=>typeof value==="number"?value.toLocaleString(intlL
       blocks.push({ text: copy("Comparação entre grupos"), heading: true }, { table: comparison.rows }, { text: comparison.note });
       if (workspace.comparison.analysis) {
         const result = analyze(comparison.dataset, workspace.comparison.analysis);
-        blocks.push({ text: copy("Análise da comparação selecionada"), heading: true }, { table: [["Medida", "Valor"], ...analysisRows(result,locale).map(row => row.map(format))] }, { text: copy("Texto sugerido para revisão"), heading: true }, { text: comparisonNarrative(result,locale) });
+        blocks.push({ text: copy("Análise da comparação selecionada"), heading: true }, { table: [["Medida", "Valor"], ...analysisRows(result,locale).filter(row=>row[0]!=="Motor").map(row => row.map(format))] }, { text: copy("Texto sugerido para revisão"), heading: true }, { text: comparisonNarrative(result,locale) });
       }
     } catch (error) { blocks.push({ text: statText(locale,"Comparação: {0}",error instanceof Error ? copy(error.message) : copy("revise os grupos.")) }); }
   }
@@ -89,7 +89,7 @@ const format=(value:unknown)=>typeof value==="number"?value.toLocaleString(intlL
     try {
       assertAnalysisKinds(workspace.collection ? Object.fromEntries(workspace.collection.fields.map(field => [field.label, field.kind])) : undefined, workspace.analysis);
       const result = analyze(workspace.dataset, workspace.analysis);
-      blocks.push({ text: copy("Análise estatística"), heading: true }, { table: [["Medida", "Valor"], ...analysisRows(result,locale).map(row => row.map(format))] });
+      blocks.push({ text: copy("Análise estatística"), heading: true }, { table: [["Medida", "Valor"], ...analysisRows(result,locale).filter(row=>row[0]!=="Motor").map(row => row.map(format))] });
       if (result.table) blocks.push({ text: workspace.analysis.kind === "chi2" ? copy("Tabela de contingência") : copy("Resumo por grupo"), heading: true }, { table: analysisTable(result,locale)!.map(row => row.map(format)) });
       blocks.push({ text: copy("Análise exploratória sem correção para comparações múltiplas. O valor de p não mede importância clínica. Revise os pressupostos e a interpretação com o orientador.") });
     } catch (error) {
@@ -98,7 +98,8 @@ const format=(value:unknown)=>typeof value==="number"?value.toLocaleString(intlL
   }
   if (workspace.notes.trim()) blocks.push({ text: copy("Notas de interpretação"), heading: true }, { text: workspace.notes });
   // Do not present the empty default stages as actual selection results.
-  if (workspace.flow.some(step => step.count > 0)) blocks.push({ text: copy("Fluxo de seleção"), heading: true },
-    { table: [["Etapa", "N"], ...workspace.flow.map(step => [step.label, step.count])] });
+  const selection=workspace.collection?collectionSelectionFlow(workspace.collection,locale):workspace.flow;
+  if (selection.some(step => step.count > 0)) blocks.push({ text: copy("Fluxo de seleção"), heading: true },
+    { table: [[copy("Etapa"), "N"], ...selection.map(step => [step.label, step.count])] });
   return blocks;
 }
