@@ -1,0 +1,40 @@
+name: Six-plan visual concept (isolated Preview)
+on:
+  push:
+    branches:
+      - preview/seis-planos-conceito-20261130
+    paths:
+      - researchhub/app/planos-conceito/**
+      - researchhub/tests/plan-showcase.cjs
+      - .github/workflows/plan-showcase-preview.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  concept:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: researchhub
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: placeholder-build-key
+      NEXT_PUBLIC_SITE_URL: https://researchhubscholar.vercel.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: researchhub/package-lock.json
+      - run: npm ci
+      - name: Isolated visual regression
+        run: node tests/plan-showcase.cjs
+      - name: Lint concept only
+        run: npx eslint app/planos-conceito --max-warnings=0
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build
