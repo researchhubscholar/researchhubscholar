@@ -54,6 +54,15 @@ assert.deepEqual(schema.properties.recommendations.items.properties.targetField.
 assert.equal(schema.properties.recommendations.items.additionalProperties,false);
 assert.equal(schema.properties.recommendations.maxItems,5);
 assert(!isAssistantOutput({title:'T',summary:'S',caution:'C',warnings:[],recommendations:[{label:'x',content:'x',rationale:'x',source:'x',targetField:'finding',confidence:'média'}]}));
+const {completeAIIdeasDraft} = require('../lib/ai/ideas.ts');
+const draftProposal={title:'Revisão narrativa de hipertensão',question:'Quais desfechos foram reportados?',objective:'Sintetizar os desfechos reportados',studyType:'Revisão narrativa',population:'Adultos descritos nas publicações',outcome:'Desfechos publicados a conferir',hypothesis:'Não se aplica hipótese causal própria',eligibility:'Inclusão: publicações pertinentes. Exclusão: editoriais.',methods:'Síntese narrativa da literatura publicada',analysis:'Organizar resultados sem metanálise',variables:'Desfechos e duração do acompanhamento',radar:'hypertension AND SPRINT'};
+const draft={proposals:[draftProposal,draftProposal,draftProposal],caution:'Confirmar todas as decisões com o orientador.'};
+const specificContext={interest:'Revisão narrativa sobre SPRINT',workType:'review',access:'literature'};
+for(const [language,word] of [['pt-BR','a avaliar'],['es','por evaluar'],['en','remain to be assessed']]){
+ const output=completeAIIdeasDraft(draft,[{ethics:'Uma decisão não confirmada da proposta-base'}],specificContext,language);
+ const p=output.proposals[0];assert.notEqual(p.limitations,draftProposal.eligibility);assert.notEqual(p.resources,draftProposal.methods);
+ assert(p.limitations.includes(word));assert(!p.unresolved.includes(draftProposal.eligibility));assert(!p.ethics.includes('proposta-base'));
+}
 (async()=>{
  const queue=createSerialSave();let revision=0,release,active=0,maxActive=0;
  const gate = new Promise(resolve=>{release=resolve;});

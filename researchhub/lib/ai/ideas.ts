@@ -143,18 +143,38 @@ export function isAIIdeasDraft(value: unknown): value is AIIdeasDraft {
       && draftFields.every(field => typeof (proposal as Record<string, unknown>)[field] === "string" && String((proposal as Record<string, unknown>)[field]).trim().length >= 8));
 }
 
-function languageNeutralDesignSupport(proposal: AIIdeaDraftProposal): Partial<AIProposal> {
-  return {
-    justification: proposal.objective,
-    feasibility: proposal.methods,
-    limitations: proposal.eligibility,
-    resources: proposal.methods,
-    difficulty: proposal.eligibility,
-    steps: proposal.methods,
-    refinements: [proposal.question, proposal.outcome],
-    unresolved: [proposal.eligibility ?? proposal.population, proposal.variables],
-    plan: [proposal.methods, proposal.analysis],
+function languageNeutralDesignSupport(proposal: AIIdeaDraftProposal, language: OutputLanguage): Partial<AIProposal> {
+  // The compact generation did not produce these fields. Do not relabel methods
+  // as resources or eligibility criteria as limitations/confirmed decisions.
+  const copy = language === "es" ? {
+    justification: "Justificación específica pendiente: desarrollar con apoyo bibliográfico.",
+    feasibility: "Viabilidad por confirmar: revisar plazo, acceso y recursos para este recorte.",
+    limitations: "Limitaciones específicas por evaluar; los criterios de elegibilidad no son una evaluación de limitaciones.",
+    resources: "Recursos por detallar: confirmar fuentes, acceso y apoyo metodológico.",
+    difficulty: "Dificultades de ejecución por evaluar con el orientador.",
+    steps: "Revisar el protocolo y confirmar la viabilidad antes de iniciar la ejecución.",
+    ethics: "Confirmar las exigencias éticas institucionales aplicables al diseño. No se ha informado aprobación ni dispensa.",
+    unresolved: ["Confirmar el alcance y los criterios con el orientador.", "Detallar recursos y requisitos éticos antes de ejecutar."],
+  } : language === "en" ? {
+    justification: "Specific rationale pending: develop it using the relevant literature.",
+    feasibility: "Feasibility to confirm: review the timeline, access and resources for this scope.",
+    limitations: "Specific limitations remain to be assessed; eligibility criteria are not a limitations assessment.",
+    resources: "Resources remain to be detailed: confirm sources, access and methodological support.",
+    difficulty: "Execution difficulties remain to be assessed with the supervisor.",
+    steps: "Review the protocol and confirm feasibility before starting the work.",
+    ethics: "Confirm the institutional ethics requirements applicable to the design. No approval or exemption has been reported.",
+    unresolved: ["Confirm the scope and criteria with the supervisor.", "Detail resources and ethics requirements before starting the work."],
+  } : {
+    justification: "Justificativa específica pendente: desenvolver com apoio bibliográfico.",
+    feasibility: "Viabilidade a confirmar: revisar prazo, acesso e recursos para este recorte.",
+    limitations: "Limitações específicas a avaliar; os critérios de elegibilidade não são uma avaliação de limitações.",
+    resources: "Recursos a detalhar: confirmar fontes, acesso e apoio metodológico.",
+    difficulty: "Dificuldades de execução a avaliar com o orientador.",
+    steps: "Revisar o protocolo e confirmar a viabilidade antes de iniciar a execução.",
+    ethics: "Confirmar as exigências éticas institucionais aplicáveis ao desenho. Não foi informada aprovação nem dispensa.",
+    unresolved: ["Confirmar o recorte e os critérios com o orientador.", "Detalhar recursos e requisitos éticos antes da execução."],
   };
+  return { ...copy, refinements: [proposal.question, proposal.outcome], plan: [proposal.methods, proposal.analysis] };
 }
 
 const researchObjectiveVerb = /^(avaliar|analisar|comparar|descrever|estimar|identificar|investigar|examinar|verificar|sintetizar|determinar|explorar|mapear|caracterizar|quantificar|documentar|catalogar|classificar|mensurar|evaluar|analizar|describir|cartografiar|comparar|sintetizar|assess|evaluate|analyze|analyse|compare|describe|estimate|identify|investigate|examine|verify|synthesize|synthesise|determine|explore|map|characterize|characterise|quantify|document|catalogue|catalog|classify|measure)\b/i;
@@ -172,12 +192,12 @@ export function normalizeResearchObjective(objective: string) {
   return verbs[noun] + " " + articles[article] + nominal[3];
 }
 
-export function completeAIIdeasDraft(draft: AIIdeasDraft, current: Idea[], context?: Context): AIIdeasOutput {
+export function completeAIIdeasDraft(draft: AIIdeasDraft, current: Idea[], context?: Context, language: OutputLanguage = "pt-BR"): AIIdeasOutput {
   if (!current.length) throw new Error("Não há propostas-base para completar a geração.");
   const proposals = draft.proposals.map((proposal, index): AIProposal => {
     const base = current[index] || current[0];
     const specific = context && requestedIdeaDesign(context);
-    const guidance = specific ? languageNeutralDesignSupport(proposal) : {};
+    const guidance = specific ? languageNeutralDesignSupport(proposal, language) : {};
     return {
       ...proposal,
       objective: normalizeResearchObjective(proposal.objective),

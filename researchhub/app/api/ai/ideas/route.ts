@@ -147,7 +147,7 @@ export async function POST(request: Request) {
     }
 
     const generation = await generateStructured(aiIdeasDraftJsonSchema, automaticIdeasPrompt(input.context, input.language), 4_300, isAIIdeasDraft, value => { metering = providerMetering(value) || metering; });
-    const output: AIIdeasOutput = completeAIIdeasDraft(generation.output, input.ideas, input.context);
+    const output: AIIdeasOutput = completeAIIdeasDraft(generation.output, input.ideas, input.context, input.language);
     if (!Array.isArray(output.proposals) || output.proposals.length !== 3) throw new Error("A IA não retornou as três propostas esperadas.");
     for (const proposal of output.proposals) {
       if (!matchesRequestedIdeaFormat(proposal.studyType, input.context.workType) || !matchesRequestedIdeaDesign(proposal.studyType, input.context)) throw new Error("A IA não respeitou o formato de pesquisa solicitado. Tente novamente.");
