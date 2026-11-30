@@ -23,7 +23,7 @@ import { ideaTranslationSource, validateIdeaTranslation } from "@/lib/ideas/tran
 import type { OutputLanguage } from "@/lib/ai/language";
 import { historyError, type SavedIdea } from "@/lib/ideas/history";
 import { type Context, type Idea, generate, resolveIdeaWorkType, ideaBrief, initial, referenceSignature } from "@/lib/ideas/generate";
-import { transferKey } from "@/lib/ideas/transfer";
+import { splitEligibility, transferKey } from "@/lib/ideas/transfer";
 import { ideaRadarQuery } from "@/lib/ideas/radar";
 import { useLibrary } from "@/lib/literature/use-library";
 import { supabaseBrowser } from "@/lib/supabase/browser";
@@ -325,7 +325,7 @@ export default function IdeasPage() {
       const token = crypto.randomUUID();
       const tracked = ideaOrigins[idea.id];
       const sourceKey = savedVersion ? `idea-version:${savedVersion.id}` : tracked?.sourceKey || `idea:${proposalFingerprint(idea)}`;
-      sessionStorage.setItem(transferKey(library.userId, token), JSON.stringify({ ownerId: library.userId, draft: { theme: idea.title, question: idea.question, objective: idea.objective, studyType: idea.studyType, population: idea.population, outcome: idea.outcome, hypothesis: idea.hypothesis || "", inclusion: idea.eligibility || "", exclusion: "", variables: idea.variables, methods: idea.methods, analysis: idea.analysis, ethics: idea.ethics || "", manuscript: ideaBrief(idea) }, referenceIds: idea.references.map(reference => reference.id), origin: { sourceType: "idea", sourceKey, ideaVersionId: savedVersion?.id, seriesId: savedVersion?.series_id || series.current[idea.id], generationId: tracked?.generationId, language: language || tracked?.language, radarQuery: ideaRadarQuery(idea.radar) } }));
+      sessionStorage.setItem(transferKey(library.userId, token), JSON.stringify({ ownerId: library.userId, draft: { theme: idea.title, question: idea.question, objective: idea.objective, studyType: idea.studyType, population: idea.population, outcome: idea.outcome, hypothesis: idea.hypothesis || "", ...splitEligibility(idea.eligibility || ""), variables: idea.variables, methods: idea.methods, analysis: idea.analysis, ethics: idea.ethics || "", manuscript: ideaBrief(idea) }, referenceIds: idea.references.map(reference => reference.id), origin: { sourceType: "idea", sourceKey, ideaVersionId: savedVersion?.id, seriesId: savedVersion?.series_id || series.current[idea.id], generationId: tracked?.generationId, language: language || tracked?.language, radarQuery: ideaRadarQuery(idea.radar) } }));
       router.push(`/meu-trabalho?origem=ideias&proposta=${encodeURIComponent(token)}`);
     } catch { setMessage("Não foi possível preparar a proposta. Tente novamente."); }
   }

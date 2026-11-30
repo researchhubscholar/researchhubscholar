@@ -509,8 +509,8 @@ function DiscoverContent() {
                 <h2 className="font-display text-3xl mt-2"><InterfaceText message="screen.0c43239822f7" /></h2>
                 <p className="text-sm text-ink-soft mt-2"><InterfaceText message="screen.9883a14966c8" /></p>
               </div>
-              <Link href="/biblioteca" className="border border-line px-4 py-2.5 rounded-card text-sm font-medium hover:border-teal hover:text-teal">
-                <InterfaceText message="screen.dc1e3cdad359" />{savedArticles.length})
+              <Link href={projectId ? `/biblioteca?projeto=${encodeURIComponent(projectId)}` : "/biblioteca"} className="border border-line px-4 py-2.5 rounded-card text-sm font-medium hover:border-teal hover:text-teal">
+                <InterfaceText message="screen.dc1e3cdad359" />{projectId ? savedArticles.filter(article => article.projectIds.includes(projectId)).length : savedArticles.length})
               </Link>
             </div>
 

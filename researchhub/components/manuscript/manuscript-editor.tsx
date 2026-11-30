@@ -1,10 +1,12 @@
 "use client";
+import { createSerialSave } from "@/lib/projects/serial-save";
+import { authorDateCitation, formatManuscriptCitations } from "@/lib/projects/manuscript-citations";
 import { EvidenceHandoffReview } from "@/components/library/evidence-handoff-review";
 import { insertReviewedEvidence } from "@/lib/projects/manuscript-evidence";
 import type { ProjectEvidenceDraft } from "@/lib/literature/project-evidence-handoff";
 import MethodReview from "@/components/research/method-review";
 import { manuscriptReview } from "@/lib/research/method-review";
-import { studyFormat } from "@/lib/research/study-format";
+import { manuscriptArticleType, studyFormat } from "@/lib/research/study-format";
 import { intlLocale } from "@/lib/i18n/format";
 
 
@@ -37,7 +39,7 @@ import { manuscriptPlan, applyManuscriptPlan, type ManuscriptProject } from "@/l
 import { chartData, validWorkspace, type ResultsWorkspace } from "@/lib/results/data";
 import { figurePng, figureSvg } from "@/lib/results/figure";
 import { downloadBinary } from "@/lib/exports/ooxml";
-import { formattedReference, formattedCitedReferences } from "@/lib/projects/references";
+import { formattedCitedReferences } from "@/lib/projects/references";
 
 type Project = ManuscriptProject & { id: string; title?: string | null; theme?: string | null };
 type Manuscript = { revision?: number; id: string; title: string; subtitle: string; authors?: unknown; affiliations?: unknown; keywords?: string[]; article_type: string; target_journal: string; citation_style?: string; citation_ids?: string[]; language: string; status: string } | null;
@@ -94,6 +96,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
   const reviewSources = useMemo(() => articles.filter(article => article.id === reviewArticleId && article.abstract)
     .map(article => ({ articleId: article.id, title: article.title, abstract: article.abstract || "", pmid: article.pmid, doi: article.doi })), [articles, reviewArticleId]);
   const [includeStudyTable, setIncludeStudyTable] = useState(false);
+  const [omittedTableIds, setOmittedTableIds] = useState<string[]>([]);
   const studyType = project.study_type || "";
   const systematicReview = studyFormat(studyType) === "systematic";
   const showStudyTable = canEdit && studyFormat(studyType) === "review";
@@ -113,7 +116,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
   const [authors, setAuthors] = useState(stringList(initialManuscript?.authors).join("\n"));
   const [affiliations, setAffiliations] = useState(stringList(initialManuscript?.affiliations).join("\n"));
   const [keywords, setKeywords] = useState((initialManuscript?.keywords || []).join(", "));
-  const [articleType, setArticleType] = useState(initialManuscript?.article_type || "original");
+  const [articleType, setArticleType] = useState(initialManuscript?.article_type || manuscriptArticleType(studyType));
   const [targetJournal, setTargetJournal] = useState(initialManuscript?.target_journal || "");
   const [citationStyle, setCitationStyle] = useState(initialManuscript?.citation_style || "vancouver");
   const [citationIds, setCitationIds] = useState<string[]>(initialManuscript?.citation_ids || []);
@@ -124,6 +127,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const saveLock = useRef(false);
+  const serialSave = useRef(createSerialSave());
   const discardedEdits = useRef(false);
   const savedRevision = useRef<number|null>(initialManuscript?.revision ?? null);
   const versionLock = useRef(false);
@@ -208,7 +212,8 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
   function updateSection(key: string, content: string) { discardedEdits.current=false; setSections(current => current.map(section => section.section_key === key ? { ...section, content } : section)); setDirty(true); setMessage("Alterações ainda não salvas."); }
 
   async function save(showConfirmation = true) {
-    if (!canEdit || saveLock.current || discardedEdits.current) return false;
+    return serialSave.current(async () => {
+    if (!canEdit || discardedEdits.current) return false;
     saveLock.current = true; setSaving(true);
     const current = stateRef.current;
     try {
@@ -225,11 +230,12 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
       return unchanged;
     } catch(error) { setMessage(error instanceof Error ? error.message : "Não foi possível sincronizar agora. Seu rascunho continua aqui."); return false; }
     finally { saveLock.current = false; setSaving(false); }
+    });
   }
 
   useUnsavedChanges({label:"Manuscrito",dirty:canEdit&&dirty,busy:saving||versionSaving,onSave:()=>save(false),onDiscard:()=>{discardedEdits.current=true;setDirty(false);try{window.localStorage.removeItem(`scholar-manuscript:${ownerId}:${project.id}`);}catch{}}});
   async function createVersion() {
-    if (!canEdit || versionLock.current || saveLock.current) return;
+    if (!canEdit || versionLock.current) return;
     versionLock.current = true; setVersionSaving(true);
     const current = stateRef.current;
     const snapshot = { title: current.title, subtitle: current.subtitle, authors: current.authors, affiliations: current.affiliations, keywords: current.keywords, articleType: current.articleType, targetJournal: current.targetJournal, citationStyle: current.citationStyle, citationIds: current.citationIds, status: current.status, sections: current.sections, resultsSource:lastResultsStamp(versions) };
@@ -247,8 +253,10 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
     finally { versionLock.current = false; setVersionSaving(false); }
   }
 
-  async function applySectionSuggestion(key: string, original: string, proposed: string, resultsSource?:string) {
-    if (!canEdit || saving || stateRef.current.sections.find(section => section.section_key === key)?.content !== original) return false;
+  async function applySectionSuggestion(key: string, original: string, proposed: string, resultsSource?:string, selectedIds?: string[]) {
+    if (!canEdit || versionLock.current || stateRef.current.sections.find(section => section.section_key === key)?.content !== original) return false;
+    versionLock.current = true; setVersionSaving(true);
+    try {
     if (!await save(false)) return false;
     const current = stateRef.current;
     if (current.sections.find(section => section.section_key === key)?.content !== original) return false;
@@ -256,9 +264,18 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
     const { data, error } = await supabaseBrowser().from("scholar_manuscript_versions").insert({ manuscript_id: current.manuscriptId, owner_id: ownerId, label: resultsSource?"Antes de acrescentar resultados":`Antes da IA — ${sectionTemplates.find(section => section.section_key === key)?.heading || key}`, snapshot }).select("id,label,snapshot,created_at").single();
     if (error || !data || stateRef.current.sections.find(section => section.section_key === key)?.content !== original) return false;
     setVersions(currentVersions => [data, ...currentVersions].slice(0, 12));
-    updateSection(key, proposed);
+    if (selectedIds) {
+      const live = stateRef.current;
+      if (live.citationIds !== current.citationIds || live.citationStyle !== current.citationStyle) return false;
+      const ids = [...live.citationIds, ...selectedIds.filter(id => !live.citationIds.includes(id))];
+      const next = formatManuscriptCitations(live.sections.map(section => section.section_key === key ? { ...section, content: proposed } : section), ids, articles, current.citationStyle);
+      if (!next.converted) { setMessage(next.warnings.join(" ")); return false; }
+      stateRef.current = { ...live, sections: next.sections, citationIds: next.citationIds };
+      setSections(next.sections); setCitationIds(next.citationIds); setDirty(true);
+    } else updateSection(key, proposed);
     setMessage("Versão anterior preservada. Sugestão aplicada; salvamento automático ativo.");
     return true;
+    } finally { versionLock.current = false; setVersionSaving(false); }
   }
 
   function restoreVersion(version: Version) {
@@ -283,7 +300,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
     const current = stateRef.current;
     const updated = insertReviewedEvidence(project.id, current.sections, current.citationIds, articles, drafts,
       (article, number) => current.citationStyle === "vancouver" ? `[${number}]`
-        : `(${firstAuthor(article)} et al., ${article.publication_year || "s.d."})`);
+        : authorDateCitation(article));
     if (!updated) return false;
     discardedEdits.current = false;
     stateRef.current = { ...current, ...updated };
@@ -297,8 +314,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
   function cite(article: Article) {
     const nextIds = citationIds.includes(article.id) ? citationIds : [...citationIds, article.id];
     const number = nextIds.indexOf(article.id) + 1;
-    const year = article.publication_year || "s.d.";
-    const citation = citationStyle === "vancouver" ? `[${number}]` : `(${firstAuthor(article)} et al., ${year})`;
+    const citation = citationStyle === "vancouver" ? `[${number}]` : authorDateCitation(article);
     const current = sections.find(section => section.section_key === activeKey);
     if (!current) return;
     setCitationIds(nextIds);
@@ -320,18 +336,27 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
     updateSection("abstract", template); setActiveKey("abstract");
   }
 
-  function syncReferences() {
-    const cited = citationIds.map(id => articles.find(article => article.id === id)).filter(Boolean) as Article[];
-    if (!cited.length) { setMessage("Insira ao menos uma citação antes de gerar as referências."); return; }
-    updateSection("references", cited.map((article, index) => formattedReference(article, index, citationStyle)).join("\n\n"));
-    setMessage(`${cited.length} referências foram formatadas em ${citationStyle === "vancouver" ? "Vancouver" : "ABNT"}.`);
+  function syncReferences(style = stateRef.current.citationStyle) {
+    const current = stateRef.current;
+    if (!current.citationIds.length) { markMetadata(setCitationStyle, style); return; }
+    try {
+      const next = formatManuscriptCitations(current.sections, current.citationIds, articles, style);
+      if (!next.converted) { setMessage(next.warnings.join(" ")); return; }
+      discardedEdits.current = false;
+      stateRef.current = { ...current, sections: next.sections, citationIds: next.citationIds, citationStyle: style };
+      setSections(next.sections); setCitationIds(next.citationIds); setCitationStyle(style); setDirty(true);
+      setMessage(next.warnings.length ? next.warnings.join(" ") : `${next.citationIds.length} referências e citações formatadas em ${style === "vancouver" ? "Vancouver" : "ABNT"}.`);
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Confira as fontes vinculadas."); }
   }
 
   async function exportWord() {
     if (exportLock.current) return;
     exportLock.current = true; setExporting(true);
     try {
-      const input: import("@/lib/projects/manuscript-export").ManuscriptExport = { title, subtitle, authors, affiliations, keywords, sections, studyTable: includeStudyTable ? studyTable ?? undefined : undefined, references: currentUserId === ownerId ? formattedCitedReferences(citationIds, articles, citationStyle) : [] };
+      const formatted = currentUserId === ownerId ? formatManuscriptCitations(sections, citationIds, articles, citationStyle) : null;
+      if (formatted && !formatted.converted) throw new Error(formatted.warnings.join(" "));
+      const input: import("@/lib/projects/manuscript-export").ManuscriptExport = { title, subtitle, authors, affiliations, keywords, sections: formatted?.sections || sections, studyTable: includeStudyTable && studyTable ? { ...studyTable, rows: studyTable.rows.filter((_, index) => !omittedTableIds.includes(articles[index].id)) } : undefined, references: currentUserId === ownerId ? formattedCitedReferences(formatted?.citationIds || citationIds, articles, citationStyle) : [] };
+      if (showStudyTable && includeStudyTable && !input.studyTable?.rows.length) throw new Error(locale === "es" ? "Selecciona al menos un estudio para incluir la tabla." : "Selecione ao menos um estudo para incluir a tabela.");
       let results: ResultsWorkspace | null = null;
       // Results remain private to the project owner; sharing a manuscript does not share its dataset.
       if (currentUserId === ownerId) {
@@ -363,11 +388,11 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
           exclusions,
         };
       }
-      const checks=resultsChecklist(results,dirty,lastResultsStamp(versions));if(checks.length&&!window.confirm(dialogCopy(`Antes de exportar:\n\n${checks.join("\n")}\n\nDeseja exportar mesmo assim para revisão?`)))return;
+      const checks=[...resultsChecklist(results,dirty,lastResultsStamp(versions),Boolean(input.studyTable?.rows.length)), ...(formatted?.warnings || [])];if(checks.length&&!window.confirm(dialogCopy(`Antes de exportar:\n\n${checks.join("\n")}\n\nDeseja exportar mesmo assim para revisão?`)))return;
       const image = results && chartData(results.dataset, results.figure.column, results.figure.kind, resultsLocale).length ? await figurePng(figureSvg(results, undefined, resultsLocale)) : null;
       const { manuscriptDocument } = await import("@/lib/projects/manuscript-export");
       downloadBinary(manuscriptDocument(input, results, image, locale), `${(input.title || "manuscrito").replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.docx`, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
-      setMessage(results ? "DOCX gerado com o manuscrito, as referências citadas e os resultados salvos do projeto." : "DOCX gerado com o manuscrito e as referências citadas. Não há resultados salvos disponíveis para incluir.");
+      setMessage(input.studyTable?.rows.length && !results ? "DOCX gerado com o manuscrito, as referências citadas e a tabela de estudos selecionada." : results ? "DOCX gerado com o manuscrito, as referências citadas e os resultados salvos do projeto." : "DOCX gerado com o manuscrito e as referências citadas. Não há resultados salvos disponíveis para incluir.");
     } catch (error) { setMessage(`Exportação não concluída: ${error instanceof Error ? error.message : "tente novamente."}`); }
     finally { exportLock.current = false; setExporting(false); }
   }
@@ -476,16 +501,16 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
       {sections.map(section => {
         const sectionComments = comments.filter(comment => comment.section_key === section.section_key);
         const sectionOpen = sectionComments.filter(comment => comment.status === "open").length;
-        return <section key={section.section_key} id={`section-${section.section_key}`} className="scroll-mt-28 bg-white border border-line rounded-2xl p-5 md:p-7" onFocus={() => setActiveKey(section.section_key)}><div className="flex justify-between gap-4 items-start"><div><p className="text-xs uppercase tracking-widest text-teal"><InterfaceText message="screen.bd4321ba9322" /></p><h2 className="font-display text-2xl mt-2">{section.heading}</h2></div><div className="text-right"><span className="text-xs text-ink-soft whitespace-nowrap">{wordCount(section.content)} <InterfaceText message="screen.f662cb9a3b0a" /></span>{canEdit && section.section_key === "abstract" && <button onClick={applyAbstractTemplate} className="block text-xs text-teal mt-2"><InterfaceText message="screen.d707d4fe2a7c" /></button>}{canEdit && section.section_key === "references" && <button onClick={syncReferences} className="block text-xs text-teal mt-2"><InterfaceText message="screen.096f4271c0c9" /></button>}</div></div>{canEdit && <p className="text-sm text-ink-soft mt-3 leading-relaxed"><AuthoredText text={guidance[section.section_key]} /></p>}<ExcerptHelp key={`${project.id}:${section.section_key}`} value={section.content} label={section.heading} projectId={project.id} area="manuscrito" disabled={!canEdit||currentUserId!==ownerId} onApply={(original,next)=>applySectionSuggestion(section.section_key,original,next)}><textarea ref={field => { editorFields.current[section.section_key] = field; }} onFocus={() => setActiveKey(section.section_key)} onBlur={event => { citationPositions.current[section.section_key] = event.currentTarget.selectionEnd; }} readOnly={!canEdit} value={section.content} onChange={event => updateSection(section.section_key, event.target.value)} onSelect={event => { const field = event.currentTarget; citationPositions.current[section.section_key] = field.selectionEnd; const selected = field.value.slice(field.selectionStart, field.selectionEnd).trim().slice(0, 2000); if (selected) setQuotes(current => ({ ...current, [section.section_key]: selected })); }} rows={section.section_key === "references" ? 7 : 12} placeholder={`Escreva ${section.heading.toLowerCase()} aqui…`} className="manuscript-textarea block w-full mt-5 border border-line rounded-card p-4 bg-paper leading-7 outline-none focus:border-teal resize-y read-only:text-ink-soft" /></ExcerptHelp>
+        return <section key={section.section_key} id={`section-${section.section_key}`} className="scroll-mt-28 bg-white border border-line rounded-2xl p-5 md:p-7" onFocus={() => setActiveKey(section.section_key)}><div className="flex justify-between gap-4 items-start"><div><p className="text-xs uppercase tracking-widest text-teal"><InterfaceText message="screen.bd4321ba9322" /></p><h2 className="font-display text-2xl mt-2">{section.heading}</h2></div><div className="text-right"><span className="text-xs text-ink-soft whitespace-nowrap">{wordCount(section.content)} <InterfaceText message="screen.f662cb9a3b0a" /></span>{canEdit && section.section_key === "abstract" && <button onClick={applyAbstractTemplate} className="block text-xs text-teal mt-2"><InterfaceText message="screen.d707d4fe2a7c" /></button>}{canEdit && section.section_key === "references" && <button onClick={() => syncReferences()} className="block text-xs text-teal mt-2"><InterfaceText message="screen.096f4271c0c9" /></button>}</div></div>{canEdit && <p className="text-sm text-ink-soft mt-3 leading-relaxed"><AuthoredText text={guidance[section.section_key]} /></p>}<ExcerptHelp key={`${project.id}:${section.section_key}`} value={section.content} label={section.heading} projectId={project.id} area="manuscrito" disabled={!canEdit||currentUserId!==ownerId} onApply={(original,next)=>applySectionSuggestion(section.section_key,original,next)}><textarea ref={field => { editorFields.current[section.section_key] = field; }} onFocus={() => setActiveKey(section.section_key)} onBlur={event => { citationPositions.current[section.section_key] = event.currentTarget.selectionEnd; }} readOnly={!canEdit} value={section.content} onChange={event => updateSection(section.section_key, event.target.value)} onSelect={event => { const field = event.currentTarget; citationPositions.current[section.section_key] = field.selectionEnd; const selected = field.value.slice(field.selectionStart, field.selectionEnd).trim().slice(0, 2000); if (selected) setQuotes(current => ({ ...current, [section.section_key]: selected })); }} rows={section.section_key === "references" ? 7 : 12} placeholder={`Escreva ${section.heading.toLowerCase()} aqui…`} className="manuscript-textarea block w-full mt-5 border border-line rounded-card p-4 bg-paper leading-7 outline-none focus:border-teal resize-y read-only:text-ink-soft" /></ExcerptHelp>
           {section.section_key==="results"&&canEdit&&currentUserId===ownerId&&<ResultsTransferPanel projectId={project.id} currentText={sections.find(s=>s.section_key==="results")?.content||""} source={lastResultsStamp(versions)} onAppend={async(original,proposed,stamp)=>{const ok=await applySectionSuggestion("results",original,proposed,stamp);if(ok)setActiveKey("results");return ok;}}/>}
           {section.section_key === "results" && showStudyTable && studyTable && <details className="mt-4 rounded-card border border-line bg-paper/60 p-4">
             <summary className="cursor-pointer font-medium text-teal">{locale === "es" ? "Vista previa de la tabla de estudios" : "Prévia da tabela de estudos"}</summary>
-            <p className="mt-3 text-sm text-ink-soft">{locale === "es" ? "Usa la extracción guardada en la Biblioteca. Un guion indica un campo sin completar." : "A tabela usa a extração salva na Biblioteca. Um traço indica um campo não preenchido."}</p>
+            <p className="mt-3 text-sm text-ink-soft">{locale === "es" ? "Usa la extracción guardada en la Biblioteca. Selecciona los estudios de la tabla; las referencias de contexto pueden seguir citadas en el texto. Un guion indica un campo sin completar." : "A tabela usa a extração salva na Biblioteca. Selecione os estudos que participarão da tabela; referências de contexto podem continuar citadas no texto. Um traço indica um campo não preenchido."}</p>
             {studyTable.rows.length ? <>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[620px] text-left text-sm">
-                  <thead><tr>{studyTable.headers.map(label => <th key={label} scope="col" className="border border-line p-2">{label}</th>)}</tr></thead>
-                  <tbody>{studyTable.rows.map((row,index) => <tr key={articles[index].id}>{row.map((cell,col) => <td key={col} className="whitespace-pre-wrap break-words border border-line p-2 align-top">{cell}</td>)}</tr>)}</tbody>
+                  <thead><tr><th scope="col" className="border border-line p-2">{locale === "es" ? "Incluir" : "Incluir"}</th>{studyTable.headers.map(label => <th key={label} scope="col" className="border border-line p-2">{label}</th>)}</tr></thead>
+                  <tbody>{studyTable.rows.map((row,index) => <tr key={articles[index].id}><td className="border border-line p-2 align-top"><input type="checkbox" aria-label={`${locale === "es" ? "Incluir en la tabla" : "Incluir na tabela"}: ${articles[index].title}`} checked={!omittedTableIds.includes(articles[index].id)} onChange={event => setOmittedTableIds(ids => event.target.checked ? ids.filter(id => id !== articles[index].id) : [...ids, articles[index].id])} /></td>{row.map((cell,col) => <td key={col} className="whitespace-pre-wrap break-words border border-line p-2 align-top">{cell}</td>)}</tr>)}</tbody>
                 </table>
               </div>
               <label className="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" checked={includeStudyTable} onChange={event => setIncludeStudyTable(event.target.checked)} />{locale === "es" ? "Incluir esta tabla al exportar a Word" : "Incluir esta tabela ao exportar para Word"}</label>
@@ -497,9 +522,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
               projectId={project.id} project={project} content={section.content}
               sources={articles as WritingSource[]} citationIds={citationIds}
               apply={async (original, proposed, selectedIds) => {
-                const applied = await applySectionSuggestion(section.section_key, original, proposed);
-                if (applied) setCitationIds(existing => [...existing,...selectedIds.filter(id=>!existing.includes(id))]);
-                return applied;
+                return applySectionSuggestion(section.section_key, original, proposed, undefined, selectedIds);
               }} />}
           {canEdit && ["methods","results","limitations","conclusion","abstract"].includes(section.section_key) &&
             <ManuscriptSectionDraftBeta sectionKey={section.section_key as "methods" | "results" | "limitations" | "conclusion" | "abstract"}
@@ -521,7 +544,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
     </div>
 
     <aside aria-label={uiText("screen.c925892e07ed")} tabIndex={0} className="manuscript-citation-sidebar space-y-5 xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:overflow-y-auto xl:overscroll-contain xl:pr-2"><section className="bg-white border border-line rounded-2xl p-5"><Link href={projectRadarHref(project.id, title, project.research_question || "")} className="inline-block text-sm text-teal mb-4"><InterfaceText message="screen.ffc77b596142" /></Link><Link href={`/resultados?projeto=${project.id}`} className="block text-sm text-teal mb-4"><InterfaceText message="screen.63fd6ff99695" /></Link><p className="text-xs uppercase tracking-widest text-teal"><InterfaceText message="screen.aa05aab5354e" /></p><h3 className="font-display text-xl mt-2"><InterfaceText message="screen.710ca8cce2cb" /></h3><dl className="mt-4 space-y-3 text-sm"><div><dt className="text-xs text-ink-soft"><InterfaceText message="screen.82e83592a171" /></dt><dd className="mt-1">{project.research_question || uiText("screen.ac9d0b678908")}</dd></div><div><dt className="text-xs text-ink-soft">Objetivo</dt><dd className="mt-1">{project.objective || uiText("screen.18f8064674bb")}</dd></div><div><dt className="text-xs text-ink-soft"><InterfaceText message="screen.244c968a7a0b" /></dt><dd className="mt-1">{project.study_type || uiText("screen.18f8064674bb")}</dd></div></dl><Link href={`/meu-trabalho?id=${project.id}`} className="inline-block text-sm text-teal mt-4">Revisar protocolo →</Link></section>
-      {canEdit && <section className="bg-white border border-line rounded-2xl p-5"><div className="grid gap-3"><div><p className="text-xs uppercase tracking-widest text-teal"><InterfaceText message="screen.82503d4833a0" /></p><h3 className="font-display text-xl mt-2"><InterfaceText message="screen.691efcc32e9b" /></h3></div><select disabled={!canEdit} value={citationStyle} onChange={event => markMetadata(setCitationStyle, event.target.value)} className="w-full min-w-0 text-xs border border-line rounded-card p-2 bg-paper disabled:opacity-70"><option value="vancouver">Vancouver</option><option value="abnt">ABNT</option></select></div><p className="text-xs text-ink-soft mt-3">{citationIds.length} <InterfaceText message="screen.356fa1ef9807" /></p></section>}
+      {canEdit && <section className="bg-white border border-line rounded-2xl p-5"><div className="grid gap-3"><div><p className="text-xs uppercase tracking-widest text-teal"><InterfaceText message="screen.82503d4833a0" /></p><h3 className="font-display text-xl mt-2"><InterfaceText message="screen.691efcc32e9b" /></h3></div><select disabled={!canEdit} value={citationStyle} onChange={event => syncReferences(event.target.value)} className="w-full min-w-0 text-xs border border-line rounded-card p-2 bg-paper disabled:opacity-70"><option value="vancouver">Vancouver</option><option value="abnt">ABNT</option></select></div><p className="text-xs text-ink-soft mt-3">{citationIds.length} <InterfaceText message="screen.356fa1ef9807" /></p></section>}
       {canEdit && <section className="bg-white border border-line rounded-2xl p-5"><button onClick={() => setShowSources(value => !value)} className="w-full flex justify-between items-center text-left"><span><span className="block text-xs uppercase tracking-widest text-teal"><InterfaceText message="screen.c87c4455ffdb" /></span><span className="block font-display text-xl mt-2"><InterfaceText message="screen.c3d8e6283081" /></span></span><span>{showSources ? "−" : "+"}</span></button>{showSources && <div className="mt-4 space-y-3">{articles.length ? articles.map(article => <article key={article.id} className="border-t border-line pt-3"><p className="text-sm line-clamp-3">{article.title}</p><p className="text-xs text-ink-soft mt-1">{firstAuthor(article)} · {article.publication_year || "sem ano"}</p><button onClick={() => cite(article)} className="text-xs text-teal mt-2">{citationIds.includes(article.id) ? (locale === "es" ? "Volver a citar" : "Citar novamente") : uiText("screen.1a2844a5bbc8")} →</button></article>) : <p className="text-sm text-ink-soft"><InterfaceText message="screen.e320cbdce63a" /></p>}<Link href={`/biblioteca?projeto=${project.id}`} className="inline-block text-sm text-teal mt-2">Abrir Biblioteca →</Link></div>}</section>}
       <section className="bg-white border border-line rounded-2xl p-5"><p className="text-xs uppercase tracking-widest text-teal"><InterfaceText message="screen.4d984c560f93" /></p><h3 className="font-display text-xl mt-2"><InterfaceText message="screen.50530cd08334" /></h3>{openComments.length ? <div className="mt-4 space-y-3">{openComments.map(comment => <button key={comment.id} onClick={() => { setActiveReview(comment.section_key); setActiveKey(comment.section_key); document.getElementById(`section-${comment.section_key}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="w-full text-left border-t border-line pt-3"><span className="block text-xs text-teal">{sectionTemplates.find(section => section.section_key === comment.section_key)?.heading}</span><span className="block text-sm mt-1 line-clamp-2">{comment.body}</span></button>)}</div> : <p className="text-sm text-ink-soft mt-3"><InterfaceText message="screen.9fb9c79e632c" /></p>}</section>
       {canEdit && <section className="bg-teal-soft border border-teal/20 rounded-2xl p-5"><p className="text-xs uppercase tracking-widest text-teal"><InterfaceText message="screen.87139477eaaf" /></p><h3 className="font-display text-xl mt-2">Antes de exportar</h3><div className="mt-4 space-y-2">{editorialChecks.map(([ok, label]) => <p key={label} className="text-sm"><span className={ok ? "text-teal" : "text-ink-soft"}>{ok ? "✓" : "○"}</span> {label}</p>)}</div><button onClick={() => void exportWord()} disabled={exporting} className="w-full bg-ink text-white rounded-card px-4 py-3 mt-5 disabled:opacity-50">{exporting ? "Preparando DOCX…" : (locale === "es" ? "Exportar a Word" : "Exportar para Word")}</button><p className="text-[11px] text-ink-soft mt-3"><InterfaceText message="screen.44c80d2c947a" /></p></section>}

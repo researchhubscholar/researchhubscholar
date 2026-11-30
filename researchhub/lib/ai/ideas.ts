@@ -353,7 +353,7 @@ REGRAS DE QUALIDADE
 - Em variables, separe exposição/intervenção, desfecho, potenciais confundidores e covariáveis essenciais.
 - Em methods, informe desenho, cenário, unidade de análise, recrutamento/amostragem e procedimento principal.
 - Em analysis, alinhe a análise ao tipo das variáveis e ao desenho, sem inventar tamanho de efeito ou resultado esperado.
-- Em eligibility, diferencie claramente critérios de inclusão e exclusão.
+- Em eligibility, use dois blocos com rótulos explícitos no idioma solicitado: Inclusão: e Exclusão: (Inclusion:/Exclusion: em inglês; Inclusión:/Exclusión: em espanhol). Preserve informações ausentes como decisões a confirmar.
 - Em hypothesis, use hipótese compatível com o desenho; escreva "não se aplica" em propostas puramente descritivas ou qualitativas.
 - Em noveltyCheck, forneça uma estratégia concreta para verificar lacuna, sem afirmar que ela existe antes da busca.
 - As três alternativas não podem ser paráfrases: varie pergunta, recorte ou desenho de maneira metodologicamente coerente.
@@ -455,7 +455,7 @@ ${design ? `- DESENHO OBRIGATÓRIO DAS TRÊS PROPOSTAS: ${design.label}. Use seu
 - Em methods, informe desenho, cenário, unidade de análise, amostragem ou recrutamento e procedimento principal.
 - Em variables, separe exposição ou intervenção, desfecho, confundidores e covariáveis essenciais.
 - Em analysis, alinhe a análise ao desenho sem inventar resultados, efeitos ou tamanho amostral.
-- Em eligibility, diferencie inclusão e exclusão. Em noveltyCheck, indique como verificar a lacuna sem afirmar que ela já existe.
+- Em eligibility, use dois blocos separados, com os rótulos Inclusão: e Exclusão: no idioma solicitado (Inclusion:/Exclusion: ou Inclusión:/Exclusión:). Em noveltyCheck, indique como verificar a lacuna sem afirmar que ela já existe.
 - As três propostas não podem ser paráfrases nem mudar apenas o desfecho secundário.
 - refinements, unresolved e plan devem conter de 2 a 4 itens completos.
 - Em cada proposta, devolva SOMENTE os campos solicitados no schema: title, question, objective, studyType, population, outcome, hypothesis, eligibility, methods, analysis, variables e radar. O sistema preservará e combinará os demais campos de viabilidade e execução.

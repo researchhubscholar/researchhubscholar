@@ -9,7 +9,7 @@ import { shouldRefreshDraftEvidence } from "@/lib/ai/manuscript-draft-recovery";
 import type { WritingSource } from "./section-assistant";
 
 type SourceStatus = { id: string; label: string; title: string; evidenceLevel: "licensed_full_text" | "abstract"; pmcid: string | null; license: string | null; pmid: string | null; doi: string | null };
-type Suggestion = { original: string; proposed: string; sourceIds: string[]; sources: SourceStatus[];
+type Suggestion = { citationIds: string[]; original: string; proposed: string; sourceIds: string[]; sources: SourceStatus[];
   operationId: string; usage: AIUsage | null; simulated: boolean; warnings: string[]; considered: number; relevant: number; anchors: {id: string; quote: string; kind: string}[] };
 
 export default function ManuscriptDraftBeta({ sectionKey, heading, content, project, projectId, sources, citationIds, apply }: {
@@ -121,7 +121,7 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
       } catch { throw new Error("Os trechos das referências não puderam ser comprovados."); }
       const stats=data.sourceStatistics;
       if (!stats || stats.considered !== chosen.length) throw new Error("Nem todos os artigos selecionados foram registrados na análise.");
-      setSuggestion({original,proposed,sourceIds:citedIds,sources:verified.filter(v=>citedIds.includes(v.id)),
+      setSuggestion({citationIds: [...citationIds], original,proposed,sourceIds:citedIds,sources:verified.filter(v=>citedIds.includes(v.id)),
         anchors,warnings:data.output.warnings,operationId:data.operationId||"",
         usage:readAIUsage(data.usage),simulated:false,considered:stats.considered,relevant:stats.relevant});
       setStage("");
@@ -146,6 +146,7 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
 
   async function accept() {
     if (!suggestion || inFlight.current || suggestion.simulated) return;
+    if (JSON.stringify(citationIds) !== JSON.stringify(suggestion.citationIds)) { setError(es ? "Las citas cambiaron. Genera una nueva vista previa." : "As citações mudaram. Gere uma nova prévia antes de inserir."); return; }
     if (content !== suggestion.original) { setError("A seção mudou. Gere uma nova prévia antes de inserir."); return; }
     inFlight.current = true; setBusy(true); setError("");
     try {
@@ -255,8 +256,8 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
       {suggestion && <div className="rounded-card border border-line bg-white p-4 space-y-4">
         <p className="font-medium">{es ? "Borrador para revisión" : "Rascunho para revisão"}</p>
         <p className="text-xs text-ink-soft">{es
-          ? "Las citas numeradas siguen las referencias del manuscrito. Verifica cada afirmación antes de usarla."
-          : "As citações numéricas seguem as referências do manuscrito. Confira cada afirmação antes de utilizá-la."}</p>
+          ? "Los números identifican las fuentes de esta vista previa. Al insertar, las citas se ajustan al estilo y al orden de aparición. Verifica cada afirmación."
+          : "Os números identificam as fontes desta prévia. Na inserção, as citações são ajustadas ao estilo e à ordem de aparição. Confira cada afirmação."}</p>
         <textarea rows={14} className="w-full rounded-card border border-line p-3 text-sm"
           value={suggestion.proposed} disabled={busy || suggestion.simulated}
           onChange={e => setSuggestion(s => s ? { ...s, proposed: e.target.value } : s)} />

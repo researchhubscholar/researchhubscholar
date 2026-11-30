@@ -43,3 +43,14 @@ export function readIdeaTransfer(storage: Pick<Storage, "getItem">, ownerId: str
   }
   return { draft, referenceIds, origin };
 }
+
+/** Split only explicit paired headings; preserve the complete original otherwise. */
+export function splitEligibility(value: string) {
+  const headings = [...value.matchAll(/(?:^|[;\n.]\s*)(?:(?:crit[eé]rios?|criterios|criteria)\s+(?:de\s+)?)?(inclus[aã]o|inclusi[oó]n|inclusion|exclus[aã]o|exclusi[oó]n|exclusion)\s*:\s*|(?:^|[;\n.]\s*)(incluir|excluir|include|exclude)\s*:?\s+/gi)];
+  if (headings.length !== 2 || value.slice(0, headings[0].index).trim()) return { inclusion: value, exclusion: "" };
+  const type = (match: RegExpMatchArray) => /^(?:in|incl)/i.test(match[1] || match[2]) ? "inclusion" : "exclusion";
+  if (type(headings[0]) === type(headings[1])) return { inclusion: value, exclusion: "" };
+  const result = { inclusion: "", exclusion: "" };
+  headings.forEach((heading, index) => { result[type(heading)] = value.slice(heading.index! + heading[0].length, headings[index + 1]?.index).trim(); });
+  return result.inclusion && result.exclusion ? result : { inclusion: value, exclusion: "" };
+}

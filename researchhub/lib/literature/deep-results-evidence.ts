@@ -36,11 +36,11 @@ const reportedCount = String.raw`(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?:\.\d
 
 const patterns: Record<ReportedResultKind, RegExp> = {
   denominator: new RegExp(String.raw`\b(?:n\s*=\s*${reportedCount}|${reportedCount}\s*(?:/|of)\s*${reportedCount}|${reportedCount}\s+(?:patients?|participants?|subjects?|studies|trials|cases|controls))\b`, "gi"),
-  unit: /\b\d+(?:[.,]\d+)?\s*(?:mg\/dL|mmol\/L|kg\/m2|kg|mmHg|mg|µg|mcg|mL|mm|cm)\b/gi,
+  unit: /\b\d+(?:[.,]\d+)?\s*(?:mg\/dL|mmol\/L|kg\/m2|kg|mm\s*Hg|mg|µg|mcg|mL|mm|cm)\b/gi,
   group: /\b(?:intervention group|control group|placebo group|treatment group|exposed group|unexposed group|cases|controls)\b/gi,
   timepoint: /\b(?:baseline|follow[- ]up|at\s+\d+\s*(?:days?|weeks?|months?|years?)|after\s+\d+\s*(?:days?|weeks?|months?|years?))\b/gi,
   effect_adjustment: /\b(?:adjusted|multivariable|multivariate|unadjusted|crude)\s+(?:odds ratio|hazard ratio|risk ratio|relative risk|estimate|analysis|model|OR|HR|RR)\b/gi,
-  effect_estimate: /\b(?:adjusted odds ratio|adjusted hazard ratio|adjusted risk ratio|odds ratio|hazard ratio|risk ratio|relative risk|aOR|aHR|aRR|OR|HR|RR)\s*[,=:]?\s*\d+(?:[.,]\d+)?\b/gi,
+  effect_estimate: /\b(?:adjusted odds ratio|adjusted hazard ratio|adjusted risk ratio|odds ratio|hazard ratio|risk ratio|relative risk|aOR|aHR|aRR|OR|HR|RR)(?:\s+(?:with|in|for)\s+[A-Za-z][A-Za-z -]{0,60}\s*[,=:]|\s*[,=:]?)\s*\d+(?:[.,]\d+)?\b/gi,
   confidence_interval: /\b\d+(?:[.,]\d+)?\s*%\s*(?:confidence interval(?:\s*\[CI\])?|CI)\s*[,=:]?\s*[[(]?\s*[+−-]?\d+(?:[.,]\d+)?\s*(?:to|[–—-]|[,;])\s*[+−-]?\d+(?:[.,]\d+)?\b/gi,
   rate: /\b\d+(?:[.,]\d+)?\s*%\s*(?:per|\/)\s*(?:person[- ]?)?(?:days?|weeks?|months?|years?)\b/gi,
   missingness: /\b(?:missing data|missing values|lost to follow[- ]up|attrition|dropouts?|excluded due to missing|incomplete records)\b/gi,

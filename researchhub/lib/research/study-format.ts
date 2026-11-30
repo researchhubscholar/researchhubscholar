@@ -20,3 +20,7 @@ export function studyFormatText(design: string, locale: string) {
   };
   return `${es ? "Tipo de estudio" : "Tipo de estudo"}: ${design.trim() || (es ? "Sin definir" : "Não definido")} · Formato de resultados: ${formats[studyFormat(design)]}`;
 }
+export function manuscriptArticleType(studyType: string) {
+  const format = studyFormat(studyType);
+  return format === "review" || format === "systematic" ? "review" : format === "caseReport" ? "case-report" : "original";
+}
