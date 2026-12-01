@@ -491,5 +491,6 @@ export const aiSpanishCopy = {
   "Falha ao inserir o texto.": "No se pudo insertar el texto.",
   "Estou ciente de que analisar muitos artigos exige várias operações de IA e consome tokens a cada lote.": "Entiendo que analizar muchos artículos requiere varias operaciones de IA y consume tokens en cada lote.",
   "Os números refletem a bibliografia já vinculada ao manuscrito; a ordem pode diferir da seleção de artigos acima.": "Los números reflejan la bibliografía ya vinculada al manuscrito; el orden puede diferir de la selección de artículos anterior.",
-  "Os trechos foram conferidos literalmente na fonte. A interpretação de cada afirmação ainda precisa de revisão científica.": "Los fragmentos se comprobaron literalmente en la fuente. La interpretación de cada afirmación aún requiere revisión científica."
+  "Os trechos foram conferidos literalmente na fonte. A interpretação de cada afirmação ainda precisa de revisão científica.": "Los fragmentos se comprobaron literalmente en la fuente. La interpretación de cada afirmación aún requiere revisión científica.",
+  "Resumo iniciado": "Resumen iniciado"
 } as const;

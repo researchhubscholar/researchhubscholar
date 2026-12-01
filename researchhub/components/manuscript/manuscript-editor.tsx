@@ -262,7 +262,7 @@ export default function ManuscriptEditor({ currentUserId, ownerId, canEdit, comm
     const current = stateRef.current;
     if (current.sections.find(section => section.section_key === key)?.content !== original) return false;
     const snapshot = { ...current, resultsSource:resultsSource||lastResultsStamp(versions) };
-    const { data, error } = await supabaseBrowser().from("scholar_manuscript_versions").insert({ manuscript_id: current.manuscriptId, owner_id: ownerId, label: resultsSource?"Antes de acrescentar resultados":`Antes da IA — ${sectionTemplates.find(section => section.section_key === key)?.heading || key}`, snapshot }).select("id,label,snapshot,created_at").single();
+    const { data, error } = await supabaseBrowser().from("scholar_manuscript_versions").insert({ manuscript_id: current.manuscriptId, owner_id: ownerId, label: resultsSource ? (locale === "es" ? "Antes de añadir resultados" : "Antes de acrescentar resultados") : `${locale === "es" ? "Antes de la IA" : "Antes da IA"} — ${sectionHeading(key)}`, snapshot }).select("id,label,snapshot,created_at").single();
     if (error || !data || stateRef.current.sections.find(section => section.section_key === key)?.content !== original) return false;
     setVersions(currentVersions => [data, ...currentVersions].slice(0, 12));
     if (selectedIds) {
