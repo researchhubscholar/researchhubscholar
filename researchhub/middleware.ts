@@ -1,6 +1,7 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { hasWorkspaceLicense, type WorkspaceLicense, type WorkspaceMembership } from "./lib/access/workspace-license";
+import { getWorkspaceAccess } from "./lib/access/workspace-license";
+import { isAdvisorOnly } from "./lib/access/advisor-mode";
 
 export async function middleware(request: NextRequest) {
   const legacyPrefixes = [
@@ -100,29 +101,24 @@ export async function middleware(request: NextRequest) {
   if (user && paidWorkspaceRoutes.some(path =>
     request.nextUrl.pathname === path || request.nextUrl.pathname.startsWith(path + "/")
   )) {
-    const { data: access, error: accessError } = await supabase.rpc("scholar_product_access_state");
-    // The legacy RPC can return allowed=true with reason="beta_access"
-    // when the commercial flag is off. This alone is NOT a paid entitlement.
-    // Query RLS-protected licenses and active memberships for this user.
-    const [licenseResult, membershipResult] = await Promise.all([
-      supabase.from("scholar_licenses")
-        .select("owner_id,organization_id,status,starts_at,ends_at")
-        .in("status", ["active", "trial"]),
-      supabase.from("scholar_memberships")
-        .select("organization_id,active").eq("user_id", user.id).eq("active", true),
-    ]);
-    const lookupError = licenseResult.error || membershipResult.error;
-    const validLicense = !lookupError && hasWorkspaceLicense(
-      user.id,
-      (licenseResult.data || []) as WorkspaceLicense[],
-      (membershipResult.data || []) as WorkspaceMembership[],
-    );
-    const rpcAllowed = !accessError && access && typeof access === "object" &&
-      !Array.isArray(access) && access.allowed === true;
-    if (!rpcAllowed || !validLicense) {
+    const { allowed, lookupError } = await getWorkspaceAccess(supabase, user.id);
+    if (!allowed) {
+      // Every signed-in invitee needs the inbox before accepting their first code.
+      // The page excludes unlicensed owned projects and RLS limits shared records.
+      if (request.nextUrl.pathname === "/orientacao") return response;
+      const projectId = request.nextUrl.searchParams.get("projeto");
+      if (request.nextUrl.pathname === "/manuscrito" && projectId &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectId)) {
+        // The RPC checks the current grant and the author's plan, including revoke/expiry.
+        const advisor = await supabase.rpc("scholar_is_project_advisor", { p_project: projectId });
+        if (!advisor.error && advisor.data === true) return response;
+      }
       const target = request.nextUrl.clone();
       // Database/network failures should not silently grant workspace entry.
-      target.pathname = accessError || lookupError ? "/licenca" : "/contratacao";
+      target.pathname = lookupError ? "/licenca" : "/contratacao";
+      if (request.nextUrl.pathname === "/dashboard" && await isAdvisorOnly(supabase, user.id)) {
+        target.pathname = "/orientacao";
+      }
       target.search = "";
       const redirected = NextResponse.redirect(target);
       response.cookies.getAll().forEach(cookie => redirected.cookies.set(cookie));

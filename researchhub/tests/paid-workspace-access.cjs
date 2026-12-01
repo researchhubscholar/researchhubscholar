@@ -21,10 +21,10 @@ assert.equal(hasWorkspaceLicense("member",[organization],[{organization_id:"org-
 assert.equal(hasWorkspaceLicense("member",[organization],[{organization_id:"org-2",active:true}],now),false);
 assert.equal(hasWorkspaceLicense("member",[organization],[{organization_id:"org-1",active:true}],now),true);
 const middleware=fs.readFileSync("middleware.ts","utf8");
-assert(middleware.includes("hasWorkspaceLicense("),"Must check license rather than only the RPC beta flag");
-assert(middleware.includes('"scholar_licenses"'),"Must query license under RLS");
-assert(middleware.includes('"scholar_memberships"'),"Must confirm institutional membership");
-assert(middleware.includes('"/orientacao"'),"Orientation requires paid workspace entitlement");
+const access=fs.readFileSync("lib/access/workspace-license.ts","utf8");
+assert(middleware.includes("getWorkspaceAccess("),"Must check paid author access rather than only the RPC beta flag");
+assert(access.includes('"scholar_licenses"'),"Must query license under RLS");
+assert(access.includes('"scholar_memberships"'),"Must confirm institutional membership");
 assert(middleware.includes('status: 503'),"Unconfigured paid workspace must fail closed");
-assert(middleware.includes('target.pathname = accessError || lookupError ? "/licenca" : "/contratacao"'),"Unpaid must see checkout, not workspace");
+assert(middleware.includes('target.pathname = lookupError ? "/licenca" : "/contratacao"'),"Unpaid author tools must remain blocked");
 console.log("PASS: unpaid beta accounts blocked; paid and entitled trial accounts retained; institutional membership required; no-config fail closed.");

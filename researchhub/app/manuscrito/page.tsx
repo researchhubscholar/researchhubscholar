@@ -10,6 +10,7 @@ import { redirect } from "next/navigation";
 import ActiveProjectPicker from "@/components/projects/active-project-picker";
 import ManuscriptEditor from "@/components/manuscript/manuscript-editor";
 import { supabaseServer } from "@/lib/supabase/server";
+import { accessibleWorkspaceProjects, getWorkspaceAccess } from "@/lib/access/workspace-license";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,12 @@ export default async function ManuscriptPage({ searchParams }: { searchParams: P
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect("/login");
   const params = await searchParams;
-  const { data: projects, error: projectError } = await db.from("research_projects").select("id,owner_id,title,theme,research_question,objective,study_type,population,inclusion_criteria,exclusion_criteria,primary_outcome,variables,methods,analysis_plan,ethics_notes").order("updated_at", { ascending: false });
+  const [projectsResult,workspaceAccess] = await Promise.all([
+    db.from("research_projects").select("id,owner_id,title,theme,research_question,objective,study_type,population,inclusion_criteria,exclusion_criteria,primary_outcome,variables,methods,analysis_plan,ethics_notes").order("updated_at", { ascending: false }),
+    getWorkspaceAccess(db,user.id),
+  ]);
+  const {error:projectError}=projectsResult;
+  const projects=accessibleWorkspaceProjects(projectsResult.data||[],user.id,workspaceAccess.allowed);
   if (projectError) return <p role="alert"><InterfaceText message="screen.24d611e2acfd" /></p>;
   const project = selectedProject(projects || [], params.projeto);
   if (!project) return <ProjectChoice projects={projects || []} requested={params.projeto} path="/manuscrito" label="Manuscrito"/>;

@@ -9,19 +9,22 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import AdvisingWorkspace,{type Advisor,type AdvisorCapacity,type AdvisorInvite,type AdvisingComment,type AdvisingMeeting,type AdvisingProject,type AdvisingVersion} from "@/components/advising/advising-workspace";
 import { supabaseServer } from "@/lib/supabase/server";
+import { accessibleWorkspaceProjects, getWorkspaceAccess } from "@/lib/access/workspace-license";
 
 export const dynamic="force-dynamic";
 export default async function AdvisingPage({searchParams}:{searchParams:Promise<{projeto?:string}>}){
   const requestLocale = await getRequestLocale();
   const uiText = (key: MessageKey) => translate(requestLocale, key);
  const params=await searchParams;const db=await supabaseServer();const {data:{user}}=await db.auth.getUser();if(!user)redirect("/login");
- const [ownResult,linksResult]=await Promise.all([db.from("research_projects").select("id,owner_id,title,theme,progress,status").eq("owner_id",user.id).order("updated_at",{ascending:false}),db.from("scholar_project_collaborators").select("project_id").eq("user_id",user.id).eq("active",true)]);
- const ids=Array.from(new Set([...(ownResult.data||[]).map(item=>item.id),...(linksResult.data||[]).map(item=>item.project_id)]));
- let projects=(ownResult.data||[]) as AdvisingProject[];
+ const [ownResult,linksResult,workspaceAccess]=await Promise.all([db.from("research_projects").select("id,owner_id,title,theme,progress,status").eq("owner_id",user.id).order("updated_at",{ascending:false}),db.from("scholar_project_collaborators").select("project_id").eq("user_id",user.id).eq("active",true),getWorkspaceAccess(db,user.id)]);
+ const ownProjects=workspaceAccess.allowed?(ownResult.data||[]):[];
+ const ids=Array.from(new Set([...ownProjects.map(item=>item.id),...(linksResult.data||[]).map(item=>item.project_id)]));
+ let projects=ownProjects as AdvisingProject[];
  if(ids.length){const result=await db.from("research_projects").select("id,owner_id,title,theme,progress,status").in("id",ids);if(!result.error)projects=(result.data||[]) as AdvisingProject[];}
+ projects=accessibleWorkspaceProjects(projects,user.id,workspaceAccess.allowed);
  if(ownResult.error) return <p role="alert"><InterfaceText message="screen.bd0e6b32780c" /></p>;
  const project=selectedProject(projects, params.projeto);
- if(!project) return <><ProjectChoice projects={projects} requested={params.projeto} sharedOnly={!(ownResult.data||[]).length} path="/orientacao" label={uiText("screen.3126f23d71e8")}/><AdvisingWorkspace userId={user.id} project={null} comments={[]} meetings={[]} versions={[]} advisors={[]} invites={[]} isOwner={false}/></>;
+ if(!project) return <><ProjectChoice projects={projects} requested={params.projeto} sharedOnly={!ownProjects.length} path="/orientacao" label={uiText("screen.3126f23d71e8")}/><AdvisingWorkspace userId={user.id} project={null} comments={[]} meetings={[]} versions={[]} advisors={[]} invites={[]} isOwner={false}/></>;
  let capacity:AdvisorCapacity|null=null;
  let comments:AdvisingComment[]=[];let meetings:AdvisingMeeting[]=[];let versions:AdvisingVersion[]=[];let advisors:Advisor[]=[];let invites:AdvisorInvite[]=[];let moduleError=linksResult.error;
  if(project){const isOwner=project.owner_id===user.id;const results=await Promise.all([db.from("scholar_project_comments").select("id,author_id,section_key,body,status,created_at").eq("project_id",project.id).order("created_at",{ascending:false}),db.from("scholar_advisor_meetings").select("id,created_by,occurred_on,title,notes,next_steps,created_at").eq("project_id",project.id).order("occurred_on",{ascending:false}),db.from("scholar_project_versions").select("id,label,snapshot,created_at").eq("project_id",project.id).order("created_at",{ascending:false}),db.rpc("scholar_project_advisors",{p_project:project.id}),isOwner?db.from("scholar_advisor_invites").select("id,email,expires_at,revoked,redeemed_at").eq("project_id",project.id).order("created_at",{ascending:false}).limit(20):Promise.resolve({data:[],error:null}),isOwner?db.rpc("scholar_advisor_capacity",{p_project:project.id}):Promise.resolve({data:null,error:null})]);if(!results[5].error)capacity=results[5].data as AdvisorCapacity|null;moduleError=results.slice(0,5).find(result=>Boolean(result.error))?.error || moduleError;comments=(results[0].data||[]) as AdvisingComment[];meetings=(results[1].data||[]) as AdvisingMeeting[];versions=(results[2].data||[]) as AdvisingVersion[];advisors=(results[3].data||[]) as Advisor[];invites=(results[4].data||[]) as AdvisorInvite[];}

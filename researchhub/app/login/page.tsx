@@ -54,15 +54,19 @@ export default function LoginPage() {
       router.refresh();
       return;
     }
+    // A free invited advisor enters shared projects before any purchase gate.
+    if (await isAdvisorOnly(supabase, user.id)) {
+      router.push("/orientacao");
+      router.refresh();
+      return;
+    }
     if (!hasAccess) {
       router.push(accessError ? "/licenca" : "/contratacao");
       router.refresh();
       return;
     }
     const { data: profile } = await supabase.from("profiles").select("onboarding_completed, user_type").eq("id", user.id).maybeSingle();
-    if (!profile?.onboarding_completed && await isAdvisorOnly(supabase, user.id)) {
-      router.push("/orientacao");
-    } else if (!profile?.onboarding_completed) {
+    if (!profile?.onboarding_completed) {
       const profileParam = profile?.user_type === "resident" ? "resident" : user.user_metadata?.scholar_stage || "student";
       router.push(`/scholar/onboarding?perfil=${encodeURIComponent(profileParam)}`);
     } else router.push("/dashboard");

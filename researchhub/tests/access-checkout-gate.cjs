@@ -5,16 +5,17 @@ const middleware=fs.readFileSync(path.resolve(__dirname,"../middleware.ts"),"utf
 const onboarding=fs.readFileSync(path.resolve(__dirname,"../app/scholar/onboarding/page.tsx"),"utf8");
 const login=fs.readFileSync(path.resolve(__dirname,"../app/login/page.tsx"),"utf8");
 const signup=fs.readFileSync(path.resolve(__dirname,"../app/cadastro/page.tsx"),"utf8");
-assert.match(middleware,/scholar_product_access_state/);
-assert.match(middleware,/target\.pathname = accessError \|\| lookupError \? "\/licenca" : "\/contratacao"/);
-assert.match(middleware,/hasWorkspaceLicense\(/);
+const access=fs.readFileSync(path.resolve(__dirname,"../lib/access/workspace-license.ts"),"utf8");
+assert.match(access,/scholar_product_access_state/);
+assert.match(middleware,/target\.pathname = lookupError \? "\/licenca" : "\/contratacao"/);
+assert.match(access,/hasWorkspaceLicense\(/);
 assert.match(middleware,/paidWorkspaceRoutes/);
 assert.doesNotMatch(middleware,/paidWorkspaceRoutes\s*=\s*\[[^\]]*"\/contratacao"/);
 assert.match(middleware,/paidWorkspaceRoutes\s*=\s*\[[^\]]*"\/orientacao"/);
 assert.match(middleware,/paidWorkspaceRoutes\s*=\s*\[[^\]]*"\/scholar\/onboarding"/);
 assert.match(onboarding,/supabase\.rpc\("scholar_product_access_state"\)/);
 assert.match(onboarding,/allowed \? "\/dashboard\?onboarding=concluido" : "\/contratacao"/);
-console.log("PASS: email confirmation cannot bypass license gate; contract pages remain reachable; advisor and onboarding workspaces require a license.");
+console.log("PASS: email confirmation cannot bypass paid author access; contract pages and free invitation inbox remain reachable; onboarding requires a license.");
 
 assert.match(login,/supabase\.rpc\("scholar_product_access_state"\)/);
 assert.match(login,/router\.push\(accessError \? "\/licenca" : "\/contratacao"\)/);
