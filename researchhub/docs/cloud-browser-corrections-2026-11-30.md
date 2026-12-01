@@ -36,3 +36,9 @@ Os dois DOCX foram inspecionados no XML e em suas seis páginas renderizadas: se
 O gerador compacto de ideias reutilizava critérios como limitações e métodos como recursos quando havia desenho específico. Esses campos passam a informar explicitamente que a análise específica está pendente, em PT/ES/EN, sem simular informação gerada ou aprovação ética. A função recebe o idioma efetivo da solicitação. Novos testes verificam que campos científicos distintos não são confundidos. Conteúdos históricos não são reescritos.
 
 Instalação e reteste deste complemento serão registrados no relatório final, sem confundi-los com o reteste do preview b853e74 acima.
+
+## Complemento de confiabilidade do desenho — 01/12/2026
+
+A continuação do reteste encontrou uma geração rejeitada por formato de pesquisa incompatível (operação 4a4944f9-246b-4d8f-885b-b82479ed1600). Não foi tratada como sucesso nem convertida artificialmente em outro desenho. O esquema nativo passa a restringir `studyType` ao subtipo solicitado, com rótulos PT/ES/EN, ou aos tipos de revisão quando apenas a categoria foi escolhida. Pedidos ambíguos não recebem escolha arbitrária. Mantêm-se a validação científica posterior, a franquia, os limites e o modelo. Corrigido também o reconhecimento de “cualitativo” em espanhol. Identificador de prompt: `ideas.v8-native-design`.
+
+Os testes verificam os onze desenhos nomeados nos três idiomas, compatibilidade com os limites de comprimento e rejeição de desenho alternativo. O relatório final registra implantação e reteste desta versão, separadamente dos anteriores.

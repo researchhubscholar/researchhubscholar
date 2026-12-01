@@ -63,6 +63,23 @@ for(const [language,word] of [['pt-BR','a avaliar'],['es','por evaluar'],['en','
  const p=output.proposals[0];assert.notEqual(p.limitations,draftProposal.eligibility);assert.notEqual(p.resources,draftProposal.methods);
  assert(p.limitations.includes(word));assert(!p.unresolved.includes(draftProposal.eligibility));assert(!p.ethics.includes('proposta-base'));
 }
+const {ideaDraftResponseSchema,ideaStudyTypes,matchesRequestedIdeaDesign} = require('../lib/ai/ideas.ts');
+for(const [language,label] of [['pt-BR','Revisão narrativa'],['es','Revisión narrativa'],['en','Narrative review']]) {
+ const schema=ideaDraftResponseSchema(specificContext,language);
+ assert.deepEqual(schema.properties.proposals.items.properties.studyType.enum,[label]);
+ assert(matchesRequestedIdeaDesign(label,specificContext));
+}
+assert(!matchesRequestedIdeaDesign('Revisão sistemática',specificContext),'a different design must still be rejected');
+assert.deepEqual(ideaStudyTypes({interest:'Quero comparar coorte e estudo transversal',workType:'open'},'pt-BR'),[],'no arbitrary choice for an ambiguous request');
+assert(ideaStudyTypes({interest:'Revisão de literatura',workType:'review'},'en').every(label=>label.includes('review')));
+assert.deepEqual(ideaStudyTypes({interest:'Um relato de caso',workType:'case'},'es'),['Reporte de caso']);
+for(const interest of ['Coorte retrospectiva','Coorte prospectiva','Coorte','Estudo caso-controle','Estudo transversal','Revisão sistemática','Revisão de escopo','Revisão integrativa','Revisão narrativa','Ensaio clínico randomizado','Estudo qualitativo']) {
+ const context={interest,workType:'open'};
+ for(const language of ['pt-BR','es','en'])for(const label of ideaStudyTypes(context,language)) {
+  assert(label.length>=8,'constrained labels satisfy the draft validator: '+label);
+  assert(matchesRequestedIdeaDesign(label,context),interest+' / '+label);
+ }
+}
 (async()=>{
  const queue=createSerialSave();let revision=0,release,active=0,maxActive=0;
  const gate = new Promise(resolve=>{release=resolve;});

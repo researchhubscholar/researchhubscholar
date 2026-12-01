@@ -41,7 +41,7 @@ assert.match(refinement, /articles\.slice\(0, 5\)/);
 assert.match(refinement, /outputBudget/);
 assert.match(refinement, /completeIdeaRefinement/);
 assert.match(generation, /completeAIIdeasDraft/);
-assert.match(generation, /aiIdeasDraftJsonSchema/);
+assert.match(generation, /ideaDraftResponseSchema\(input.context, input.language\)/);
 assert.match(generation, /automaticIdeasPrompt\(input\.context, input\.language\)/);
 assert.match(generation, /qualityChecks/);
 assert.match(refinement, /ideaRefinementPrompt\(input\.idea, search\.count, articleContext, input\.language\)/);

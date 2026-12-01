@@ -384,17 +384,17 @@ REGRAS DE QUALIDADE
 }
 
 const specificDesigns = [
-  { pattern: /\b(?:coorte retrospectiva|cohorte retrospectiva|retrospective cohort)\b/, group: "original", guidance: "Defina a exposição e a data inicial em registros existentes, com desfecho documentado posteriormente." },
-  { pattern: /\b(?:coorte prospectiva|cohorte prospectiva|prospective cohort)\b/, group: "original", guidance: "Defina a exposição inicial, o seguimento futuro e a janela de observação do desfecho." },
-  { pattern: /\b(?:coorte|cohorte|cohort)\b/, group: "original", guidance: "Defina uma população inicial, a exposição, a sequência temporal e a janela de seguimento." },
-  { pattern: /\b(?:caso[ -]controle|casos? (?:y|e|com) controles?|case[ -]control)\b/, group: "original", guidance: "Selecione casos e controles a partir da mesma população de origem e defina como recuperar a exposição anterior." },
-  { pattern: /\b(?:transversal|cross[ -]sectional)\b/, group: "original", guidance: "Meça exposição e desfecho em um mesmo recorte temporal e evite inferência causal." },
-  { pattern: /\b(?:(?:revisao|revision) sistematica|systematic review)\b/, group: "review", guidance: "Defina elegibilidade, busca, seleção e risco de viés. Meta-análise depende da comparabilidade dos estudos." },
-  { pattern: /\b(?:(?:revisao|revision) de (?:escopo|alcance)|scoping review)\b/, group: "review", guidance: "Mapeie conceitos, características e lacunas da literatura com critérios explícitos de inclusão." },
-  { pattern: /\b(?:(?:revisao|revision) integrativa|integrative review)\b/, group: "review", guidance: "Defina busca, seleção e síntese de evidências de desenhos variados." },
-  { pattern: /\b(?:(?:revisao|revision) narrativa|narrative review)\b/, group: "review", guidance: "Delimite o escopo e explicite como as fontes serão escolhidas e sintetizadas." },
-  { pattern: /\b(?:ensaio (?:clinico )?(?:controlado )?randomizado|ensayo (?:clinico )?(?:controlado )?aleatorizado|randomized (?:controlled |clinical )?trial)\b/, group: "original", guidance: "Defina intervenção, comparador, randomização e desfecho. Confirme acesso, equipe, viabilidade e aprovação ética." },
-  { pattern: /\b(?:(?:estudo |estudio )?qualitativ[oa]|qualitative (?:study|research))\b/, group: "original", guidance: "Defina amostragem intencional, coleta qualitativa e método de análise interpretativa." },
+  { names: ["Coorte retrospectiva", "Cohorte retrospectiva", "Retrospective cohort"], pattern: /\b(?:coorte retrospectiva|cohorte retrospectiva|retrospective cohort)\b/, group: "original", guidance: "Defina a exposição e a data inicial em registros existentes, com desfecho documentado posteriormente." },
+  { names: ["Coorte prospectiva", "Cohorte prospectiva", "Prospective cohort"], pattern: /\b(?:coorte prospectiva|cohorte prospectiva|prospective cohort)\b/, group: "original", guidance: "Defina a exposição inicial, o seguimento futuro e a janela de observação do desfecho." },
+  { names: ["Estudo de coorte", "Estudio de cohorte", "Cohort study"], pattern: /\b(?:coorte|cohorte|cohort)\b/, group: "original", guidance: "Defina uma população inicial, a exposição, a sequência temporal e a janela de seguimento." },
+  { names: ["Caso-controle", "Casos y controles", "Case-control"], pattern: /\b(?:caso[ -]controle|casos? (?:y|e|com) controles?|case[ -]control)\b/, group: "original", guidance: "Selecione casos e controles a partir da mesma população de origem e defina como recuperar a exposição anterior." },
+  { names: ["Estudo transversal", "Estudio transversal", "Cross-sectional study"], pattern: /\b(?:transversal|cross[ -]sectional)\b/, group: "original", guidance: "Meça exposição e desfecho em um mesmo recorte temporal e evite inferência causal." },
+  { names: ["Revisão sistemática", "Revisión sistemática", "Systematic review"], pattern: /\b(?:(?:revisao|revision) sistematica|systematic review)\b/, group: "review", guidance: "Defina elegibilidade, busca, seleção e risco de viés. Meta-análise depende da comparabilidade dos estudos." },
+  { names: ["Revisão de escopo", "Revisión de alcance", "Scoping review"], pattern: /\b(?:(?:revisao|revision) de (?:escopo|alcance)|scoping review)\b/, group: "review", guidance: "Mapeie conceitos, características e lacunas da literatura com critérios explícitos de inclusão." },
+  { names: ["Revisão integrativa", "Revisión integrativa", "Integrative review"], pattern: /\b(?:(?:revisao|revision) integrativa|integrative review)\b/, group: "review", guidance: "Defina busca, seleção e síntese de evidências de desenhos variados." },
+  { names: ["Revisão narrativa", "Revisión narrativa", "Narrative review"], pattern: /\b(?:(?:revisao|revision) narrativa|narrative review)\b/, group: "review", guidance: "Delimite o escopo e explicite como as fontes serão escolhidas e sintetizadas." },
+  { names: ["Ensaio clínico randomizado", "Ensayo clínico aleatorizado", "Randomized clinical trial"], pattern: /\b(?:ensaio (?:clinico )?(?:controlado )?randomizado|ensayo (?:clinico )?(?:controlado )?aleatorizado|randomized (?:controlled |clinical )?trial)\b/, group: "original", guidance: "Defina intervenção, comparador, randomização e desfecho. Confirme acesso, equipe, viabilidade e aprovação ética." },
+  { names: ["Estudo qualitativo", "Estudio cualitativo", "Qualitative study"], pattern: /\b(?:(?:estudo |estudio )?(?:qualitativ[oa]|cualitativ[oa])|qualitative (?:study|research))\b/, group: "original", guidance: "Defina amostragem intencional, coleta qualitativa e método de análise interpretativa." },
 ] as const;
 
 function normalizedDesignText(text: string) {
@@ -441,6 +441,24 @@ export function matchesRequestedIdeaFormat(studyType: string, workType: Context[
   if (workType === "case") return /^(?:relato (?:de caso|clinico)|reporte (?:de caso|clinico)|caso clinico|(?:clinical )?case report)$/.test(label);
   if (workType === "review") return /\b(?:revisao|revision|review)\b/.test(label);
   return true;
+}
+
+/** Constrain the declaration before generation; do not rename a different study afterwards. */
+export function ideaStudyTypes(context: Context, language: OutputLanguage) {
+  const localeIndex = language === "es" ? 1 : language === "en" ? 2 : 0;
+  if (context.workType === "case") return [["Relato de caso", "Reporte de caso", "Case report"][localeIndex]];
+  const design = requestedIdeaDesign(context);
+  if (design) return [design.names[localeIndex]];
+  return context.workType === "review" ? specificDesigns.filter(item => item.group === "review").map(item => item.names[localeIndex]) : [];
+}
+
+export function ideaDraftResponseSchema(context: Context, language: OutputLanguage): JSONSchema7 {
+  const allowed = ideaStudyTypes(context, language);
+  if (!allowed.length) return aiIdeasDraftJsonSchema;
+  const proposals = aiIdeasDraftJsonSchema.properties!.proposals as JSONSchema7;
+  const item = proposals.items as JSONSchema7;
+  return { ...aiIdeasDraftJsonSchema, properties: { ...aiIdeasDraftJsonSchema.properties,
+    proposals: { ...proposals, items: { ...item, properties: { ...item.properties, studyType: { type: "string", enum: allowed } } } } } };
 }
 
 export function automaticIdeasPrompt(context: Context, language: OutputLanguage = "pt-BR") {

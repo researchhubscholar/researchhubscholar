@@ -7,7 +7,7 @@ import { chooseWallet, walletsForOperation, requestedWallet } from "@/lib/ai/wal
 import { NextResponse } from "next/server";
 import { generateText, Output, jsonSchema, type JSONSchema7 } from "ai";
 import { scholarAI, scholarAIProviderOptions, scholarAIModels, scholarAIReady, estimatedCost, retryWithFallback, providerErrorDiagnostic } from "@/lib/ai/config";
-import { aiIdeasDraftJsonSchema, automaticIdeasPrompt, matchesRequestedIdeaFormat, matchesRequestedIdeaDesign, requestedIdeaDesign, completeAIIdeasDraft, isAIProposal, isAIIdeasDraft, isAIIdeasOutput, mergeAIProposals, proposalQualityIssues, proposalStructureIssues, type AIIdeasOutput, validateIdeasRequest } from "@/lib/ai/ideas";
+import { ideaDraftResponseSchema, automaticIdeasPrompt, matchesRequestedIdeaFormat, matchesRequestedIdeaDesign, requestedIdeaDesign, completeAIIdeasDraft, isAIProposal, isAIIdeasDraft, isAIIdeasOutput, mergeAIProposals, proposalQualityIssues, proposalStructureIssues, type AIIdeasOutput, validateIdeasRequest } from "@/lib/ai/ideas";
 import { outputBudget, promptForJson } from "@/lib/ai/structured-output";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -79,7 +79,7 @@ async function generateStructured<T>(schema: JSONSchema7, prompt: string, maxOut
     if (remaining < 10_000) throw new Error("A geração atingiu o prazo máximo de espera. Tente novamente em instantes.");
     try {
       const result = await generateText({
-        model: candidate.model, reasoning: scholarAI.reasoning, providerOptions: scholarAIProviderOptions,
+        model: candidate.model, reasoning: scholarAI.reasoning, providerOptions: {openai:{...scholarAIProviderOptions.openai,strictJsonSchema:true}},
         output: Output.object({ schema: jsonSchema<T>(schema) }),
         instructions: "Produza planejamento científico responsável. Nunca invente referências, resultados, instrumentos validados ou autorizações.",
         maxOutputTokens: budget,
@@ -130,7 +130,7 @@ export async function POST(request: Request) {
     if (reserveError) throw reserveError;
     reserved = true;
     const snapshot = { context: input.context, ideas: input.ideas, projectId: input.projectId, language: input.language };
-    const { error: artifactError } = await admin.from("scholar_generation_artifacts").insert({ usage_id: operationId, user_id: user.id, prompt_version: scholarAI.promptVersion, input_snapshot: snapshot });
+    const { error: artifactError } = await admin.from("scholar_generation_artifacts").insert({ usage_id: operationId, user_id: user.id, prompt_version: "ideas.v8-native-design", input_snapshot: snapshot });
     if (artifactError) throw artifactError;
 
     if (license.mode === "simulation") {
@@ -146,7 +146,7 @@ export async function POST(request: Request) {
       return reply(request,{ operationId, language:input.language, mode: "simulation", ideas: input.ideas, caution: simulated.caution, usage: { inputTokens: 0, outputTokens: 1, costUsd: 0 } });
     }
 
-    const generation = await generateStructured(aiIdeasDraftJsonSchema, automaticIdeasPrompt(input.context, input.language), 4_300, isAIIdeasDraft, value => { metering = providerMetering(value) || metering; });
+    const generation = await generateStructured(ideaDraftResponseSchema(input.context, input.language), automaticIdeasPrompt(input.context, input.language), 4_300, isAIIdeasDraft, value => { metering = providerMetering(value) || metering; });
     const output: AIIdeasOutput = completeAIIdeasDraft(generation.output, input.ideas, input.context, input.language);
     if (!Array.isArray(output.proposals) || output.proposals.length !== 3) throw new Error("A IA não retornou as três propostas esperadas.");
     for (const proposal of output.proposals) {
