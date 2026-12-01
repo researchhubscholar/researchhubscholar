@@ -17,6 +17,8 @@ const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
  create function digest(v text,a text) returns bytea language sql as $$select decode(md5(v),'hex')$$;`);
  const manifest=JSON.parse(fs.readFileSync('supabase/migrations-manifest.json','utf8'));
  for(const f of manifest.files.filter(f=>f.kind==='schema'))await db.exec(fs.readFileSync('supabase/'+f.file,'utf8').replace('create extension if not exists "pgcrypto";',''));
+ // The newly inventoried coupon-window DDL must also tolerate reapplication.
+ await db.exec(fs.readFileSync('supabase/scholar_campaign_coupon_window.sql','utf8'));
  await db.exec(fs.readFileSync('supabase/scholar_account_deletion.sql','utf8'));
  await db.exec(fs.readFileSync('supabase/scholar_library_pdf.sql','utf8'));
  const A=id(1),U=id(2),V=id(3),S=id(4),P=id(10),Q=id(11),O=id(12),M=id(13);
