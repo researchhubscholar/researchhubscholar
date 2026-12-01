@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import AuthoredText from "@/components/i18n/authored-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { postAI, AIRequestError, readAIUsage, type AIUsage } from "@/lib/ai/client-request";
 import { isAssistantOutput } from "@/lib/ai/assist";
@@ -86,7 +87,7 @@ export default function ManuscriptSectionDraftBeta({
       <div>
         <p className="text-xs uppercase tracking-wide text-teal">ResearchHub · Beta</p>
         <h3 className="text-base font-medium mt-1">{es?"Escribir con IA":"Escrever com IA"} · {heading}</h3>
-        <p className="text-xs text-ink-soft mt-1">{descriptions[sectionKey]}</p>
+        <p className="text-xs text-ink-soft mt-1"><AuthoredText text={descriptions[sectionKey]} /></p>
       </div>
       <button type="button" onClick={()=>setOpen(v=>!v)} className="rounded-card bg-teal text-white px-4 py-2 text-sm">
         {open?(es?"Cerrar":"Fechar"):(es?"Escribir con IA · Beta":"Escrever com IA · Beta")}
@@ -98,27 +99,27 @@ export default function ManuscriptSectionDraftBeta({
           "O texto utiliza o protocolo e as seções salvas no ResearchHub. Procedimentos e resultados não registrados não serão inventados."}
       </p>
       {["discussion","conclusion","abstract"].includes(sectionKey) && <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-card p-3">
-        Salve as seções anteriores antes de gerar este texto. O ResearchHub usa o conteúdo salvo, não alterações ainda em edição.
+        <AuthoredText text="Salve as seções anteriores antes de gerar este texto. O ResearchHub usa o conteúdo salvo, não alterações ainda em edição." />
       </p>}
       {sectionKey==="results" && <div className="rounded-card border border-line bg-white p-3 space-y-3">
         <p className="text-sm font-medium">{es?"Cómo preparar los resultados":"Como preparar os Resultados"}</p>
         <label className="flex items-start gap-2 text-xs">
           <input type="radio" name={"results-mode-"+projectId} value="data" checked={resultsMode==="data"}
             disabled={busy} onChange={()=>setResultsMode("data")} className="mt-0.5" />
-          <span><strong>Redigir a partir dos dados registrados.</strong> Considera o texto salvo no manuscrito, estatísticas agregadas e, para revisões, a triagem e a matriz de estudos incluídos.</span>
+          <span><strong>{es ? "Redactar a partir de los datos registrados." : "Redigir a partir dos dados registrados."}</strong> {es ? "Considera el texto guardado, las estadísticas agregadas y, para revisiones, la selección y la matriz de estudios incluidos." : "Considera o texto salvo no manuscrito, estatísticas agregadas e, para revisões, a triagem e a matriz de estudos incluídos."}</span>
         </label>
         <label className="flex items-start gap-2 text-xs">
           <input type="radio" name={"results-mode-"+projectId} value="outline" checked={resultsMode==="outline"}
             disabled={busy} onChange={()=>setResultsMode("outline")} className="mt-0.5" />
-          <span><strong>Criar apenas uma estrutura guiada.</strong> Campos para preencher, sem dados ou achados inventados.</span>
+          <span><strong>{es ? "Crear solo una estructura guiada." : "Criar apenas uma estrutura guiada."}</strong> {es ? "Campos para completar, sin datos ni hallazgos inventados." : "Campos para preencher, sem dados ou achados inventados."}</span>
         </label>
-        <p className="text-xs text-ink-soft">A IA nunca deve analisar registros identificáveis de pacientes, presumir estudos elegíveis ou inventar testes estatísticos.</p>
+        <p className="text-xs text-ink-soft"><AuthoredText text="A IA nunca deve analisar registros identificáveis de pacientes, presumir estudos elegíveis ou inventar testes estatísticos." /></p>
         <Link href={"/resultados?projeto="+encodeURIComponent(projectId)} className="text-xs text-teal underline">
-          Conferir dados e triagem no módulo Resultados
+          {es ? "Revisar datos y selección en el módulo Resultados" : "Conferir dados e triagem no módulo Resultados"}
         </Link>
       </div>}
       {sectionKey==="abstract" && <p className="rounded-card bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950">
-        Se a Discussão ou a Conclusão estiverem pendentes, o ResearchHub preparará um <strong>Resumo provisório</strong>, com os pontos não concluídos identificados. Não estará pronto para submissão.
+        {es ? <>Si la discusión o la conclusión están pendientes, ResearchHub preparará un <strong>resumen provisional</strong>, con los puntos pendientes identificados. No estará listo para enviar.</> : <>Se a Discussão ou a Conclusão estiverem pendentes, o ResearchHub preparará um <strong>Resumo provisório</strong>, com os pontos não concluídos identificados. Não estará pronto para submissão.</>}
       </p>}
       <label className="block text-sm">{es?"Idioma":"Idioma do texto"}
         <select value={language} onChange={e=>setLanguage(e.target.value)}
@@ -130,37 +131,37 @@ export default function ManuscriptSectionDraftBeta({
       {checkResearchData && <label className="flex items-start gap-2 text-xs text-ink-soft">
         <input type="checkbox" className="mt-0.5" checked={acknowledged} disabled={busy}
           onChange={e=>setAcknowledged(e.target.checked)} />
-        <span>Confirmo que os dados já salvos são meus dados de pesquisa ou informações revisadas, e que conferirei toda afirmação antes de utilizar o texto.</span>
+        <span><AuthoredText text="Confirmo que os dados já salvos são meus dados de pesquisa ou informações revisadas, e que conferirei toda afirmação antes de utilizar o texto." /></span>
       </label>}
       <button type="button" disabled={busy||(checkResearchData&&!acknowledged)}
         onClick={()=>void generate()} className="rounded-card bg-ink px-5 py-3 text-sm text-white disabled:opacity-50">
         {busy?(es?"Preparando el texto…":"Preparando o texto…"):(es?"Preparar borrador":"Preparar rascunho")}
       </button>
-      {error && <p role="alert" className="text-sm text-red-700">{error}
-        {operationId&&<Link href={"/geracoes/"+operationId} className="underline ml-2">Ver geração</Link>}
+      {error && <p role="alert" className="text-sm text-red-700"><AuthoredText text={error} />
+        {operationId&&<Link href={"/geracoes/"+operationId} className="underline ml-2">{es ? "Ver generación" : "Ver geração"}</Link>}
       </p>}
       {suggestion && <div className="rounded-card border border-line bg-white p-4 space-y-3">
         <p className="text-sm font-medium">{es?"Vista previa revisable":"Prévia para revisão"}</p>
         {sectionKey==="results" && <p className="text-xs text-ink-soft">
-          {resultsMode==="outline"?"Estrutura guiada, sem inventar achados.":resultsEvidenceStatus==="available"
+          <AuthoredText text={resultsMode==="outline"?"Estrutura guiada, sem inventar achados.":resultsEvidenceStatus==="available"
             ?"Fontes utilizadas: texto salvo e indicadores agregados do módulo Resultados; confira os números e as matrizes antes de aplicar."
-            :"Fontes utilizadas: texto já salvo no manuscrito; para incluir estatísticas e estudos incluídos, registre-os no módulo Resultados."}
+            :"Fontes utilizadas: texto já salvo no manuscrito; para incluir estatísticas e estudos incluídos, registre-os no módulo Resultados."} />
         </p>}
         {sectionKey==="abstract" && suggestion.proposed.includes("PROVIS") && <p className="text-xs text-amber-900">
-          Este rascunho contém seções pendentes. Revise e finalize antes de utilizar em trabalhos acadêmicos.
+          <AuthoredText text="Este rascunho contém seções pendentes. Revise e finalize antes de utilizar em trabalhos acadêmicos." />
         </p>}
         <textarea rows={12} value={suggestion.proposed} disabled={busy}
           onChange={e=>setSuggestion(v=>v?{...v,proposed:e.target.value}:v)}
           className="w-full rounded-card border border-line p-3 text-sm leading-relaxed" />
         {suggestion.warnings.length>0 && <div className="rounded-card border border-amber-200 bg-amber-50 p-3">
-          <p className="text-xs font-medium text-amber-900">Pontos para conferir</p>
+          <p className="text-xs font-medium text-amber-900">{es ? "Puntos por revisar" : "Pontos para conferir"}</p>
           <ul className="list-disc pl-5 text-xs text-amber-950 mt-2 space-y-1">
             {suggestion.warnings.map((w,i)=><li key={i}>{w}</li>)}
           </ul>
         </div>}
         <p className="text-xs text-ink-soft">{suggestion.usage
-          ? (suggestion.usage.inputTokens+suggestion.usage.outputTokens).toLocaleString("pt-BR")+" tokens consumidos"
-          : "Consulte a geração para verificar os tokens."}
+          ? (suggestion.usage.inputTokens+suggestion.usage.outputTokens).toLocaleString(es ? "es" : "pt-BR")+" tokens consumidos"
+          : (es ? "Consulta la generación para comprobar los tokens." : "Consulte a geração para verificar os tokens.")}
         </p>
         <div className="flex flex-wrap gap-3">
           <button type="button" disabled={busy||!suggestion.proposed.trim()||content!==suggestion.original}
@@ -170,7 +171,7 @@ export default function ManuscriptSectionDraftBeta({
           <button type="button" disabled={busy} onClick={()=>setSuggestion(null)}
             className="text-sm text-teal underline">{es?"Descartar":"Descartar"}</button>
           {suggestion.operationId&&<Link href={"/geracoes/"+suggestion.operationId}
-            className="text-xs text-teal underline self-center">Ver geração</Link>}
+            className="text-xs text-teal underline self-center">{es ? "Ver generación" : "Ver geração"}</Link>}
         </div>
       </div>}
     </div>}

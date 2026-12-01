@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import AuthoredText from "@/components/i18n/authored-text";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { AIRequestError, postAI, readAIUsage, type AIUsage } from "@/lib/ai/client-request";
 import { isAssistantOutput } from "@/lib/ai/assist";
@@ -158,7 +159,7 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
     finally { inFlight.current = false; setBusy(false); }
   }
 
-  return <section className="mt-5 rounded-card border border-teal/30 bg-teal-soft/40 p-4" aria-label="Escrever com IA Beta">
+  return <section className="mt-5 rounded-card border border-teal/30 bg-teal-soft/40 p-4" aria-label={es ? "Escribir con IA Beta" : "Escrever com IA Beta"}>
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
         <p className="text-xs uppercase tracking-wide text-teal">ResearchHub · Beta</p>
@@ -190,10 +191,10 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
         <summary className="cursor-pointer text-sm text-teal">{es ? "Protocolo que orienta la redacción" : "Protocolo que orienta a redação"}</summary>
         <div className="mt-3 space-y-2 text-xs text-ink-soft">{(() => {
           const p=project as {research_question?:string;objective?:string;population?:string;study_type?:string};
-          return <><p><strong>Pergunta:</strong> {p.research_question || "Não definida"}</p>
-            <p><strong>Objetivo:</strong> {p.objective || "Não definido"}</p>
-            <p><strong>População:</strong> {p.population || "Não definida"}</p>
-            <p><strong>Desenho:</strong> {p.study_type || "Não definido"}</p></>;
+          return <><p><strong>{es ? "Pregunta:" : "Pergunta:"}</strong> {p.research_question || (es ? "No definida" : "Não definida")}</p>
+            <p><strong>Objetivo:</strong> {p.objective || (es ? "No definido" : "Não definido")}</p>
+            <p><strong>{es ? "Población:" : "População:"}</strong> {p.population || (es ? "No definida" : "Não definida")}</p>
+            <p><strong>{es ? "Diseño:" : "Desenho:"}</strong> {p.study_type || (es ? "No definido" : "Não definido")}</p></>;
         })()}</div>
       </details>
       <div className="grid gap-2 max-h-80 overflow-y-auto pr-1">
@@ -203,7 +204,7 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
             onChange={() => { setSuggestion(null); setSelected(list => list.includes(article.id)
               ? list.filter(id => id !== article.id) : [...list, article.id]); }} />
           <span className="min-w-0">{article.title}<span className="block text-xs text-ink-soft">
-            {article.pmid ? `PMID: ${article.pmid}` : article.doi ? `DOI: ${article.doi}` : "Sem identificador"}
+            {article.pmid ? `PMID: ${article.pmid}` : article.doi ? `DOI: ${article.doi}` : (es ? "Sin identificador" : "Sem identificador")}
             {" · "}{article.abstract ? (es ? "Resumen disponible" : "Resumo disponível") : (es ? "Sin resumen" : "Sem resumo")}
           </span></span>
         </label>)}
@@ -223,11 +224,11 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
       <p className="text-xs text-ink-soft">{es
         ? "Todos los artículos seleccionados se examinan en lotes de 5. Cada lote consume tokens; solo los más pertinentes se citan en la sección."
         : "Todos os artigos selecionados serão avaliados em lotes de cinco. Cada lote consome tokens; apenas os mais pertinentes precisam aparecer nas citações da seção."}</p>
-      <p className="text-xs text-ink-soft">{selected.length ? Math.ceil(selected.length/5)+1 : 0} operações de IA previstas ({Math.ceil(selected.length/5)} lotes + síntese final), sujeitas à franquia e aos limites da licença.</p>
+      <p className="text-xs text-ink-soft">{es ? `${selected.length ? Math.ceil(selected.length/5)+1 : 0} operaciones de IA previstas (${Math.ceil(selected.length/5)} lotes + síntesis final), sujetas a la cuota y a los límites de la licencia.` : `${selected.length ? Math.ceil(selected.length/5)+1 : 0} operações de IA previstas (${Math.ceil(selected.length/5)} lotes + síntese final), sujeitas à franquia e aos limites da licença.`}</p>
       {selected.length > 25 && <label className="flex items-start gap-2 text-xs text-ink-soft">
         <input type="checkbox" checked={largeApproved} disabled={busy}
           onChange={event=>setLargeApproved(event.target.checked)} className="mt-0.5"/>
-        <span>Estou ciente de que analisar muitos artigos exige várias operações de IA e consome tokens a cada lote.</span>
+        <span><AuthoredText text="Estou ciente de que analisar muitos artigos exige várias operações de IA e consome tokens a cada lote." /></span>
       </label>}
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" disabled={busy || !selected.length || (selected.length>25 && !largeApproved)}
@@ -246,11 +247,11 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
       </div>
       {(busy || stage) && <div role="status" className="rounded-card border border-teal/20 bg-white p-3 space-y-2">
         <p className="text-sm font-medium text-teal">{stage || (es ? "Procesando…" : "Processando…")}</p>
-        {progress.total > 0 && <><p className="text-xs text-ink-soft">{progress.done} / {progress.total} artigos analisados</p>
+        {progress.total > 0 && <><p className="text-xs text-ink-soft">{progress.done} / {progress.total} {es ? "artículos analizados" : "artigos analisados"}</p>
           <div className="h-2 bg-paper rounded-full overflow-hidden"><div className="h-full bg-teal transition-all"
             style={{width:(Math.min(100,progress.done/progress.total*100))+"%"}} /></div></>}
       </div>}
-      {error && <p role="alert" className="text-sm text-red-700">{error}
+      {error && <p role="alert" className="text-sm text-red-700"><AuthoredText text={error} />
         {operationId && <Link href={`/geracoes/${operationId}`} className="ml-2 underline">Ver registro</Link>}
       </p>}
       {suggestion && <div className="rounded-card border border-line bg-white p-4 space-y-4">
@@ -262,12 +263,12 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
           value={suggestion.proposed} disabled={busy || suggestion.simulated}
           onChange={e => setSuggestion(s => s ? { ...s, proposed: e.target.value } : s)} />
         <div className="space-y-1">
-          <p className="text-sm font-medium">Referências citadas e material consultado</p>
-          <p className="text-xs text-ink-soft">Os números refletem a bibliografia já vinculada ao manuscrito; a ordem pode diferir da seleção de artigos acima.</p>
-          <p className="text-xs text-ink-soft">{suggestion.considered} artigos avaliados · {suggestion.relevant} com evidências relacionadas · {suggestion.sourceIds.length} citados no rascunho.</p>
+          <p className="text-sm font-medium">{es ? "Referencias citadas y material consultado" : "Referências citadas e material consultado"}</p>
+          <p className="text-xs text-ink-soft"><AuthoredText text="Os números refletem a bibliografia já vinculada ao manuscrito; a ordem pode diferir da seleção de artigos acima." /></p>
+          <p className="text-xs text-ink-soft">{es ? `${suggestion.considered} artículos evaluados · ${suggestion.relevant} con evidencias relacionadas · ${suggestion.sourceIds.length} citados en el borrador.` : `${suggestion.considered} artigos avaliados · ${suggestion.relevant} com evidências relacionadas · ${suggestion.sourceIds.length} citados no rascunho.`}</p>
           {suggestion.sources.map(s => <p className="text-xs text-ink-soft" key={s.id}>
             [{citationIds.includes(s.id) ? citationIds.indexOf(s.id) + 1 : citationIds.length + suggestion.sourceIds.filter(id => !citationIds.includes(id)).indexOf(s.id) + 1}] · {s.title} {s.pmid && /^\d+$/.test(s.pmid) && <a className="underline text-teal" href={`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`} target="_blank" rel="noopener noreferrer">PMID {s.pmid}</a>} — {s.evidenceLevel === "licensed_full_text" ?
-              `trechos do texto completo permitido (${s.license || "licença"})` : "apenas resumo científico"}
+              (es ? `fragmentos del texto completo permitido (${s.license || "licencia"})` : `trechos do texto completo permitido (${s.license || "licença"})`) : (es ? "solo resumen científico" : "apenas resumo científico")}
           </p>)}
         </div>
         {suggestion.warnings.length > 0 && <div className="rounded-card border border-amber-200 bg-amber-50 p-3">
@@ -277,19 +278,19 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
           </ul>
         </div>}
         {suggestion.anchors.length > 0 && <details className="rounded-card border border-line p-3">
-          <summary className="text-sm cursor-pointer text-teal">Ver trechos que sustentam cada citação</summary>
-          <p className="mt-2 text-xs text-ink-soft">Os trechos foram conferidos literalmente na fonte. A interpretação de cada afirmação ainda precisa de revisão científica.</p>
+          <summary className="text-sm cursor-pointer text-teal">{es ? "Ver fragmentos que respaldan cada cita" : "Ver trechos que sustentam cada citação"}</summary>
+          <p className="mt-2 text-xs text-ink-soft"><AuthoredText text="Os trechos foram conferidos literalmente na fonte. A interpretação de cada afirmação ainda precisa de revisão científica." /></p>
           <div className="mt-3 space-y-2">{suggestion.anchors.map((anchor, i) => {
             const source = suggestion.sources.find(s => s.label === anchor.id);
             return <div key={i} className="border-t border-line pt-2">
-              <p className="text-xs font-medium">{i + 1}. {source?.title || anchor.id} · {anchor.kind === "abstract" ? "Resumo" : "Trecho de texto completo"}</p>
+              <p className="text-xs font-medium">{i + 1}. {source?.title || anchor.id} · {anchor.kind === "abstract" ? (es ? "Resumen" : "Resumo") : (es ? "Fragmento del texto completo" : "Trecho de texto completo")}</p>
               <p className="text-xs text-ink-soft mt-1">“{anchor.quote}”</p>
             </div>;
           })}</div>
         </details>}
         <p className="text-xs text-ink-soft">{suggestion.usage
-          ? `${(suggestion.usage.inputTokens + suggestion.usage.outputTokens).toLocaleString("pt-BR")} tokens na síntese final; os lotes anteriores são contabilizados separadamente`
-          : "Consulte o registro da geração para verificar o consumo."}</p>
+          ? (es ? `${(suggestion.usage.inputTokens + suggestion.usage.outputTokens).toLocaleString("es")} tokens en la síntesis final; los lotes anteriores se contabilizan por separado` : `${(suggestion.usage.inputTokens + suggestion.usage.outputTokens).toLocaleString("pt-BR")} tokens na síntese final; os lotes anteriores são contabilizados separadamente`)
+          : (es ? "Consulta el registro de la generación para comprobar el consumo." : "Consulte o registro da geração para verificar o consumo.")}</p>
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => void accept()}
             disabled={busy || suggestion.simulated || !suggestion.proposed.trim() || content !== suggestion.original}
@@ -299,7 +300,7 @@ export default function ManuscriptDraftBeta({ sectionKey, heading, content, proj
           <button type="button" disabled={busy} onClick={() => setSuggestion(null)}
             className="text-sm text-teal underline">{es ? "Descartar" : "Descartar"}</button>
           {suggestion.operationId && <Link href={`/geracoes/${suggestion.operationId}`}
-            className="text-xs text-teal underline self-center">Ver geração</Link>}
+            className="text-xs text-teal underline self-center">{es ? "Ver generación" : "Ver geração"}</Link>}
         </div>
       </div>}
     </div>}
