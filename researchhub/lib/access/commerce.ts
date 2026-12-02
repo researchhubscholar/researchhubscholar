@@ -1,4 +1,4 @@
-import { plans, policy, type PlanKey } from "./plans";
+import { plans, policy, isAnnualPlan, type PlanKey } from "./plans";
 
 export const institutionalPlans = {
   essential: { name: "Essencial", annualSeatCents: 48000, tokensPerSeat: 3000000 },
@@ -7,7 +7,7 @@ export const institutionalPlans = {
 } as const;
 
 export type CommerceKind = "individual" | "institutional" | "recharge";
-export type BillingSchedule = "annual" | "12x";
+export type BillingSchedule = "annual" | "12x" | "upfront";
 
 export function localQuote(kind: CommerceKind, plan: PlanKey, seats = 1, quantity = 1) {
   const safeSeats = kind === "institutional" ? Math.min(10000, Math.max(1, Math.trunc(seats))) : 1;
@@ -21,8 +21,9 @@ export function localQuote(kind: CommerceKind, plan: PlanKey, seats = 1, quantit
       quantity: safeQuantity,
     };
   }
-  const item = kind === "institutional" ? institutionalPlans[plan] : plans[plan];
-  const unitAmountCents = "annualSeatCents" in item ? item.annualSeatCents : item.annualCents;
+  if (kind === "institutional" && !isAnnualPlan(plan)) throw new Error("Plano institucional inválido.");
+  const item = kind === "institutional" ? institutionalPlans[plan as keyof typeof institutionalPlans] : plans[plan];
+  const unitAmountCents = "annualSeatCents" in item ? item.annualSeatCents : item.priceCents;
   const tokensPerUnit = "tokensPerSeat" in item ? item.tokensPerSeat : item.tokens;
   return {
     unitAmountCents,

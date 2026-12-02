@@ -39,6 +39,9 @@ const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
  for(const column of ['owner','owner_id']){await db.query(`insert into storage.objects(id,${column}) values($1,$2)`,[id(100),U]);await as(A,'service_role');await assert.rejects(db.query('select scholar_deletion_claim($1,$2,$3)',[A,R,'target@test']),/BLOCKED/);await db.exec('reset role');await db.query('delete from storage.objects where id=$1',[id(100)]);}
  // In-flight generations must settle before deleting their account.
  await db.query("insert into scholar_licenses(id,owner_id,plan,ends_at,token_allowance) values($1,$2,'essential',now()+interval '1 year',10000)",[id(110),U]);await db.query('insert into scholar_wallets(id,license_id,user_id,allowance) values($1,$2,$3,10000)',[id(111),id(110),U]);await db.query("insert into scholar_usage(id,wallet_id,user_id,feature,model,mode,reserved_tokens) values($1,$2,$3,'protocol','test','simulation',10000)",[id(112),id(111),U]);await as(A,'service_role');await assert.rejects(db.query('select scholar_deletion_claim($1,$2,$3)',[A,R,'target@test']),/BLOCKED/);await db.exec('reset role');await db.query("update scholar_usage set status='failed' where id=$1",[id(112)]);
+ // Project fixtures represent licensed authors under the current write policy.
+ await db.query("update scholar_licenses set status='active' where id=$1",[id(110)]);
+ await db.query("insert into scholar_licenses(owner_id,plan,status,ends_at,token_allowance) values($1,'essential','active',now()+interval '1 year',10000)",[V]);
  await db.query('insert into research_projects(id,owner_id,title) values($1,$2,$3),($4,$5,$6)',[P,U,'PRIVATE TARGET',Q,V,'KEEP OTHER']);
  await db.query("insert into library_articles(id,owner_id,project_id,title,pmid) values($1,$2,$3,'PRIVATE ARTICLE','123'),($4,$5,$6,'KEEP ARTICLE','456')",[id(20),U,P,id(21),V,Q]);
  await db.query("insert into evidence_matrix(owner_id,project_id,article_id,notes) values($1,$2,$3,'PRIVATE NOTES')",[U,P,id(20)]);

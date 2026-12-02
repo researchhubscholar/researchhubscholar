@@ -13,7 +13,7 @@ import InterfaceText from "@/components/i18n/interface-text";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { localQuote, requestStatus, type BillingSchedule, type CommerceKind } from "@/lib/access/commerce";
-import { money, plans, type PlanKey } from "@/lib/access/plans";
+import { money, plans, annualPlans, isFlexiblePlan, type PlanKey } from "@/lib/access/plans";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 
 type PurchaseRequest = {
@@ -36,6 +36,8 @@ type LicenseOption = {
   organization_id: string | null;
   plan: PlanKey;
   status: string;
+  starts_at: string;
+  ends_at: string;
 };
 
 export default function CommercePage() {
@@ -63,7 +65,9 @@ export default function CommercePage() {
   const [quoteLoading, setQuoteLoading] = useState(false);
   const [quoteError, setQuoteError] = useState("");
 
-  const quote = useMemo(() => localQuote(kind, plan, seats), [kind, plan, seats]);
+  const selectedPlan = kind === "institutional" && isFlexiblePlan(plan) ? "essential" : plan;
+  const flexible = kind === "individual" && isFlexiblePlan(selectedPlan);
+  const quote = useMemo(() => localQuote(kind, selectedPlan, seats), [kind, selectedPlan, seats]);
   const [rechargeQuote, setRechargeQuote] = useState<{ totalAmountCents: number; tokenAllowance: number } | null>(null);
   const [rechargeQuoteLoading, setRechargeQuoteLoading] = useState(false);
   const [rechargeQuoteError, setRechargeQuoteError] = useState("");
@@ -82,20 +86,22 @@ export default function CommercePage() {
         .order("created_at", { ascending: false })
         .limit(50),
       db.from("scholar_licenses")
-        .select("id,owner_id,organization_id,plan,status")
-        .in("status", ["active", "trial"]),
+        .select("id,owner_id,organization_id,plan,status,starts_at,ends_at"),
       db.from("scholar_commerce_settings").select("payments_enabled").eq("id", true).maybeSingle(),
     ]);
     if (requestResult.error || licenseResult.error || settingsResult.error) {
-      setMessage("Execute scholar_commerce.sql no Supabase para ativar esta área.");
+      setMessage("Não foi possível carregar os dados da contratação. Atualize a página para tentar novamente.");
     } else {
       setRequests((requestResult.data || []) as PurchaseRequest[]);
       setLicenses((licenseResult.data || []) as LicenseOption[]);
+      const personal = licenseResult.data?.find(item => item.owner_id === auth.user?.id);
+      if (!userId && !readPurchaseIntent(new URLSearchParams(window.location.search)).plan && personal) setPlan(personal.plan as PlanKey);
+      const activeLicenses = (licenseResult.data || []).filter(item => ["active", "trial"].includes(item.status) && Date.parse(item.starts_at) <= Date.now() && Date.parse(item.ends_at) > Date.now());
       setPaymentsEnabled(Boolean(settingsResult.data?.payments_enabled));
       setRechargeLicense(previous =>
-        (licenseResult.data || []).some(item => item.id === previous)
+        activeLicenses.some(item => item.id === previous)
           ? previous
-          : licenseResult.data?.[0]?.id || ""
+          : activeLicenses[0]?.id || ""
       );
     }
     setLoading(false);
@@ -105,7 +111,7 @@ export default function CommercePage() {
     const intent = readPurchaseIntent(new URLSearchParams(window.location.search));
     setPurchase(intent);
     if (intent.plan) setPlan(intent.plan);
-    if (intent.coupon) setCoupon(intent.coupon);
+    if (intent.coupon && (!intent.plan || !isFlexiblePlan(intent.plan))) setCoupon(intent.coupon);
     void load();
   }, []);
 
@@ -161,7 +167,7 @@ export default function CommercePage() {
     setQuotePreview(null);
     const handle = setTimeout(async () => {
       const { data, error } = await supabaseBrowser().rpc("scholar_commerce_quote", {
-        p_kind: kind, p_plan: plan, p_seats: kind === "institutional" ? seats : 1,
+        p_kind: kind, p_plan: selectedPlan, p_seats: kind === "institutional" ? seats : 1,
         p_quantity: 1, p_coupon: coupon.trim() || null,
       });
       if (!active) return;
@@ -178,7 +184,7 @@ export default function CommercePage() {
       setQuoteLoading(false);
     }, 300);
     return () => { active = false; clearTimeout(handle); };
-  }, [kind, plan, seats, coupon]);
+  }, [kind, selectedPlan, seats, coupon]);
 
   useEffect(() => {
     if (!rechargeLicense) return;
@@ -237,8 +243,8 @@ export default function CommercePage() {
     setMessage("");
     const { data: purchaseId, error } = await supabaseBrowser().rpc("scholar_create_purchase_request", {
       p_kind: kind,
-      p_plan: plan,
-      p_billing_schedule: schedule,
+      p_plan: selectedPlan,
+      p_billing_schedule: flexible ? "upfront" : schedule,
       p_seats: kind === "institutional" ? seats : 1,
       p_quantity: 1,
       p_organization_name: kind === "institutional" ? organizationName : null,
@@ -341,6 +347,7 @@ export default function CommercePage() {
   </div>;
 
   const currentPlan = licenses.find(item => !item.organization_id && item.owner_id === userId && item.status === "active");
+  const rechargeLicenses = licenses.filter(item => ["active", "trial"].includes(item.status) && Date.parse(item.starts_at) <= Date.now() && Date.parse(item.ends_at) > Date.now());
   const pending = requests.find(item => item.kind !== "institutional" && item.status === "payment_pending");
   return <div className="scholar-workspace secondary-page commerce-page checkout-workspace max-w-5xl mx-auto">
     <header className="checkout-page-header">
@@ -377,14 +384,14 @@ export default function CommercePage() {
           </select>
         </label>
         <label className="text-sm"><InterfaceText message="screen.6c55806376ab" />
-          <select value={plan} onChange={event => setPlan(event.target.value as PlanKey)} className="mt-2 block w-full rounded-card border p-3">
-            {Object.entries(plans).map(([key, item]) => <option key={key} value={key}>{item.name}</option>)}
+          <select value={selectedPlan} onChange={event => { setSchedule("annual"); setPlan(event.target.value as PlanKey); setCoupon(""); }} className="mt-2 block w-full rounded-card border p-3">
+            {Object.entries(kind === "institutional" ? annualPlans : plans).map(([key, item]) => <option key={key} value={key}>{item.name}</option>)}
           </select>
         </label>
         <label className="text-sm"><InterfaceText message="screen.957bc40226f7" />
           <select value={schedule} onChange={event => setSchedule(event.target.value as BillingSchedule)} className="mt-2 block w-full rounded-card border p-3">
-            <option value="annual">{uiText("screen.9d4f11e25866")}</option>
-            <option value="12x">{uiText("screen.4d43a6558c98")}</option>
+            <option value="annual">{flexible ? (formatLocale === "es" ? "Pago único" : "Pagamento único") : uiText("screen.9d4f11e25866")}</option>
+            {!flexible && <option value="12x">{uiText("screen.4d43a6558c98")}</option>}
           </select>
         </label>
         {kind === "institutional" ? <label className="text-sm"><InterfaceText message="screen.33ad4aad4288" />
@@ -393,32 +400,32 @@ export default function CommercePage() {
         {kind === "institutional" ? <label className="text-sm md:col-span-2"><InterfaceText message="screen.8f92935483c2" />
           <input required minLength={2} maxLength={200} value={organizationName} onChange={event => setOrganizationName(event.target.value)} className="mt-2 block w-full rounded-card border p-3" placeholder={uiText("screen.f24b447bf58e")} />
         </label> : null}
-        <label className="text-sm md:col-span-2"><InterfaceText message="screen.0145d934eb76" />
+        {!flexible && <label className="text-sm md:col-span-2"><InterfaceText message="screen.0145d934eb76" />
           <input maxLength={40} value={coupon} onChange={event => setCoupon(event.target.value.toUpperCase())} className="mt-2 block w-full rounded-card border p-3 uppercase" placeholder={formatLocale === "es" ? "Código de descuento (opcional)" : "Código de desconto (opcional)"} />
-        </label>
+        </label>}
       </div>
 
       <p className="mt-3 text-xs text-ink-soft">{formatLocale === "es" ? "El valor final se valida antes de abrir el pago." : "O valor final será validado antes de abrir o pagamento."}</p>
-      {quoteError ? <p role="alert" className="mt-3 text-sm text-red-700">{quoteError}</p> : null}
+      {quoteError ? <p role="alert" className="mt-3 text-sm text-red-700"><AuthoredText text={quoteError} /></p> : null}
       {message && <p className="mb-3 text-sm text-ink-soft"><AuthoredText text={message} /></p>}
       <button type="button" disabled={busy || quoteLoading || !quotePreview || Boolean(quoteError) || (kind === "institutional" && organizationName.trim().length < 2)} onClick={createRequest} className="purchase-continue mt-5 rounded-card bg-teal px-5 py-3 text-white font-semibold disabled:opacity-50">
         {busy ? (formatLocale === "es" ? "Preparando..." : "Preparando...") : kind === "institutional" ? (formatLocale === "es" ? "Solicitar contratación institucional" : "Solicitar contratação institucional") : (formatLocale === "es" ? "Continuar al pago seguro" : "Continuar para pagamento seguro")}
       </button>
-    </section><aside className="purchase-summary" aria-label={formatLocale === "es" ? "Resumen de suscripción" : "Resumo da assinatura"}><p className="checkout-summary-eyebrow">{c.purchaseSummary}</p><h2>{plans[plan].name}</h2><p className="purchase-price">{quoteLoading ? "—" : money(quotePreview?.totalAmountCents ?? quote.grossAmountCents)}</p><p>{c.annual}</p>
+    </section><aside className="purchase-summary" aria-label={formatLocale === "es" ? "Resumen de suscripción" : "Resumo da assinatura"}><p className="checkout-summary-eyebrow">{c.purchaseSummary}</p><h2>{plans[selectedPlan].name}</h2><p className="purchase-price">{quoteLoading ? "—" : money(quotePreview?.totalAmountCents ?? quote.grossAmountCents)}</p><p>{plans[selectedPlan].months} {formatLocale === "es" ? "meses de acceso" : "meses de acesso"}</p>{flexible && <p className="mt-3 text-sm">{formatLocale === "es" ? "Si ya tienes más proyectos que el límite del plan, los más recientes seguirán activos y los demás se archivarán para lectura y exportación. Puedes alternarlos liberando una plaza." : "Se você já tiver mais projetos que o limite do plano, os mais recentes continuam ativos e os demais ficam arquivados para leitura e exportação. Você pode alterná-los liberando uma vaga."}</p>}
       {quotePreview && quotePreview.discountCents > 0 ? <p className="purchase-discount mt-2 text-sm"><span className="line-through opacity-65">{money(quotePreview.grossAmountCents)}</span> <strong>{formatLocale === "es" ? "Descuento" : "Desconto"}: -{money(quotePreview.discountCents)}</strong></p> : null}      <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <div className="rounded-card bg-paper p-4"><p className="text-xs text-ink-soft"><InterfaceText message="screen.920c48e9ba3e" /></p><p className="mt-2 text-xl">{quoteLoading ? "—" : money(quotePreview?.grossAmountCents ?? quote.grossAmountCents)}</p></div>
-        <div className="rounded-card bg-paper p-4"><p className="text-xs text-ink-soft">{schedule === "12x" ? uiText("screen.5767a5fa021e") : "Pagamento"}</p><p className="mt-2 text-xl">{quoteLoading ? "—" : schedule === "12x" ? money(Math.ceil((quotePreview?.totalAmountCents ?? quote.grossAmountCents) / 12)) : "1 parcela"}</p></div>
+        <div className="rounded-card bg-paper p-4"><p className="text-xs text-ink-soft">{schedule === "12x" ? uiText("screen.5767a5fa021e") : (formatLocale === "es" ? "Pago" : "Pagamento")}</p><p className="mt-2 text-xl">{quoteLoading ? "—" : schedule === "12x" ? money(Math.ceil((quotePreview?.totalAmountCents ?? quote.grossAmountCents) / 12)) : (formatLocale === "es" ? "Pago único" : "1 parcela")}</p></div>
         <div className="rounded-card bg-paper p-4"><p className="text-xs text-ink-soft"><InterfaceText message="screen.9dea6203ae5a" /></p><p className="mt-2 text-xl">{(quotePreview?.tokenAllowance ?? quote.tokenAllowance).toLocaleString(intlLocale(formatLocale))}</p><p className="text-xs">tokens</p></div>
       </div>
-{kind==="individual"?<p className="purchase-advisor">{advisor.benefit(plans[plan].advisorsPerProject)}</p>:null}</aside></div>
+{kind==="individual"?<p className="purchase-advisor">{(plans[selectedPlan].advisorsPerAccount ? (formatLocale === "es" ? "1 tutor por cuenta, en los proyectos compartidos" : "1 orientador por conta, nos projetos compartilhados") : advisor.benefit(plans[selectedPlan].advisorsPerProject))}</p>:null}</aside></div>
 
-    {licenses.length ? <details id="recarga" className="mt-7 scroll-mt-24 rounded-2xl border border-line bg-white p-5">
+    {rechargeLicenses.length ? <details id="recarga" className="mt-7 scroll-mt-24 rounded-2xl border border-line bg-white p-5">
       <summary className="cursor-pointer font-medium">{formatLocale === "es" ? "Comprar tokens adicionales" : "Comprar tokens extras"}</summary>
       <p className="mt-2 text-sm text-ink-soft"><InterfaceText message="screen.b5cacf9e1de6" /></p>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <label className="text-sm"><InterfaceText message="screen.70dfbb512f68" />
           <select value={rechargeLicense} onChange={event => setRechargeLicense(event.target.value)} className="mt-2 block w-full rounded-card border p-3">
-            {licenses.map(item => <option key={item.id} value={item.id}>{item.organization_id ? "Institucional" : "Individual"} · {plans[item.plan].name}</option>)}
+            {rechargeLicenses.map(item => <option key={item.id} value={item.id}>{item.organization_id ? "Institucional" : "Individual"} · {plans[item.plan].name}</option>)}
           </select>
         </label>
         <label className="text-sm"><InterfaceText message="screen.3cbfc4850066" />

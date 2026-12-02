@@ -1,6 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getWorkspaceAccess } from "./lib/access/workspace-license";
+import { getWorkspaceAccess, getWorkspaceReadAccess } from "./lib/access/workspace-license";
 import { isAdvisorOnly } from "./lib/access/advisor-mode";
 
 export async function middleware(request: NextRequest) {
@@ -38,7 +38,7 @@ export async function middleware(request: NextRequest) {
   // Se o ambiente ainda não estiver configurado, não derruba o site inteiro.
   if (!url || !key) {
     // An unconfigured environment must never expose paid pages.
-    const protectedPaths = ["/dashboard", "/ideias", "/descobrir", "/biblioteca", "/meu-trabalho", "/orientacao", "/documentos", "/resultados", "/manuscrito", "/geracoes", "/scholar/onboarding"];
+    const protectedPaths = ["/dashboard", "/ideias", "/descobrir", "/biblioteca", "/meu-trabalho", "/orientacao", "/documentos", "/resultados", "/manuscrito", "/geracoes", "/scholar/onboarding", "/acervo"];
     if (protectedPaths.some(path => request.nextUrl.pathname === path || request.nextUrl.pathname.startsWith(path + "/"))) {
       return NextResponse.json({ error: "Serviço temporariamente indisponível." }, { status: 503 });
     }
@@ -83,6 +83,7 @@ export async function middleware(request: NextRequest) {
     "/manuscrito",
     "/geracoes",
     "/conta",
+    "/acervo",
     "/operacao",
     "/scholar/onboarding",
   ];
@@ -95,7 +96,7 @@ export async function middleware(request: NextRequest) {
   // Public enrollment and license/contract screens remain accessible; onboarding requires a valid license.
   const paidWorkspaceRoutes = [
     "/dashboard", "/ideias", "/descobrir", "/biblioteca", "/meu-trabalho",
-    "/documentos", "/resultados", "/manuscrito", "/geracoes", "/orientacao",
+    "/documentos", "/resultados", "/manuscrito", "/geracoes", "/orientacao", "/acervo",
     "/scholar/onboarding",
   ];
   if (user && paidWorkspaceRoutes.some(path =>
@@ -103,6 +104,13 @@ export async function middleware(request: NextRequest) {
   )) {
     const { allowed, lookupError } = await getWorkspaceAccess(supabase, user.id);
     if (!allowed) {
+      if (!lookupError && await getWorkspaceReadAccess(supabase)) {
+        if (["/acervo", "/manuscrito", "/documentos"].includes(request.nextUrl.pathname)) return response;
+        const target = request.nextUrl.clone(); target.pathname = "/acervo"; target.search = "";
+        const redirected = NextResponse.redirect(target);
+        response.cookies.getAll().forEach(cookie => redirected.cookies.set(cookie));
+        return redirected;
+      }
       // Every signed-in invitee needs the inbox before accepting their first code.
       // The page excludes unlicensed owned projects and RLS limits shared records.
       if (request.nextUrl.pathname === "/orientacao") return response;
@@ -123,6 +131,14 @@ export async function middleware(request: NextRequest) {
       const redirected = NextResponse.redirect(target);
       response.cookies.getAll().forEach(cookie => redirected.cookies.set(cookie));
       return redirected;
+    }
+    const projectId = request.nextUrl.searchParams.get("projeto") || request.nextUrl.searchParams.get("id");
+    if (projectId && !["/acervo", "/manuscrito", "/documentos"].includes(request.nextUrl.pathname)) {
+      const { data: project } = await supabase.from("research_projects").select("archived_at").eq("id", projectId).eq("owner_id", user.id).maybeSingle();
+      if (project?.archived_at) {
+        const target = request.nextUrl.clone(); target.pathname = "/acervo"; target.search = ""; target.searchParams.set("projeto", projectId);
+        const redirected = NextResponse.redirect(target); response.cookies.getAll().forEach(cookie => redirected.cookies.set(cookie)); return redirected;
+      }
     }
   }
 
@@ -145,6 +161,7 @@ export const config = {
     "/manuscrito/:path*",
     "/geracoes/:path*",
     "/conta/:path*",
+    "/acervo/:path*",
     "/operacao/:path*",
     "/api/account/:path*",
     "/scholar/onboarding/:path*",

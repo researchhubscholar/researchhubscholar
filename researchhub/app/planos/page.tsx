@@ -1,38 +1,52 @@
 import { supabaseServer } from "@/lib/supabase/server";
 import { purchaseHref, readPurchaseIntent } from "@/lib/access/purchase-journey";
-import { publicDesignCopy } from "@/lib/i18n/public-design-copy";
-import { advisorCopy } from "@/lib/i18n/advisor-copy";
-import { intlLocale } from "@/lib/i18n/format";
-import InterfaceText from "@/components/i18n/interface-text";
 import { getRequestLocale } from "@/lib/i18n/server";
-import { translate } from "@/lib/i18n/locale";
-import type { MessageKey } from "@/lib/i18n/catalog";
 import PageHeading from "@/components/public/page-heading";
 import Link from "next/link";
-import { plans, money } from "@/lib/access/plans";
-export default async function Plans({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }){
- const formatLocale=await getRequestLocale();
- const c=publicDesignCopy(formatLocale);
- const advisor=advisorCopy(formatLocale);
+import { plans, flexiblePlans, annualPlans, money, type PlanKey } from "@/lib/access/plans";
 
-  const requestLocale = await getRequestLocale();
+export default async function Plans({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const es = await getRequestLocale() === "es";
   const intent = readPurchaseIntent(await searchParams);
-  const supabase = await supabaseServer();
-  const { data: { user } } = await supabase.auth.getUser();
+  const db = await supabaseServer();
+  const { data: { user } } = await db.auth.getUser();
   const purchasePath = user ? "/contratacao" : "/cadastro";
-  const uiText = (key: MessageKey) => translate(requestLocale, key);return <div className="marketing-page"><PageHeading eyebrow={uiText("screen.170960641b2a")} title={c.pricingTitle} description={c.pricingDescription} /><p className="concept-annual">{c.annual}</p><div className="pricing-grid">{Object.entries(plans).map(([key,p])=><section key={p.name} className={`pricing-card ${p.name==="Plus"?"pricing-featured":""}`}><p className="public-eyebrow">{p.name==="Essencial"?uiText("screen.6a443a23e725"):p.name==="Plus"?uiText("screen.795ac56c9efa"):(requestLocale === "es" ? "Mayor cuota de IA" : "Maior franquia de IA")}</p><h2 className="font-display text-3xl mt-3">{p.name}</h2><p className="plan-price">{money(p.annualCents)}<span className="text-sm text-ink-soft"> <InterfaceText message="screen.e2f94f11c39b" /></span></p><p className="plan-quota">{(p.tokens/1000000).toLocaleString(intlLocale(formatLocale))} {requestLocale === "es" ? "millones de tokens en la cuota anual" : "milhões de tokens na franquia anual"}</p><p className="text-sm text-ink-soft mt-4">{requestLocale === "es" ? "Ideas, Radar, biblioteca, matriz, proyectos e historial." : "Ideias, Radar, biblioteca, matriz, projetos e histórico."}</p><p className="text-sm mt-3">{advisor.benefit(p.advisorsPerProject)}</p><Link href={purchaseHref(purchasePath, { plan: key as keyof typeof plans, coupon: intent.coupon })} className="public-button plan-button">Contratar</Link></section>)}</div><section className="plan-comparison"><h2><InterfaceText message="screen.522a6d06616f" /></h2><div className="table-scroll"><table><caption className="sr-only"><InterfaceText message="screen.6f5d8fbb8e49" /></caption><thead><tr><th scope="col">{requestLocale === "es" ? "Función" : "Recurso"}</th>{Object.values(plans).map(p=><th key={p.name} scope="col">{p.name}</th>)}</tr></thead><tbody><tr><th scope="row"><InterfaceText message="screen.854b4303e304" /></th><td><InterfaceText message="screen.da9282445f88" /></td><td><InterfaceText message="screen.da9282445f88" /></td><td><InterfaceText message="screen.da9282445f88" /></td></tr><tr><th scope="row"><InterfaceText message="screen.1a7b10910f1f" /></th>{Object.values(plans).map(p=><td key={p.name}>{p.tokens/1000000} <InterfaceText message="screen.ae1862861afa" /></td>)}</tr><tr><th scope="row"><InterfaceText message="screen.dd9e1a351a01" /></th><td><InterfaceText message="screen.48262d7ce9f9" /></td><td><InterfaceText message="screen.48262d7ce9f9" /></td><td><InterfaceText message="screen.48262d7ce9f9" /></td></tr><tr><th scope="row">{advisor.comparison}</th>{Object.values(plans).map(p=><td key={p.name}>{p.advisorsPerProject || "—"}</td>)}</tr></tbody></table></div><p>{advisor.freeShort}</p></section><div className="plan-extras">
-    <section className="plan-extra plan-extra-recharge">
-      <h2>{requestLocale === "es" ? "Cuota de IA y recargas" : "Franquia de IA e recargas"}</h2>
-      <p>{requestLocale === "es" ? "Si necesitas más tokens, puedes comprar una recarga." : "Se precisar de mais tokens, você pode comprar uma recarga."}</p>
+  const text = (pt: string, spanish: string) => es ? spanish : pt;
+  const advisors = (p: (typeof plans)[PlanKey]) => p.advisorsPerAccount
+    ? text("1 orientador por conta, nos projetos que você compartilhar", "1 tutor por cuenta, en los proyectos que compartas")
+    : p.advisorsPerProject ? `${p.advisorsPerProject} ${text("orientador(es) por projeto", "tutor(es) por proyecto")}`
+    : text("Sem orientador incluído", "Sin tutor incluido");
+  function cards(keys: PlanKey[]) {
+    return <div className="pricing-grid">{keys.map(key => {
+      const p = plans[key];
+      return <section key={key} className={`pricing-card ${key === "evolucao" ? "pricing-featured" : ""}`}>
+        <p className="public-eyebrow">{p.months === 12 ? text("Plano anual", "Plan anual") : text("Plano flexível", "Plan flexible")}</p>
+        <h3 className="font-display text-3xl mt-3">{p.name}</h3>
+        <p className="plan-price">{money(p.priceCents)}</p>
+        <p className="text-sm text-ink-soft">{text("Valor total por", "Valor total por")} {p.months} {text("meses de acesso", "meses de acceso")}</p>
+        <p className="plan-quota">{p.tokens.toLocaleString(es ? "es-ES" : "pt-BR")} tokens {text("no período", "en el período")}</p>
+        <ul className="mt-4 space-y-3 text-sm">
+          <li>{p.activeProjects === null ? text("Projetos conforme a política anual atual", "Proyectos según la política anual actual") : `${p.activeProjects} ${text("projeto(s) ativo(s) por vez", "proyecto(s) activo(s) a la vez")}`}</li>
+          <li>{advisors(p)}</li>
+          <li>{text("Escrever com IA incluído na franquia", "Escribir con IA incluido en la cuota")}</li>
+          <li>{p.dailyGenerations === null ? text("Sem teto diário de gerações, respeitando o saldo", "Sin límite diario de generaciones, sujeto al saldo") : text("Até 20 gerações concluídas por dia, respeitando o saldo", "Hasta 20 generaciones completadas al día, sujeto al saldo")}</li>
+        </ul>
+        <Link href={purchaseHref(purchasePath, { plan: key, coupon: p.months === 12 ? intent.coupon : undefined })} className="public-button plan-button">{text("Contratar", "Contratar")}</Link>
+      </section>;
+    })}</div>;
+  }
+  return <div className="marketing-page">
+    <PageHeading eyebrow={text("Planos ResearchHub", "Planes ResearchHub")} title={text("Escolha o ritmo da sua pesquisa", "Elige el ritmo de tu investigación")} description={text("Da ideia ao manuscrito, com organização, referências e assistência de IA em todos os planos.", "De la idea al manuscrito, con organización, referencias y asistencia de IA en todos los planes.")} />
+    <section className="mt-8" aria-labelledby="flexible-plans"><h2 id="flexible-plans" className="font-display text-3xl">{text("Planos flexíveis", "Planes flexibles")}</h2><p className="mt-3 text-ink-soft">{text("Acesso por 3 ou 6 meses. Franquia para todo o período contratado.", "Acceso por 3 o 6 meses. Cuota para todo el período contratado.")}</p>{cards(Object.keys(flexiblePlans) as PlanKey[])}</section>
+    <section className="mt-10" aria-labelledby="annual-plans"><h2 id="annual-plans" className="font-display text-3xl">{text("Planos anuais", "Planes anuales")}</h2><p className="mt-3 text-ink-soft">{text("12 meses para desenvolver sua produção científica.", "12 meses para desarrollar tu producción científica.")}</p>{cards(Object.keys(annualPlans) as PlanKey[])}</section>
+    <section className="plan-comparison"><h2>{text("Seu trabalho acompanha você", "Tu trabajo te acompaña")}</h2>
+      <p>{text("Arquive um projeto para liberar uma vaga. Os projetos arquivados continuam disponíveis para leitura e exportação. A reativação exige licença ativa e uma vaga livre.", "Archiva un proyecto para liberar una plaza. Los proyectos archivados siguen disponibles para lectura y exportación. La reactivación requiere una licencia activa y una plaza libre.")}</p>
+      <p className="mt-3">{text("Após o vencimento, seus trabalhos permanecem disponíveis para leitura e exportação. Edição e IA são retomadas com a recontratação.", "Tras el vencimiento, tus trabajos siguen disponibles para lectura y exportación. La edición y la IA se reanudan al volver a contratar.")}</p>
+      <p className="mt-3">{text("Nos flexíveis, a parcela não utilizada da franquia base pode gerar desconto proporcional de até 20% na próxima contratação do mesmo plano. Recargas não entram no cálculo. O bônus não se acumula com cupons.", "En los flexibles, la parte no utilizada de la cuota base puede generar un descuento proporcional de hasta el 20% en la próxima contratación del mismo plan. Las recargas no entran en el cálculo. La bonificación no se acumula con cupones.")}</p>
+      <p className="mt-3">{text("PESQUISA100 é exclusivo dos planos anuais, conforme a elegibilidade da campanha. O orientador convidado pode ler e comentar gratuitamente.", "PESQUISA100 es exclusivo de los planes anuales, según la elegibilidad de la campaña. El tutor invitado puede leer y comentar gratis.")}</p>
     </section>
-    <section className="plan-extra plan-extra-institutional">
-      <h2>{requestLocale === "es" ? "Residencias y planes institucionales" : "Residências e planos institucionais"}</h2>
-      <p>{requestLocale === "es" ? "Para residencias médicas y multiprofesionales e instituciones que acompañan proyectos de investigación." : "Para residências médicas e multiprofissionais e instituições que acompanham projetos de pesquisa."}</p>
-      <ul className="plan-extra-benefits">
-        {(requestLocale === "es" ? ["Plazas configurables", "Organización de cohortes", "Seguimiento"] : ["Vagas configuráveis", "Organização de turmas", "Acompanhamento"]).map(benefit => <li key={benefit}>{benefit}</li>)}
-      </ul>
-      <Link href="/para-residencias" className="public-button public-button-light">
-        {requestLocale === "es" ? "Conocer los planes institucionales" : "Conhecer os planos institucionais"} <span aria-hidden="true">→</span>
-      </Link>
-    </section>
-  </div><p className="text-xs text-ink-soft mt-6"><InterfaceText message="screen.8b4a1c9a419d" /> <Link href="/cancelamento" className="underline"><InterfaceText message="screen.770beb0d8461" /></Link> · <Link href="/termos" className="underline"><InterfaceText message="screen.a6f04fc4cc1e" /></Link></p></div>;}
+    <div className="plan-extras"><section className="plan-extra plan-extra-recharge"><h2>{text("Franquia de IA e recargas", "Cuota de IA y recargas")}</h2><p>{text("Se precisar de mais tokens, você pode comprar uma recarga com a licença ativa.", "Si necesitas más tokens, puedes comprar una recarga con la licencia activa.")}</p></section>
+      <section className="plan-extra plan-extra-institutional"><h2>{text("Residências e planos institucionais", "Residencias y planes institucionales")}</h2><p>{text("Vagas configuráveis, organização de turmas e acompanhamento institucional.", "Plazas configurables, organización de cohortes y seguimiento institucional.")}</p><Link href="/para-residencias" className="public-button public-button-light">{text("Conhecer os planos institucionais", "Conocer los planes institucionales")} →</Link></section></div>
+    <p className="text-xs text-ink-soft mt-6"><Link href="/cancelamento" className="underline">{text("Cancelamento", "Cancelación")}</Link> · <Link href="/termos" className="underline">{text("Termos de uso", "Términos de uso")}</Link></p>
+  </div>;
+}

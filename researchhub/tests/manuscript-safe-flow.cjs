@@ -43,5 +43,10 @@ const render=()=>{cursor=0;const tree=rendered=mod.exports.default(props);while(
  assert(!shared.some(n=>n.type==='button'&&['Responder','Resolver','Reabrir'].includes(n.props.children)),'a different advisor can read the thread without author-only reply or resolution controls');
  assert(shared.filter(n=>n.type==='textarea'&&n.props.className?.includes('manuscript-textarea')).every(n=>n.props.readOnly),'shared manuscript text remains read-only');
  console.log('PASS: actual shared editor hides author-only controls even for a comment written by another advisor.');
+ props.currentUserId='owner';const readOnlyOwner=nodes(render());
+ assert(readOnlyOwner.some(n=>n.type==='button'&&n.props.children==='Exportar Word'),'an expired/archived author can still export Word');
+ assert(!readOnlyOwner.some(n=>n.type==='button'&&['Responder','Resolver','Reabrir'].includes(n.props.children)),'read-only owners cannot change review threads');
+ assert(readOnlyOwner.filter(n=>n.type==='textarea'&&n.props.className?.includes('manuscript-textarea')).every(n=>n.props.readOnly));
+ console.log('PASS: actual read-only owner editor preserves Word export and blocks manuscript/review editing.');
  const count=writes.length;guard.onDiscard();for(const timer of [...timers.values()])timer();assert.equal(writes.length,count,'pending autosave must not write after explicit discard');console.log('PASS: actual manuscript editor sends loaded revision atomically, retains draft on conflict and prevents pending autosave after discard.');
 })().catch(e=>{console.error(e);process.exit(1)});

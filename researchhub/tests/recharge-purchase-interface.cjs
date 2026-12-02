@@ -28,7 +28,7 @@ function harness(order=pending,options={}){
   from(table){
    const q={select(){return q},order(){return q},limit(){return q},in(){return q},eq(key,value){filters.push([key,value]);return q},
     maybeSingle:async()=>({data:table==='scholar_commerce_settings'?{payments_enabled:options.paymentsEnabled!==false}:order,error:null}),
-    then(resolve,reject){const data=table==='scholar_licenses'?(options.licenses??[{id:license,owner_id:'buyer',plan:'essential',status:'active'}]):[];return Promise.resolve({data,error:null}).then(resolve,reject);},
+    then(resolve,reject){const data=table==='scholar_licenses'?(options.licenses??[{id:license,owner_id:'buyer',plan:'essential',status:'active',starts_at:'2020-01-01T00:00:00Z',ends_at:'2099-01-01T00:00:00Z'}]):[];return Promise.resolve({data,error:null}).then(resolve,reject);},
    };return q;
   },
  };

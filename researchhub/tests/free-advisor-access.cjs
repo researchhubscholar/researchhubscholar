@@ -11,11 +11,12 @@ function client(){return {
  rpc:async(name,args)=>{
   calls.push({name,args});
   if(name==='scholar_product_access_state')return {data:{allowed:state.rpcAllowed!==false,reason:'beta_access'},error:state.accessError?{message:'unavailable'}:null};
+  if(name==='scholar_workspace_state')return {data:{canRead:state.paidHistory===true,canEdit:false},error:state.historyError?{message:'unavailable'}:null};
   if(name==='scholar_is_project_advisor')return {data:state.advisor===true&&args.p_project===project,error:state.advisorError?{message:'unavailable'}:null};
   throw Error('Unexpected RPC '+name);
  },
  from(table){const result={data:table==='scholar_licenses'?(state.licenses||[]):(state.memberships||[]),error:state.lookupError?{message:'unavailable'}:null};
-  const chain={select(){return chain},in(){return chain},eq(){return chain},then(resolve,reject){return Promise.resolve(result).then(resolve,reject)}};return chain;}
+  const chain={select(){return chain},in(){return chain},eq(){return chain},maybeSingle:async()=>({data:state.archived?{archived_at:'2026-01-01T00:00:00Z'}:null,error:null}),then(resolve,reject){return Promise.resolve(result).then(resolve,reject)}};return chain;}
 };}
 const cookies=()=>({getAll:()=>[],set:()=>{}});
 const response={next:()=>({kind:'next',cookies:cookies()}),redirect:url=>({kind:'redirect',url:String(url),cookies:cookies()}),json:(_,options)=>({kind:'json',status:options.status,cookies:cookies()})};
@@ -32,6 +33,10 @@ function nextUrl(url){const value=new URL(url);value.clone=()=>nextUrl(String(va
 async function route(path,options={}){state=options;calls=[];return mod.exports.middleware({nextUrl:nextUrl('https://qa.test'+path),cookies:cookies()});}
 (async()=>{
  process.env.NEXT_PUBLIC_SUPABASE_URL='https://database.test';process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY='test';
+ for(const path of ['/acervo','/manuscrito?projeto='+project,'/documentos?projeto='+project])assert.equal((await route(path,{paidHistory:true})).kind,'next','Expired paying authors retain read/export routes');
+ assert.equal(new URL((await route('/ideias',{paidHistory:true})).url).pathname,'/acervo');
+ assert.equal((await route('/acervo',{historyError:true})).kind,'redirect');
+ assert.equal(new URL((await route('/meu-trabalho?id='+project,{licenses:[active],archived:true})).url).pathname,'/acervo');
  // A legacy beta flag alone never grants author tools, even after email confirmation.
  for(const path of ['/dashboard','/ideias','/descobrir','/biblioteca','/meu-trabalho','/resultados','/documentos','/geracoes','/scholar/onboarding']){
   const result=await route(path);assert.equal(new URL(result.url).pathname,'/contratacao',path);

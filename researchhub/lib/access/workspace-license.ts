@@ -48,6 +48,12 @@ export async function getWorkspaceAccess(db: SupabaseClient, userId: string) {
   return { allowed: Boolean(allowed), lookupError };
 }
 
+/** Paid history grants reading only. A missing migration never grants access. */
+export async function getWorkspaceReadAccess(db: SupabaseClient) {
+  const { data, error } = await db.rpc("scholar_workspace_state");
+  return !error && data && typeof data === "object" && !Array.isArray(data) && data.canRead === true;
+}
+
 /** Input must already be limited by RLS; an unpaid author cannot open their own tools. */
 export function accessibleWorkspaceProjects<T extends { owner_id: string }>(projects: T[], userId: string, paidAccess: boolean): T[] {
   return projects.filter(project => paidAccess || project.owner_id !== userId);

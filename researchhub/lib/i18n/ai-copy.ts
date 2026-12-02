@@ -1,5 +1,16 @@
 // Product-authored assistant copy. Never apply to research or user content.
 export const aiSpanishCopy = {
+  "Seu plano atingiu o limite de projetos ativos. Arquive um trabalho em Meus trabalhos para liberar uma vaga.": "Tu plan alcanzó el límite de proyectos activos. Archiva un trabajo en Mis trabajos para liberar una plaza.",
+  "Este projeto está disponível para leitura e exportação. Para editar, reative-o com uma licença ativa e uma vaga livre.": "Este proyecto está disponible para lectura y exportación. Para editar, reactívalo con una licencia activa y una plaza libre.",
+  "Seu acesso está em modo de leitura. Recontrate para retomar a edição e a IA.": "Tu acceso está en modo de lectura. Vuelve a contratar para reanudar la edición y la IA.",
+  "A recontratação fica disponível após o vencimento do plano": "La nueva contratación estará disponible tras el vencimiento del plan",
+  "Troca de plano disponível com o suporte": "El cambio de plan está disponible a través de soporte",
+  "Aguarde a conclusão da operação de IA antes de recontratar": "Espera a que finalice la operación de IA antes de volver a contratar",
+  "Planos flexíveis em preparação": "Planes flexibles en preparación",
+  "Cupons não se aplicam aos planos flexíveis": "Los cupones no se aplican a los planes flexibles",
+  "PESQUISA100 está disponível apenas nos planos anuais": "PESQUISA100 solo está disponible en los planes anuales",
+  "Não foi possível carregar os dados da contratação. Atualize a página para tentar novamente.": "No se pudieron cargar los datos de contratación. Actualiza la página para volver a intentarlo.",
+
   "Analisar com IA": "Analizar con IA",
   "A IA não retornou uma análise válida. Tente novamente.": "La IA no devolvió un análisis válido. Inténtalo de nuevo.",
   "Não foi possível concluir a análise.": "No se pudo completar el análisis.",

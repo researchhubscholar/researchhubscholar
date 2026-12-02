@@ -27,7 +27,7 @@ type RequestItem = {
   user_email: string;
   kind: "individual" | "institutional" | "recharge";
   plan: PlanKey | null;
-  billing_schedule: "annual" | "12x";
+  billing_schedule: "annual" | "12x" | "upfront";
   seats: number;
   quantity: number;
   organization_name: string | null;

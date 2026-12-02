@@ -1,6 +1,6 @@
 {
   "format": "scholar-migration-inventory-v1",
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "note": "Source inventory only, not database installation history. Never execute all files automatically.",
   "files": [
     {
@@ -378,6 +378,19 @@
       ],
       "repeatability": "guarded-idempotent",
       "sha256": "2909922275cf887edfa8c7e73bd964a8c08f5b39437a6001cfcab1e6a61d30f4"
+    },
+    {
+      "file": "scholar_flexible_plans_20261202.sql",
+      "kind": "schema",
+      "repeatability": "repeatable",
+      "dependsOn": [
+        "scholar_paid_license_renewal_20261120.sql",
+        "scholar_advisor_plan_limits.sql",
+        "scholar_advisor_review_roles.sql",
+        "scholar_ai_plan_usage_20261117.sql",
+        "scholar_campaign_coupon_window.sql"
+      ],
+      "sha256": "f54af0f68317ba8ed0c3a399f272c9e48ee37d0ce4387da97b27075535ca289b"
     }
   ]
 }

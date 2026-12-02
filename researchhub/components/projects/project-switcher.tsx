@@ -28,7 +28,7 @@ export default function ProjectSwitcher({ ownerId, projectId, title, busy, dirty
     if (!ownerId) return () => { active = false; };
     async function load() {
       try {
-        const { data, error } = await supabaseBrowser().from("research_projects").select("id,title,theme").eq("owner_id", ownerId).order("updated_at", { ascending: false });
+        const { data, error } = await supabaseBrowser().from("research_projects").select("id,title,theme").eq("owner_id", ownerId).is("archived_at", null).order("updated_at", { ascending: false });
         if (error) throw error;
         if (active) setProjectList({ ownerId, items: data || [] });
       } catch { if (active) setError("Não foi possível carregar a lista de projetos."); }

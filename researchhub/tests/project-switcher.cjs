@@ -12,7 +12,7 @@ function harness() {
     useState(initial) { const index = cursor++; if (!(index in state)) state[index] = initial; return [state[index], value => { state[index] = typeof value === 'function' ? value(state[index]) : value; }]; },
     useEffect(effect, deps) { const index = cursor++, old = state[index]; if (!old || deps.some((value, i) => value !== old.deps[i])) pending.push(() => { old?.cleanup?.(); state[index] = { deps, cleanup: effect() }; }); },
   };
-  const client = { from(table) { assert.equal(table, 'research_projects'); return { select(fields) { assert.equal(fields, 'id,title,theme'); return { eq(column, ownerId) { assert.equal(column, 'owner_id'); return { order(column, options) { assert.equal(column, 'updated_at'); assert.equal(options.ascending, false); return new Promise(resolve => queries.push({ ownerId, resolve })); } }; } }; } }; } };
+  const client = { from(table) { assert.equal(table, 'research_projects'); return { select(fields) { assert.equal(fields, 'id,title,theme'); return { eq(column, ownerId) { assert.equal(column, 'owner_id'); return { is(column,value){assert.equal(column,"archived_at");assert.equal(value,null);return this;},order(column, options) { assert.equal(column, 'updated_at'); assert.equal(options.ascending, false); return new Promise(resolve => queries.push({ ownerId, resolve })); } }; } }; } }; } };
   const module = { exports: {} }, jsx = (type, props) => presentation.jsx(type, props);
   vm.runInNewContext(source, { module, exports: module.exports, require(name) { const localized = presentation.dependency(name); if(localized) return localized;
     if (name === 'react') return react;

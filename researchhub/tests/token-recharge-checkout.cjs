@@ -11,7 +11,7 @@ async function scenario(options={}){
  const admin={from(table){let updating=false;const chain={select(){return chain},eq(k,v){filters.push([table,k,v]);return chain},in(){return chain},is(){return chain},update(){updating=true;return chain},async maybeSingle(){if(table==='scholar_commerce_settings')return {data:{payments_enabled:options.payments!==false,ai_enabled:options.ai!==false},error:null};if(updating){linked=true;return {data:{id:orderId},error:null}}return {data:options.foreign?null:row,error:null}}};return chain}};
  const session={auth:{getUser:async()=>({data:{user:options.signedOut?null:{id:'buyer'}},error:null})},from(){const q={select(){return q},eq(){return q},maybeSingle:async()=>({data:options.invisibleLicense?null:license,error:null})};return q}};
  const handler=load('app/api/asaas/checkout/route.ts',{
-  'next/server':{NextResponse:{json:(b,o)=>Response.json(b,o)}},'@/lib/supabase/admin':{supabaseAdmin:()=>admin},'@/lib/supabase/server':{supabaseServer:async()=>session},'@/lib/payments/asaas':payments,'@/lib/ai/config':{scholarAIReady:options.ready!==false}
+  'next/server':{NextResponse:{json:(b,o)=>Response.json(b,o)}},'@/lib/supabase/admin':{supabaseAdmin:()=>admin},'@/lib/supabase/server':{supabaseServer:async()=>session},'@/lib/payments/asaas':payments,'@/lib/access/plans':load('lib/access/plans.ts',{}),'@/lib/ai/config':{scholarAIReady:options.ready!==false}
  });
  const saved=global.fetch;
  global.fetch=async(url,init)=>{calls.push({url,init,body:JSON.parse(init.body)});return Response.json({id:checkoutId})};
@@ -30,6 +30,7 @@ async function scenario(options={}){
  for(const [options,status] of [[{signedOut:true},401],[{foreign:true},409],[{invisibleLicense:true},409],[{license:{status:'expired'}},409],[{license:{ends_at:'2001-01-01'}},409],[{ready:false},503],[{payments:false},503],[{ai:false},503],[{order:{kind:'institutional'}},422],[{order:{target_license_id:null}},422],[{order:{token_allowance:0}},422],[{order:{billing_schedule:'12x'}},422]]){
   const r=await scenario(options);assert.equal(r.status,status,JSON.stringify(options));assert.equal(r.calls.length,0,'No charge before authorization/readiness checks');assert.equal(r.linked,false);
  }
+ for(const [plan,months,cents] of [['foco',3,9999],['evolucao',3,14999],['jornada',6,21999]]){const r=await scenario({order:{kind:'individual',plan,billing_schedule:'upfront',total_amount_cents:cents}});assert.equal(r.status,200);assert.equal(r.calls[0].body.items[0].value,cents/100);assert.match(r.calls[0].body.items[0].description,new RegExp(months+' meses'));assert.deepEqual(r.calls[0].body.chargeTypes,['DETACHED']);assert.equal((await scenario({order:{kind:'individual',plan,billing_schedule:'12x'}})).status,422);}
  const repeat=await scenario({order:{provider_checkout_id:checkoutId}});assert.equal(repeat.status,200);assert.equal(repeat.calls.length,0);
  process.env.RESEARCHHUB_ASAAS_CHECKOUT_READY='false';const gated=await scenario();assert.equal(gated.status,503);assert.equal(gated.calls.length,0);
  console.log('PASS: recharge checkout uses the owned server quote, validates active license and AI readiness, supports Pix/card and never grants tokens from a browser callback.');

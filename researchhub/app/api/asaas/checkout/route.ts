@@ -1,3 +1,4 @@
+import { plans, isFlexiblePlan, type PlanKey } from "@/lib/access/plans";
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -11,7 +12,7 @@ type Purchase = {
   id: string;
   requester_id: string;
   kind: "individual" | "institutional" | "recharge";
-  plan: "essential" | "plus" | "premium" | null;
+  plan: PlanKey | null;
   status: string;
   billing_schedule: string;
   total_amount_cents: number;
@@ -112,8 +113,10 @@ export async function POST(request: Request) {
     if (commerceError) throw commerceError;
     if (!commerce?.payments_enabled || !commerce.ai_enabled)
       return NextResponse.json({ error: "Pagamentos e assistência estão em preparação. Tente novamente em breve." }, { status: 503 });
-    if (!["annual", "12x"].includes(purchase.billing_schedule))
+    if (!["annual", "12x", "upfront"].includes(purchase.billing_schedule))
       return NextResponse.json({ error: "Forma de pagamento inválida." }, { status: 422 });
+    if (purchase.plan && isFlexiblePlan(purchase.plan) && purchase.billing_schedule !== "upfront")
+      return NextResponse.json({ error: "O plano flexível tem pagamento único." }, { status: 422 });
     if (purchase.provider_checkout_id)
       return NextResponse.json({ url: checkoutUrl(purchase.provider_checkout_id), requestId: purchase.id });
 
@@ -136,8 +139,8 @@ export async function POST(request: Request) {
       items: [{
         name: purchase.kind === "recharge" ? "ResearchHub - tokens extras" : "ResearchHub - plano " + purchase.plan,
         description: purchase.kind === "recharge"
-          ? purchase.token_allowance.toLocaleString("pt-BR") + " tokens; validade até o término da licença atual"
-          : "Acesso anual à plataforma ResearchHub",
+          ? purchase.token_allowance.toLocaleString("pt-BR") + " tokens extras para a licença selecionada"
+          : purchase.plan ? `Acesso por ${plans[purchase.plan].months} meses à plataforma ResearchHub` : "Acesso à plataforma ResearchHub",
         quantity: 1,
         value: purchase.total_amount_cents / 100,
       }],
