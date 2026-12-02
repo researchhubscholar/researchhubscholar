@@ -23,6 +23,7 @@ function harness(order=pending,options={}){
    assert.equal(name,'scholar_commerce_quote');
    if(args.p_kind==='recharge')return options.quoteError?{data:null,error:{message:'QUOTE_UNAVAILABLE'}}:
     {data:{totalAmountCents:7900*args.p_quantity,tokenAllowance:1000000*args.p_quantity},error:null};
+   if(args.p_plan==='foco')return {data:{grossAmountCents:9999,discountCents:800,totalAmountCents:9199,tokenAllowance:500000},error:null};
    return {data:{grossAmountCents:59900,discountCents:0,totalAmountCents:59900,tokenAllowance:3000000},error:null};
   },
   from(table){
@@ -33,7 +34,7 @@ function harness(order=pending,options={}){
   },
  };
  const code=ts.transpileModule(fs.readFileSync('app/contratacao/page.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
- const search='?pedido='+purchase+'&pagamento=retorno';
+ const search=options.search??('?pedido='+purchase+'&pagamento=retorno');
  const box={exports:{},URL,URLSearchParams,Date,console,window:{location:{href:'https://researchhub.com.br/contratacao'+search,search,assign:url=>redirects.push(url)}},
   setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id),
   setInterval:fn=>{intervals.set(++timerId,fn);return timerId;},clearInterval:id=>intervals.delete(id),
@@ -61,6 +62,12 @@ function harness(order=pending,options={}){
  const created=h.createCalls();assert.equal(created.length,1);assert.equal(created[0].args.p_kind,'recharge');assert.equal(created[0].args.p_target_license,license);assert.equal(created[0].args.p_quantity,1);
  assert.equal(h.http.length,1);assert.equal(h.http[0].url,'/api/asaas/checkout');assert.equal(h.http[0].body.requestId,purchase);assert.match(h.redirects[0],/^https:\/\/asaas\.com\//);h.dispose();
 
+ const expired=harness(pending,{search:'',licenses:[{id:license,owner_id:'buyer',organization_id:null,plan:'foco',status:'expired',starts_at:'2020-01-01T00:00:00Z',ends_at:'2021-01-01T00:00:00Z'}]});
+ await expired.mount();assert.equal(expired.button(),undefined,'expired licenses cannot buy a recharge');
+ assert.equal(expired.rpc.filter(call=>call.name==='scholar_commerce_quote'&&call.args.p_kind==='individual').at(-1).args.p_plan,'foco','rehire starts on the existing flexible plan');
+ assert.match(text(expired.render()),/91,99/,'server renewal discount is shown in the actual summary');
+ const renew=nodes(expired.render()).find(node=>node.type==='button'&&text(node)==='Continuar para pagamento seguro');assert(renew);await renew.props.onClick();
+ assert.equal(expired.createCalls()[0].args.p_plan,'foco');assert.equal(expired.createCalls()[0].args.p_billing_schedule,'upfront');expired.dispose();
  // An unavailable or outdated quote must not authorize another order.
  const unavailable=harness(pending,{quoteError:true});await unavailable.mount();assert(unavailable.button().props.disabled);await unavailable.button().props.onClick();assert.equal(unavailable.createCalls().length,0);assert.equal(unavailable.http.length,0);unavailable.dispose();
  const quantity=harness();await quantity.mount();const input=nodes(quantity.render()).find(node=>node.type==='input'&&node.props.type==='number'&&node.props.max===100);assert(input);input.props.onChange({target:{value:'2'}});quantity.render();assert(quantity.button().props.disabled,'new quantity waits for a new server quote');await quantity.button().props.onClick();assert.equal(quantity.createCalls().length,0);await quantity.flushTimers();assert.equal(quantity.button().props.disabled,false);await quantity.button().props.onClick();assert.equal(quantity.createCalls()[0].args.p_quantity,2);assert(quantity.rpc.some(call=>call.name==='scholar_commerce_quote'&&call.args.p_kind==='recharge'&&call.args.p_quantity===2));quantity.dispose();

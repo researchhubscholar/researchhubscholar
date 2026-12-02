@@ -14,7 +14,7 @@ export default async function Plans({ searchParams }: { searchParams: Promise<Re
   const text = (pt: string, spanish: string) => es ? spanish : pt;
   const advisors = (p: (typeof plans)[PlanKey]) => p.advisorsPerAccount
     ? text("1 orientador por conta, nos projetos que você compartilhar", "1 tutor por cuenta, en los proyectos que compartas")
-    : p.advisorsPerProject ? `${p.advisorsPerProject} ${text("orientador(es) por projeto", "tutor(es) por proyecto")}`
+    : p.advisorsPerProject ? (p.advisorsPerProject === 1 ? text("1 orientador por projeto", "1 tutor por proyecto") : text("Até 3 orientadores por projeto", "Hasta 3 tutores por proyecto"))
     : text("Sem orientador incluído", "Sin tutor incluido");
   function cards(keys: PlanKey[]) {
     return <div className="pricing-grid">{keys.map(key => {
@@ -26,7 +26,7 @@ export default async function Plans({ searchParams }: { searchParams: Promise<Re
         <p className="text-sm text-ink-soft">{text("Valor total por", "Valor total por")} {p.months} {text("meses de acesso", "meses de acceso")}</p>
         <p className="plan-quota">{p.tokens.toLocaleString(es ? "es-ES" : "pt-BR")} tokens {text("no período", "en el período")}</p>
         <ul className="mt-4 space-y-3 text-sm">
-          <li>{p.activeProjects === null ? text("Projetos conforme a política anual atual", "Proyectos según la política anual actual") : `${p.activeProjects} ${text("projeto(s) ativo(s) por vez", "proyecto(s) activo(s) a la vez")}`}</li>
+          {p.activeProjects !== null && <li>{p.activeProjects === 1 ? text("1 projeto ativo por vez", "1 proyecto activo a la vez") : `${p.activeProjects} ${text("projetos ativos por vez", "proyectos activos a la vez")}`}</li>}
           <li>{advisors(p)}</li>
           <li>{text("Escrever com IA incluído na franquia", "Escribir con IA incluido en la cuota")}</li>
           <li>{p.dailyGenerations === null ? text("Sem teto diário de gerações, respeitando o saldo", "Sin límite diario de generaciones, sujeto al saldo") : text("Até 20 gerações concluídas por dia, respeitando o saldo", "Hasta 20 generaciones completadas al día, sujeto al saldo")}</li>

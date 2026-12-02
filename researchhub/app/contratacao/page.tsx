@@ -72,7 +72,7 @@ export default function CommercePage() {
   const [rechargeQuoteLoading, setRechargeQuoteLoading] = useState(false);
   const [rechargeQuoteError, setRechargeQuoteError] = useState("");
 
-  async function load() {
+  async function load(selectCurrentPlan = false) {
     const db = supabaseBrowser();
     const { data: auth } = await db.auth.getUser();
     setUserId(auth.user?.id || null);
@@ -95,7 +95,7 @@ export default function CommercePage() {
       setRequests((requestResult.data || []) as PurchaseRequest[]);
       setLicenses((licenseResult.data || []) as LicenseOption[]);
       const personal = licenseResult.data?.find(item => item.owner_id === auth.user?.id);
-      if (!userId && !readPurchaseIntent(new URLSearchParams(window.location.search)).plan && personal) setPlan(personal.plan as PlanKey);
+      if (selectCurrentPlan && !readPurchaseIntent(new URLSearchParams(window.location.search)).plan && personal) setPlan(personal.plan as PlanKey);
       const activeLicenses = (licenseResult.data || []).filter(item => ["active", "trial"].includes(item.status) && Date.parse(item.starts_at) <= Date.now() && Date.parse(item.ends_at) > Date.now());
       setPaymentsEnabled(Boolean(settingsResult.data?.payments_enabled));
       setRechargeLicense(previous =>
@@ -112,7 +112,7 @@ export default function CommercePage() {
     setPurchase(intent);
     if (intent.plan) setPlan(intent.plan);
     if (intent.coupon && (!intent.plan || !isFlexiblePlan(intent.plan))) setCoupon(intent.coupon);
-    void load();
+    void load(true);
   }, []);
 
   // Callback navigation never grants access. Only a fulfilled order under RLS

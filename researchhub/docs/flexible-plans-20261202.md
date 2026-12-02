@@ -43,6 +43,8 @@ Não há exclusão agendada de pesquisas ou novo prazo de retenção neste incre
 
 `tests/flexible-plans.cjs`: PostgreSQL descartável via PGlite, migração reaplicada, limites reais de projeto/RLS, arquivamento/reativação, edição negada em arquivo e após vencimento, bônus sem recargas, recarga paga idempotente, renovação com base nova, saldo preservado na configuração testada, liquidação real de uso, teto de 20/dia, Plus acima de 20/dia e convite da mesma pessoa em dois projetos.
 
+`tests/recharge-purchase-interface.cjs`: tela real de recontratação recupera Foco de licença expirada, apresenta o desconto calculado pelo servidor e envia compra com pagamento único; licenças expiradas não aparecem nas opções de recarga.
+
 `tests/token-recharge-checkout.cjs`: handler real de checkout com provedor simulado; valores e vigências de 3/6 meses, Pix/cartão e cobrança única; rejeição de parcelamento flexível. Testes existentes continuam cobrindo autenticação, pagamento confirmado e webhook.
 
 `tests/free-advisor-access.cjs`: middleware real, acesso de leitura pós-vencimento baseado em histórico confirmado, falha de consulta fechada, bloqueio de ferramentas e redirecionamento de projeto arquivado.
@@ -52,6 +54,10 @@ Não há exclusão agendada de pesquisas ou novo prazo de retenção neste incre
 Os substitutos de criptografia nos testes PGlite são apenas para hashing/aleatoriedade indisponíveis em WASM; o SQL de produção mantém pgcrypto. Pagamento externo e sessão real não são simulados como homologação ao vivo.
 
 Verificação geral: `npm run verify` aprovado (lint, TypeScript, 94 scripts, build Next.js e smoke HTTP). Após os ajustes finais de teste, os cenários adicionais foram executados novamente de forma direcionada.
+
+### Conferência pública no Cloud Browser
+
+Preview `researchhubscholar-krsh69ob0-research-hub-scholar.vercel.app/planos`: seis planos, preços, vigências, tokens, orientação e regras de arquivo/bônus conferidos em PT e ES; seleção do Foco preservada no cadastro e no link para login. Nenhuma conta foi criada e nenhum pagamento iniciado. O idioma do preview voltou para português. O preview tem proteção Vercel; o acesso de revisão é temporário e não desativa a proteção do projeto.
 
 ## Estado de entrega
 
