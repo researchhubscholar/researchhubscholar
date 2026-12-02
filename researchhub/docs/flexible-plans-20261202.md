@@ -68,7 +68,7 @@ Preview `researchhubscholar-krsh69ob0-research-hub-scholar.vercel.app/planos`: s
 - Código: implementado nesta branch.
 - SQL: usuário executou manualmente no ResearchHub e enviou resultados das consultas finais; o agente não inspecionou diretamente todas as funções do banco remoto.
 - Comercial: regras complementares confirmadas; vendas flexíveis continuam desativadas.
-- Cloud Browser: arquivamento e reativação passaram com o banco atualizado; manuscrito protegido para leitura quando arquivado. A tentativa de Word abriu a confirmação nativa de revisão, mas os comandos do navegador não conseguiram aceitá-la ou dispensá-la, com timeout de CDP. O download ao vivo continua sem comprovação nesta rodada.
+- Cloud Browser: arquivamento e reativação passaram com o banco atualizado; manuscrito protegido para leitura quando arquivado. Após o usuário fechar as confirmações nativas, o mouse continuou com timeout de CDP. Uma aba nova e ativação do botão pelo teclado permitiram baixar o Word pela central de documentos, ainda com o projeto arquivado. O DOCX de 8.722 bytes abriu no parser, com pacote XML íntegro, oito seções e duas referências com DOI. Depois, o projeto SPRINT voltou ao estado ativo; oito seções e 3.282 caracteres foram comparados por igualdade integral com o original e os campos voltaram à edição. O endereço temporário de homologação foi restaurado ao deployment anterior.
 - Compra e recontratação: fluxo integrado aprovado com PostgreSQL e handlers reais em ambiente descartável, com provedor de pagamento simulado. Não houve cobrança externa, confirmação real do Asaas nem concessão de uma licença flexível comercial nesta rodada.
 - Produção: não promovida neste incremento.
 
