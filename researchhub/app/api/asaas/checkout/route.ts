@@ -109,10 +109,13 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "A licença precisa estar ativa para comprar tokens extras." }, { status: 409 });
     }
     const { data: commerce, error: commerceError } = await admin.from("scholar_commerce_settings")
-      .select("payments_enabled,ai_enabled").eq("id", true).maybeSingle();
+      .select("payments_enabled,ai_enabled,flexible_plans_enabled,flexible_recharge_rollover").eq("id", true).maybeSingle();
     if (commerceError) throw commerceError;
     if (!commerce?.payments_enabled || !commerce.ai_enabled)
       return NextResponse.json({ error: "Pagamentos e assistência estão em preparação. Tente novamente em breve." }, { status: 503 });
+    if (purchase.kind === "individual" && purchase.plan && isFlexiblePlan(purchase.plan) &&
+        (commerce.flexible_plans_enabled !== true || typeof commerce.flexible_recharge_rollover !== "boolean"))
+      return NextResponse.json({ error: "Planos flexíveis em preparação. Nenhuma nova cobrança foi aberta." }, { status: 503 });
     if (!["annual", "12x", "upfront"].includes(purchase.billing_schedule))
       return NextResponse.json({ error: "Forma de pagamento inválida." }, { status: 422 });
     if (purchase.plan && isFlexiblePlan(purchase.plan) && purchase.billing_schedule !== "upfront")

@@ -14,9 +14,10 @@ import type { EvidenceNote, LibraryArticle } from "@/lib/literature/library-stor
 import { fromArticleRow } from "@/lib/literature/library-store";
 import type { ProjectDocumentData } from "@/lib/exports/scientific";
 import { supabaseServer } from "@/lib/supabase/server";
+import { getWorkspaceAccess } from "@/lib/access/workspace-license";
 
 export const dynamic="force-dynamic";
-const projectSelection="id,title,theme,research_question,objective,hypothesis,study_type,population,inclusion_criteria,exclusion_criteria,primary_outcome,variables,methods,analysis_plan,ethics_notes,manuscript_notes,status,progress,updated_at";
+const projectSelection="id,archived_at,title,theme,research_question,objective,hypothesis,study_type,population,inclusion_criteria,exclusion_criteria,primary_outcome,variables,methods,analysis_plan,ethics_notes,manuscript_notes,status,progress,updated_at";
 const milestoneLabels:Record<string,string>={theme:"Tema e recorte",question:"Pergunta e objetivos",literature:"Revisão da literatura",design:"Desenho e métodos",ethics:"Ética e autorizações",collection:"Coleta ou seleção",analysis:"Análise",writing:"Escrita e revisão",submission:"Entrega ou submissão"};
 
 export default async function DocumentsPage({searchParams}:{searchParams:Promise<{projeto?:string}>}) {
@@ -26,13 +27,15 @@ export default async function DocumentsPage({searchParams}:{searchParams:Promise
   const {data:{user}}=await db.auth.getUser();
   if(!user) redirect("/login");
   const params=await searchParams;
-  const [{data:projects,error:projectError},{data:profile,error:profileError}]=await Promise.all([
+  const [{data:projects,error:projectError},{data:profile,error:profileError},workspaceAccess]=await Promise.all([
     db.from("research_projects").select(projectSelection).eq("owner_id",user.id).order("updated_at",{ascending:false}),
     db.from("profiles").select("name,institution,specialty,training_stage").eq("id",user.id).maybeSingle(),
+    getWorkspaceAccess(db,user.id),
   ]);
   if(projectError||profileError) return <Message title={uiText("screen.0eb8c8717326")} text="Atualize a página para tentar novamente." />;
   const project=selectedProject(projects || [], params.projeto);
   if(!project) return <ProjectChoice projects={projects || []} requested={params.projeto} path="/documentos" label="Documentos"/>;
+  const canEdit=workspaceAccess.allowed&&!project.archived_at;
   const [articleResult,linkResult,noteResult,milestoneResult]=await Promise.all([
     db.from("library_articles").select("*").eq("owner_id",user.id),
     db.from("library_article_projects").select("article_id,project_id").eq("owner_id",user.id).eq("project_id",project.id),
@@ -54,11 +57,11 @@ export default async function DocumentsPage({searchParams}:{searchParams:Promise
     milestones:(milestoneRows||[]).map(row=>({key:row.milestone_key,label:milestoneLabels[row.milestone_key]||row.milestone_key,status:row.status,note:row.note||"",dueDate:row.due_date||""})),
     generatedAt:new Date().toISOString(),
   };
-  return <div className="scholar-workspace secondary-page documents-page max-w-5xl mx-auto"><RememberProjectStage ownerId={user.id} projectId={project.id} stage="documents" />
+  return <div className="scholar-workspace secondary-page documents-page max-w-5xl mx-auto">{canEdit&&<RememberProjectStage ownerId={user.id} projectId={project.id} stage="documents" />}
     <header className="documents-hero flex flex-wrap justify-between gap-4 items-start"><div><Link href={`/meu-trabalho?id=${project.id}`} className="text-sm text-teal"><InterfaceText message="screen.997879846ae5" /></Link><p className="text-xs uppercase tracking-widest text-teal mt-5"><InterfaceText message="screen.25609cbcecca" /></p><h1 className="font-display text-4xl md:text-5xl mt-3"><InterfaceText message="screen.f96d20bcedcc" /></h1><p className="text-ink-soft mt-4 max-w-2xl leading-relaxed"><InterfaceText message="screen.196f85329361" /></p></div>
       <ActiveProjectPicker area="documentos" key={project.id} currentId={project.id} options={(projects || []).map(item => ({ id: item.id, label: item.title || item.theme || uiText("screen.53d02a124b87") }))} />
     </header>
-    <DocumentCenter data={data}/>
+    <DocumentCenter data={data} canEdit={canEdit}/>
   </div>;
 }
 

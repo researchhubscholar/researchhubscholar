@@ -31,7 +31,7 @@ function filename(title:string,suffix:string,extension:string) {
   return `${base}-${suffix}.${extension}`;
 }
 
-export default function DocumentCenter({data}:{data:ProjectDocumentData}) {
+export default function DocumentCenter({data,canEdit}:{data:ProjectDocumentData;canEdit:boolean}) {
   const { t: uiText, locale } = useLanguage();
   const spanish = locale === "es";
   const [last,setLast]=useState<DocumentKind | "">("");
@@ -75,7 +75,7 @@ export default function DocumentCenter({data}:{data:ProjectDocumentData}) {
     </section>
     {error&&<p role="alert" className="mt-4 border rounded-card p-4"><AuthoredText text={error} /></p>}
     {last&&<p role="status" className="mt-4 text-sm bg-teal-soft border border-teal/20 rounded-card p-4"><strong><AuthoredText text={cards.find(card=>card.kind===last)?.title || "Documento"} /></strong> <InterfaceText message="screen.ba8190e31d80" /></p>}
-    <AssistantPanel feature="writing" title={uiText("screen.fb172212ce56")} description={uiText("screen.838ae14bb7b2")} projectId={p.id} context={{project:p,milestones:data.milestones,articles:data.articles.map(a=>({id:a.id,title:a.title,doi:a.doi,pmid:a.pmid})),notes:data.notes}} />
+    {canEdit?<AssistantPanel feature="writing" title={uiText("screen.fb172212ce56")} description={uiText("screen.838ae14bb7b2")} projectId={p.id} context={{project:p,milestones:data.milestones,articles:data.articles.map(a=>({id:a.id,title:a.title,doi:a.doi,pmid:a.pmid})),notes:data.notes}} />:<p className="mt-7 rounded-card border border-line bg-white p-4 text-sm text-ink-soft">{spanish?"Lectura y exportación disponibles. La IA requiere una licencia activa y un proyecto desarchivado.":"Leitura e exportação disponíveis. A IA exige licença ativa e projeto desarquivado."}</p>}
     <section className="documents-checklist mt-7 bg-teal-soft border border-teal/20 rounded-2xl p-5"><h2 className="font-display text-xl"><InterfaceText message="screen.08d093259d9a" /></h2><ul className="text-sm text-ink-soft leading-relaxed mt-3 space-y-1"><li><InterfaceText message="screen.21d2199a047f" /></li><li><InterfaceText message="screen.0e95896b04a4" /></li><li><InterfaceText message="screen.3e932e20402a" /></li><li><InterfaceText message="screen.25aa85b66d61" /></li></ul></section>
   </>;
 }

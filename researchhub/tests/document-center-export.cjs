@@ -31,7 +31,7 @@ function fixture(scenario='ok') {
   return {client,fetcher,queries,requests};
 }
 const nodes = tree => !tree||typeof tree!=='object'?[]:Array.isArray(tree)?tree.flatMap(nodes):[tree,...nodes(tree.props?.children)];
-function component(f, png, locale = "pt-BR") {
+function component(f, png, locale = "pt-BR", canEdit = true) {
   const support = require("./i18n-test-support.cjs");
   const i18n = {
     jsx: support.jsx,
@@ -49,14 +49,14 @@ function component(f, png, locale = "pt-BR") {
     '@/lib/exports/ooxml':{...require('../lib/exports/ooxml.ts'),downloadBinary:(bytes,filename,mime)=>downloads.push({bytes,filename,mime})},
     '@/lib/results/data':require('../lib/results/data.ts'),
     '@/lib/results/figure':{...require('../lib/results/figure.ts'),figurePng:async()=>({bytes:png||Uint8Array.from([1,2,3]),width:900,height:260})},
-    '@/components/ai/assistant-panel':{default:()=>null},'@/lib/exports/scientific':require('../lib/exports/scientific.ts'),
+    '@/components/ai/assistant-panel':{default:props=>i18n.jsx('AssistantPanel',props)},'@/lib/exports/scientific':require('../lib/exports/scientific.ts'),
     '@/lib/supabase/browser':{supabaseBrowser:()=>f.client},
     '@/lib/projects/load-manuscript-export':{loadManuscriptExport:(db,id)=>loadManuscriptExport(db,id,f.fetcher)},
     '@/lib/projects/manuscript-export':{manuscriptDocument},
   };
   const module={exports:{}};vm.runInNewContext(compile('components/documents/document-center.tsx'),{module,exports:module.exports,require(name){const localized = i18n.dependency(name); if(localized) return localized;assert(name in deps,name);return deps[name];}});
   const data={project:{id:'project',title:'Título do protocolo',progress:20},profile:{name:'PERFIL NAO E AUTOR',institution:'PERFIL NAO E AFILIACAO'},articles:sources,notes:{},milestones:[]};
-  const render=()=>{cursor=0;return module.exports.default({data});};
+  const render=()=>{cursor=0;return module.exports.default({data,canEdit});};
   const button=()=>{const card=nodes(render()).find(node=>node.type==='article'&&node.props.className.includes('document-manuscript'));return nodes(card).find(node=>node.type==='button');};
   return {button,downloads,render};
 }
@@ -91,6 +91,15 @@ function component(f, png, locale = "pt-BR") {
   assert(!xml.includes('PERFIL NAO'));assert(!xml.includes('NAO CITADO'));assert(xml.includes('word/media/image1.png'));
   assert(xml.indexOf('1. Autor B')<xml.indexOf('2. Autor A'));
   assert.equal(nodes(ui.render()).filter(node=>node.props?.role==='status').length,1);
+  assert(nodes(ui.render()).some(node=>node.props?.feature==='writing'&&node.props?.projectId==='project'),'active owner retains AI');
+  for(const locale of ['pt-BR','es']){
+    const reading=component(fixture('noresults'),null,locale,false);
+    assert(!nodes(reading.render()).some(node=>node.props?.feature==='writing'),'read-only projects do not offer AI');
+    await reading.button().props.onClick();
+    assert.equal(reading.downloads.length,1,'read-only owner retains manuscript export');
+    const body=new TextDecoder().decode(reading.downloads[0].bytes);
+    assert(body.includes(manuscript.title));assert(body.includes(sections[0].content));
+  }
   const es = component(fixture(), png, "es");
   assert.equal(es.button().props.children, "Generar documento");
   await es.button().props.onClick();

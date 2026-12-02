@@ -26,7 +26,7 @@ Arquivo: `supabase/scholar_flexible_plans_20261202.sql`, inventariado por SHA-25
 
 O projeto usa arquivos SQL revisados e manifesto próprio, sem instalação automática por push. Não executar o manifesto inteiro: contém históricos e operações específicas de contas. A migração preserva funções comerciais anuais anteriores sob nomes sem permissão de execução para clientes, acrescentando as regras dos flexíveis.
 
-As vendas novas começam bloqueadas por `flexible_plans_enabled=false`. A configuração `flexible_recharge_rollover` começa sem decisão (`NULL`). Não ativar enquanto as regras comerciais abertas não forem confirmadas.
+As vendas novas começam bloqueadas por `flexible_plans_enabled=false`. A configuração `flexible_recharge_rollover` começa sem decisão (`NULL`). Em 02/12/2026, o usuário confirmou as regras abaixo e executou o complemento no Supabase: recargas preservadas (`true`), bônus sem expiração (`NULL`) e vendas flexíveis ainda bloqueadas (`false`), conforme captura enviada na conversa.
 
 O código admite:
 
@@ -35,17 +35,21 @@ O código admite:
 - `flexible_bonus_expiry_days=NULL`: bônus sem prazo de resgate;
 - inteiro positivo: prazo de resgate em dias desde o encerramento do período.
 
-Essas alternativas não equivalem a uma decisão comercial. A proposta em consulta é preservar recargas, bônus até utilização, pagamento único por Pix/cartão e recontratação após vencimento, sem recorrência automática. Mudanças de plano e contratação antecipada de flexíveis ficam indisponíveis nesta primeira versão. Direitos e comportamento de renovação dos anuais existentes continuam preservados.
+As decisões confirmadas são preservar recargas, bônus até utilização, pagamento único por Pix/cartão e recontratação após vencimento, sem recorrência automática. Mudanças de plano e contratação antecipada de flexíveis ficam indisponíveis nesta primeira versão. Direitos e comportamento de renovação dos anuais existentes continuam preservados.
 
 Não há exclusão agendada de pesquisas ou novo prazo de retenção neste incremento.
 
 ## Validação
 
-`tests/flexible-plans.cjs`: PostgreSQL descartável via PGlite, migração reaplicada, limites reais de projeto/RLS, arquivamento/reativação, edição negada em arquivo e após vencimento, bônus sem recargas, recarga paga idempotente, renovação com base nova, saldo preservado na configuração testada, liquidação real de uso, teto de 20/dia, Plus acima de 20/dia e convite da mesma pessoa em dois projetos.
+`tests/flexible-plans.cjs`: PostgreSQL descartável via PGlite, migração reaplicada, limites reais de projeto/RLS, arquivamento/reativação, edição negada em arquivo e após vencimento, bônus sem recargas, recarga paga idempotente, renovação com base nova, saldo preservado na configuração testada, liquidação real de uso, teto de 20/dia, Plus acima de 20/dia e convite da mesma pessoa em dois projetos. As compras agora atravessam os handlers reais de checkout e webhook, conectados ao SQL real por um adaptador de transporte. Apenas o provedor externo é simulado: pedido → preço do servidor → Pix/cartão com cobrança única → notificação autenticada → licença/carteira → recarga → vencimento → recontratação de R$ 91,99 com nova base e saldo extra preservado. Token de webhook incorreto, valor divergente e simples criação de checkout não concedem acesso; eventos duplicados não duplicam benefícios.
 
 `tests/recharge-purchase-interface.cjs`: tela real de recontratação recupera Foco de licença expirada, apresenta o desconto calculado pelo servidor e envia compra com pagamento único; licenças expiradas não aparecem nas opções de recarga.
 
 `tests/token-recharge-checkout.cjs`: handler real de checkout com provedor simulado; valores e vigências de 3/6 meses, Pix/cartão e cobrança única; rejeição de parcelamento flexível. Testes existentes continuam cobrindo autenticação, pagamento confirmado e webhook.
+
+O teste integrado encontrou e reproduziu uma falha: pausar vendas flexíveis não impedia abrir checkout de um pedido criado anteriormente. O handler passou a verificar a flag comercial e a configuração de recargas antes de criar ou devolver um checkout. A regressão falhava com HTTP 200 e passou a exigir HTTP 503 sem chamada ao provedor.
+
+`tests/document-center-export.cjs`: a central preserva exportação do manuscrito para o proprietário em modo de leitura, em PT/ES, sem oferecer IA. A página calcula essa permissão com a licença ativa e o estado de arquivamento; leituras não registram progresso de edição.
 
 `tests/free-advisor-access.cjs`: middleware real, acesso de leitura pós-vencimento baseado em histórico confirmado, falha de consulta fechada, bloqueio de ferramentas e redirecionamento de projeto arquivado.
 
@@ -62,9 +66,10 @@ Preview `researchhubscholar-krsh69ob0-research-hub-scholar.vercel.app/planos`: s
 ## Estado de entrega
 
 - Código: implementado nesta branch.
-- SQL: preparado e testado localmente; instalação no ResearchHub real ainda não confirmada.
-- Comercial: proposta complementar aguardando resposta do usuário.
-- Homologação no navegador com contas reais e novo checkout: pendente após instalação e configuração.
+- SQL: usuário executou manualmente no ResearchHub e enviou resultados das consultas finais; o agente não inspecionou diretamente todas as funções do banco remoto.
+- Comercial: regras complementares confirmadas; vendas flexíveis continuam desativadas.
+- Cloud Browser: arquivamento e reativação passaram com o banco atualizado; manuscrito protegido para leitura quando arquivado. A tentativa de Word abriu a confirmação nativa de revisão, mas os comandos do navegador não conseguiram aceitá-la ou dispensá-la, com timeout de CDP. O download ao vivo continua sem comprovação nesta rodada.
+- Compra e recontratação: fluxo integrado aprovado com PostgreSQL e handlers reais em ambiente descartável, com provedor de pagamento simulado. Não houve cobrança externa, confirmação real do Asaas nem concessão de uma licença flexível comercial nesta rodada.
 - Produção: não promovida neste incremento.
 
 A conexão Supabase disponível nesta sessão lista apenas os projetos Maltio; nenhum deles foi usado para ResearchHub. Confirmar o projeto correto e a definição instalada antes de qualquer SQL remoto.
