@@ -37,5 +37,11 @@ const render=()=>{cursor=0;const tree=rendered=mod.exports.default(props);while(
  render();assert.equal(notices.length,0,'the notice is not read until its comment is visible');
  assert(nodes(render()).some(n=>n.props?.id==='review-comment-advisor-note'),'deep link opens the correct collapsed review section');
  assert.deepEqual(focuses,['review-comment-advisor-note']);assert.deepEqual(notices,[['owner','advisor-note']]);
+ assert(nodes(render()).some(n=>n.type==='button'&&n.props.children==='Responder'),'the author can reply to an advisor comment');
+ props.currentUserId='another-advisor';props.canEdit=false;
+ const shared=nodes(render());
+ assert(!shared.some(n=>n.type==='button'&&['Responder','Resolver','Reabrir'].includes(n.props.children)),'a different advisor can read the thread without author-only reply or resolution controls');
+ assert(shared.filter(n=>n.type==='textarea'&&n.props.className?.includes('manuscript-textarea')).every(n=>n.props.readOnly),'shared manuscript text remains read-only');
+ console.log('PASS: actual shared editor hides author-only controls even for a comment written by another advisor.');
  const count=writes.length;guard.onDiscard();for(const timer of [...timers.values()])timer();assert.equal(writes.length,count,'pending autosave must not write after explicit discard');console.log('PASS: actual manuscript editor sends loaded revision atomically, retains draft on conflict and prevents pending autosave after discard.');
 })().catch(e=>{console.error(e);process.exit(1)});
