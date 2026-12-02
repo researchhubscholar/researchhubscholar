@@ -3,6 +3,59 @@
 -- Repeatable; existing annual wallets and dates are not rewritten.
 -- New sales remain disabled until commercial policy is explicitly configured.
 begin;
+
+-- Verificação da instalação real: nenhuma DDL é aplicada se houver divergência.
+do $researchhub_preflight$
+declare target record; actual_hash text; required_table text;
+begin
+ foreach required_table in array array['scholar_commerce_settings','scholar_plan_catalog','scholar_licenses','scholar_purchase_requests','scholar_wallets','scholar_payment_events','scholar_usage','scholar_memberships','research_projects','scholar_manuscripts','scholar_manuscript_comments','scholar_project_collaborators','scholar_advisor_invites','scholar_ai_budget_settings','scholar_ai_budget_admissions','scholar_ai_emergency_controls'] loop
+  if to_regclass('public.'||required_table) is null then
+   raise exception 'RESEARCHHUB_PREFLIGHT: tabela % ausente. Confira o projeto e os pré-requisitos; não aplique outros arquivos automaticamente.',required_table;
+  end if;
+ end loop;
+ if not exists(select 1 from information_schema.columns where table_schema='public' and table_name='scholar_wallets' and column_name='unlimited') then
+  raise exception 'RESEARCHHUB_PREFLIGHT: a proteção atual das carteiras não foi localizada. Nenhuma alteração aplicada.';
+ end if;
+ for target in select * from (values
+    ('scholar_private.track_flexible_wallet()', array['865a7b3aea4efc029506eb2b5d0c660a']::text[], false),
+    ('scholar_private.owner_active(uuid)', array['c3ea4e63801641182527c699cc717d00']::text[], false),
+    ('scholar_private.project_writable(uuid)', array['b6cd4be7386e54a83d268f9e4a9a30e7']::text[], false),
+    ('public.scholar_workspace_state()', array['070464593d60a16d43d325454b693c1e']::text[], false),
+    ('scholar_private.guard_project_write()', array['7cc8b95c33ec3818f74ed5cdb4bd4dd1']::text[], false),
+    ('public.scholar_set_project_archived(uuid,boolean)', array['a770d0f5ec8085ced4293a4aacd7036d']::text[], false),
+    ('public.scholar_reserve(uuid,uuid,uuid,text,text,integer,uuid)', array['217838b3b12f37d31a76ea31113ee07e','945a952766f630b00b4d39c77d622240','a1428022c019050ac4bc08b2207bbed6','b1d673ee1783cf277ece91d429e751cd','e97519dc2bd7dc83b2a228de0e0ec337']::text[], true),
+    ('scholar_private.account_advisor(uuid)', array['bf4efd71c61ff3a350dd44757ed823aa']::text[], false),
+    ('scholar_private.account_advising(uuid)', array['8aee0120540930c9b3f39879b1d49375']::text[], false),
+    ('scholar_private.advisor_limit(uuid)', array['12f6e8eed6222d9f2467ce978ee6782f','e73611971c7e698d212e4d78bc29524e']::text[], true),
+    ('public.scholar_is_project_advisor(uuid)', array['7553647cf5136d72c294aea0b5105cec','7694adc313172139e1ec90df959ee536','f0ec2b92866dea1033977362cf7d486a']::text[], true),
+    ('public.scholar_advisor_capacity(uuid)', array['7b56b66f6389b15862e0f0649a6f125d','de1e1b80136f31482da108c625671031']::text[], true),
+    ('public.scholar_create_advisor_invite(uuid,text)', array['8b712cf1921cd1fb74040994d83e8a92','a2c5d55e1e45566463ae5afe3cb80b23','d62d5a6620571b767b51f72ba7810207']::text[], true),
+    ('public.scholar_redeem_advisor_invite(text)', array['4e85b2eb859abc92c0e6304a6c77e7c4','bbb0d9442100cfb352fe43b40aa183e4','dafad76a1b11d0abdc9a5d1cb189fbca']::text[], true),
+    ('public.scholar_revoke_advisor_invite(uuid,uuid)', array['17399993fe1ea31968ea179248a78e01','e43b3fb067e78c89ed38e093c1e52c96']::text[], true),
+    ('public.scholar_revoke_advisor(uuid,uuid)', array['0b4ad0e988a847a9429d8d53cc8b6c80','59699645dd20478a53fc1a7f3c4ac601','f7560df71a0c7f0b79e948a90fab5b37']::text[], true)
+ ) as expected(signature,accepted_hashes,required) loop
+  select md5(prosrc) into actual_hash from pg_proc where oid=to_regprocedure(target.signature);
+  if (actual_hash is null and target.required) or (actual_hash is not null and not actual_hash=any(target.accepted_hashes)) then
+   raise exception 'RESEARCHHUB_PREFLIGHT: função % ausente ou diferente da versão revisada (assinatura %). Nenhuma alteração aplicada. Envie este erro para conferência.',target.signature,coalesce(actual_hash,'ausente');
+  end if;
+ end loop;
+ if to_regprocedure('public.scholar_commerce_quote(text,text,integer,integer,text)') is null then raise exception 'RESEARCHHUB_PREFLIGHT: função comercial public.scholar_commerce_quote ausente'; end if;
+ if to_regprocedure('public.scholar_commerce_quote_before_flex(text,text,integer,integer,text)') is not null then
+  select md5(prosrc) into actual_hash from pg_proc where oid=to_regprocedure('public.scholar_commerce_quote(text,text,integer,integer,text)');
+  if actual_hash is distinct from 'e1360b6507ebe7f177b39282ed16adf2' then raise exception 'RESEARCHHUB_PREFLIGHT: public.scholar_commerce_quote foi alterada após a instalação anterior. Nenhuma alteração aplicada.'; end if;
+ end if;
+ if to_regprocedure('public.scholar_create_purchase_request(text,text,text,integer,integer,text,uuid,text)') is null then raise exception 'RESEARCHHUB_PREFLIGHT: função comercial public.scholar_create_purchase_request ausente'; end if;
+ if to_regprocedure('public.scholar_create_purchase_request_before_flex(text,text,text,integer,integer,text,uuid,text)') is not null then
+  select md5(prosrc) into actual_hash from pg_proc where oid=to_regprocedure('public.scholar_create_purchase_request(text,text,text,integer,integer,text,uuid,text)');
+  if actual_hash is distinct from 'bdc06a28c8a01ddfda6211631fade881' then raise exception 'RESEARCHHUB_PREFLIGHT: public.scholar_create_purchase_request foi alterada após a instalação anterior. Nenhuma alteração aplicada.'; end if;
+ end if;
+ if to_regprocedure('public.scholar_fulfill_paid_request(uuid,text,text,text)') is null then raise exception 'RESEARCHHUB_PREFLIGHT: função comercial public.scholar_fulfill_paid_request ausente'; end if;
+ if to_regprocedure('public.scholar_fulfill_paid_request_before_flex(uuid,text,text,text)') is not null then
+  select md5(prosrc) into actual_hash from pg_proc where oid=to_regprocedure('public.scholar_fulfill_paid_request(uuid,text,text,text)');
+  if actual_hash is distinct from 'ba4a59563d6058882bb3e0f31937103f' then raise exception 'RESEARCHHUB_PREFLIGHT: public.scholar_fulfill_paid_request foi alterada após a instalação anterior. Nenhuma alteração aplicada.'; end if;
+ end if;
+end $researchhub_preflight$;
+
 create schema if not exists scholar_private;
 revoke all on schema scholar_private from public,anon,authenticated;
 alter table public.scholar_commerce_settings add column if not exists flexible_plans_enabled boolean not null default false;
@@ -445,3 +498,16 @@ end $$;
 
 revoke all on all functions in schema scholar_private from public,anon,authenticated;
 commit;
+
+-- Conferência após COMMIT: estas consultas são somente leitura.
+select audience,plan,display_name,annual_unit_cents as preco_centavos,
+       duration_months as vigencia_meses,tokens_per_unit as tokens_por_periodo,active
+from public.scholar_plan_catalog
+where audience='individual'
+order by sort_order,plan;
+
+select payments_enabled as pagamentos_atuais,
+       flexible_plans_enabled as vendas_flexiveis_ativadas,
+       flexible_recharge_rollover as preservar_recargas_ao_recontratar,
+       flexible_bonus_expiry_days as prazo_bonus_dias
+from public.scholar_commerce_settings where id=true;

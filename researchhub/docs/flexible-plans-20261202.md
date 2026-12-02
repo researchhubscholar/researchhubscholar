@@ -22,7 +22,7 @@ Na primeira contratação flexível de uma conta antiga que já tenha projetos a
 
 ## Migração e configuração
 
-Arquivo: `supabase/scholar_flexible_plans_20261202.sql`, inventariado por SHA-256. Instalar por último após revisão das definições reais e dos pré-requisitos. Preview e produção do ResearchHub compartilham banco: um preview de frontend não isola as alterações SQL.
+Arquivo: `supabase/scholar_flexible_plans_20261202.sql`, inventariado por SHA-256. Inclui checagem anterior à DDL de 16 tabelas e 16 funções, interrupção diante de definições desconhecidas e duas consultas finais para conferir catálogo e configuração. Instalar por último após revisão das definições reais e dos pré-requisitos. Preview e produção do ResearchHub compartilham banco: um preview de frontend não isola as alterações SQL.
 
 O projeto usa arquivos SQL revisados e manifesto próprio, sem instalação automática por push. Não executar o manifesto inteiro: contém históricos e operações específicas de contas. A migração preserva funções comerciais anuais anteriores sob nomes sem permissão de execução para clientes, acrescentando as regras dos flexíveis.
 
