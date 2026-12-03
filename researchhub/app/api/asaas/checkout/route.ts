@@ -113,9 +113,15 @@ export async function POST(request: Request) {
     if (commerceError) throw commerceError;
     if (!commerce?.payments_enabled || !commerce.ai_enabled)
       return NextResponse.json({ error: "Pagamentos e assistência estão em preparação. Tente novamente em breve." }, { status: 503 });
-    if (purchase.kind === "individual" && purchase.plan && isFlexiblePlan(purchase.plan) &&
-        (commerce.flexible_plans_enabled !== true || typeof commerce.flexible_recharge_rollover !== "boolean"))
-      return NextResponse.json({ error: "Planos flexíveis em preparação. Nenhuma nova cobrança foi aberta." }, { status: 503 });
+    if (purchase.kind === "individual" && purchase.plan && isFlexiblePlan(purchase.plan)) {
+      let scopedCheckoutAllowed = commerce.flexible_plans_enabled === true;
+      if (!scopedCheckoutAllowed) {
+        const permit = await session.rpc("scholar_flexible_checkout_qa_allowed", { p_plan: purchase.plan });
+        scopedCheckoutAllowed = !permit.error && permit.data === true;
+      }
+      if (!scopedCheckoutAllowed || typeof commerce.flexible_recharge_rollover !== "boolean")
+        return NextResponse.json({ error: "Planos flexíveis em preparação. Nenhuma nova cobrança foi aberta." }, { status: 503 });
+    }
     if (!["annual", "12x", "upfront"].includes(purchase.billing_schedule))
       return NextResponse.json({ error: "Forma de pagamento inválida." }, { status: 422 });
     if (purchase.plan && isFlexiblePlan(purchase.plan) && purchase.billing_schedule !== "upfront")

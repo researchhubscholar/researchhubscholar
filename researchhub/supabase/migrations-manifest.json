@@ -391,6 +391,15 @@
         "scholar_campaign_coupon_window.sql"
       ],
       "sha256": "95d2931dede67eabc68e216ddd9d99b96544baf32dfa86519d43617ec99829c0"
+    },
+    {
+      "file": "scholar_20261203133739_flexible_checkout_qa.sql",
+      "kind": "schema",
+      "repeatability": "guarded-idempotent",
+      "dependsOn": [
+        "scholar_flexible_plans_20261202.sql"
+      ],
+      "sha256": "5adc4f9b3740beb54a24746fedf20bd55d3a32d014825f20f21a163abfd6e68e"
     }
   ]
 }

@@ -73,3 +73,13 @@ Preview `researchhubscholar-krsh69ob0-research-hub-scholar.vercel.app/planos`: s
 - Produção: não promovida neste incremento.
 
 A conexão Supabase disponível nesta sessão lista apenas os projetos Maltio; nenhum deles foi usado para ResearchHub. Confirmar o projeto correto e a definição instalada antes de qualquer SQL remoto.
+
+## Validação real do Asaas e compra restrita de QA — 03/12/2026
+
+Conta Asaas do ResearchHub autenticada por formulário seguro e SMS. Webhook `ResearchHub Produção` ativo, sem eventos penalizados, API v3, envio sequencial e destino `https://researchhub.com.br/api/asaas/webhook`. Os quatro eventos `CHECKOUT_CREATED`, `CHECKOUT_CANCELED`, `CHECKOUT_EXPIRED` e `CHECKOUT_PAID` estão selecionados. Nenhuma configuração do webhook foi alterada.
+
+O pagamento real anterior do Essencial, R$ 5,99 em 23/11/2026, tinha resposta `activated: true`. Sua confirmação foi reenviada pelo próprio Asaas em 03/12/2026 às 10:30 (horário mostrado no painel), com HTTP 200 e `alreadyProcessed: true`. Isso comprova entrega real e reconhecimento da duplicata; não é uma nova compra flexível e não criou cobrança.
+
+Para a primeira compra flexível sem abrir vendas gerais, foi preparada a migração `supabase/scholar_20261203133739_flexible_checkout_qa.sql`. Ela valida os hashes das três funções comerciais antes de alterar qualquer definição, cria uma lista privada de autorização com prazo, mantém os preços e as regras existentes e não inclui nenhuma conta por padrão. O operador pode autorizar uma conta confirmada para Foco; a autorização é removida após a ativação paga. Clientes não acessam a lista, não podem autorizar outras contas, e o pedido/checkout/webhook usam o mesmo controle no servidor. `flexible_plans_enabled` permanece falso durante todo o fluxo de QA.
+
+Testes integrados incluem recusa de conta não autorizada, permissão expirada, plano diferente, RPC indisponível, permissões de banco e remoção da autorização após pagamento, além de reafirmar que a flag pública não mudou. `npm run verify` aprovado novamente: 94 scripts, lint, tipos, build e smoke HTTP. Migração preparada e testada; instalação remota e pagamento real de um flexível continuam pendentes. Não reaplicar a migração base por cima deste complemento: seu bloqueio por hash rejeita definições posteriores para preservar alterações revisadas.

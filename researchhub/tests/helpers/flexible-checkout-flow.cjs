@@ -59,7 +59,13 @@ module.exports = function flexibleCheckoutFlow(db) {
       return { data: result.rows[0].value, error: null };
     } catch (error) { return { data: null, error }; }
   } };
-  const session = { from, auth: { getUser: async () => ({ data: { user: { id: buyer } }, error: null }) } };
+  const session = { from, auth: { getUser: async () => ({ data: { user: { id: buyer } }, error: null }) },
+    async rpc(name, args) {
+      assert.equal(name, 'scholar_flexible_checkout_qa_allowed');
+      try { return { data: await scalar('select scholar_private.flexible_checkout_qa_allowed($1,$2)', [buyer,args.p_plan]), error: null }; }
+      catch(error) { return { data: null, error }; }
+    },
+  };
   const payments = load('lib/payments/asaas.ts');
   const next = { NextResponse: { json: (value, options) => Response.json(value, options) } };
   const checkout = load('app/api/asaas/checkout/route.ts', {
@@ -85,13 +91,13 @@ module.exports = function flexibleCheckoutFlow(db) {
     }));
     return { status: response.status, body: await response.json() };
   }
-  return async function paid(requestId) {
+  return async function paid(requestId, { scopedQA = false } = {}) {
     await db.exec('reset role');
     const request = (await db.query('select * from scholar_purchase_requests where id=$1', [requestId])).rows[0];
     buyer = request.requester_id;
     let checkoutId = request.provider_checkout_id;
     if (!checkoutId) {
-      if (['foco', 'evolucao', 'jornada'].includes(request.plan)) {
+      if (!scopedQA && ['foco', 'evolucao', 'jornada'].includes(request.plan)) {
         const count = provider.size;
         await db.exec('update scholar_commerce_settings set flexible_plans_enabled=false');
         try {
