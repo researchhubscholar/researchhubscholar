@@ -23,14 +23,14 @@ function hooks() {
 }
 function ideasHarness(url = "https://local/ideias") {
  const h = hooks(), writes = [], destinations = [], events = [], pending = [];
- const translations = [], generations = [];
+ const translations = [], generations = [], refinements = [], handoffs = [];
  const library = { userId: 'owner-a', loading: false, articles: [], notes: {}, projects: [] };
  let authOwner = 'owner-a';
  const client = { auth: { getUser: async () => ({ data: { user: { id: authOwner } }, error: null }) }, from(table) {
   return { select() { return { eq() { return { maybeSingle: async () => ({ data: null }) }; } }; }, insert(payload) { assert.equal(table, 'idea_versions'); writes.push(payload); events.push('insert'); const work = deferred(); pending.push(work); return work.promise; } };
  } };
  const module = { exports: {} };
- vm.runInNewContext(compile(fs.readFileSync('app/ideias/page.tsx', 'utf8')), { module, exports: module.exports, URL, URLSearchParams, crypto: require('node:crypto').webcrypto, fetch: async () => ({ ok: true, json: async () => ({ enabled: true }) }), window: { location: { href: url }, history: { replaceState() {} }, confirm: () => true, setTimeout() {} }, require(name) { const localized = presentation.dependency(name); if(localized) return localized;
+ vm.runInNewContext(compile(fs.readFileSync('app/ideias/page.tsx', 'utf8')), { module, exports: module.exports, URL, URLSearchParams, sessionStorage: {setItem:(key,value)=>handoffs.push({key,value})}, crypto: require('node:crypto').webcrypto, fetch: async () => ({ ok: true, json: async () => ({ enabled: true }) }), window: { location: { href: url }, history: { replaceState() {} }, confirm: () => true, setTimeout() {} }, require(name) { const localized = presentation.dependency(name); if(localized) return localized;
   if (name === 'react') return h.react;
   if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
   if (name === 'next/navigation') return { useRouter: () => ({ push: href => { events.push('navigate'); destinations.push(href); } }) };
@@ -42,7 +42,8 @@ function ideasHarness(url = "https://local/ideias") {
   if (name === '@/lib/literature/use-library') return { useLibrary: () => library };
   if (name === '@/lib/supabase/browser') return { supabaseBrowser: () => client };
   if (name === '@/lib/ideas/translation') return translation;
-  if (name === '@/lib/ai/client-request') return { postAI: async (path, body) => {
+  if (name === '@/lib/ai/client-request') return { AIRequestError:require('../lib/ai/client-request.ts').AIRequestError, postAI: async (path, body) => {
+   if (path === '/api/ai/refine-idea') {const work=deferred();refinements.push({body,...work});return work.promise;}
    if (path === '/api/ai/ideas') {
     generations.push(body.context);
     const [proposal] = body.ideas;
@@ -60,7 +61,7 @@ function ideasHarness(url = "https://local/ideias") {
  const all = () => nodes(render());
  const idea = { ...generation.generate(generation.initial, [])[0], radar: '(burnout OR occupational stress) AND (nurses OR physicians)' };
  const row = { id: 'version-a', series_id: 'series-a', context: { ...generation.initial }, proposal: idea, evidence_signature: generation.referenceSignature([]), reason: 'Teste' };
- return { renderCard: card => h.render(() => card.type(card.props), 300), library, translations, generations, writes, destinations, events, pending, render, all, row, setAuth: owner => { authOwner = owner; }, restore() { all().find(n => n.type === '@/components/ideas/history').props.restore(row); }, card: () => all().find(n => typeof n.type === 'function' && n.type.name === 'IdeaCard') };
+ return { renderCard: card => h.render(() => card.type(card.props), 300), library, translations, generations, refinements, handoffs, writes, destinations, events, pending, render, all, row, setAuth: owner => { authOwner = owner; }, restore() { all().find(n => n.type === '@/components/ideas/history').props.restore(row); }, card: () => all().find(n => typeof n.type === 'function' && n.type.name === 'IdeaCard') };
 }
 function radarHarness(query='tema=burnout&origem=ideias') {
  const h = hooks(), requests = [], aiRequests = [];
@@ -135,6 +136,26 @@ function radarHarness(query='tema=burnout&origem=ideias') {
 
  const auto=radarHarness('origem=ideias&busca=test'); auto.render(); auto.render(); assert.equal(auto.requests.length,1); assert.equal(JSON.parse(auto.requests[0].options.body).topic,'hypertension AND exercise'); auto.requests[0].resolve({ok:false,status:500,json:async()=>({error:'Teste'})}); await tick();
  const handoff=radarHarness('tema=hypertension+AND+exercise&origem=assistente');handoff.render();assert.equal(handoff.requests.length,0,'assistant handoff must not auto-search');assert.equal(handoff.all().find(n=>n.props?.['aria-label']===copy('Tema da busca')).props.value,'hypertension AND exercise');assert(handoff.all().some(n=>n.type==='select'&&n.props.value==='all'));assert.equal(handoff.all().find(n=>n.props?.['aria-label']===copy('Idioma da busca')).props.value,'en');
+ // Refinement searches literature through its existing endpoint, then stays
+ // in Ideas. Applying and opening Radar remain two explicit user actions.
+ const refinedIdea=ideasHarness();refinedIdea.render();await tick();refinedIdea.restore();
+ const beforeRefinement=refinedIdea.card().props.idea;
+ refinedIdea.card().props.onRefine(beforeRefinement,'en');refinedIdea.card().props.onRefine(beforeRefinement,'en');await tick();
+ assert.equal(refinedIdea.refinements.length,1,'double clicks make only one refinement request');assert.equal(refinedIdea.refinements[0].body.idea.radar,beforeRefinement.radar);assert.equal(refinedIdea.refinements[0].body.language,'en');
+ const refinedProposal={...beforeRefinement,title:'Literature-refined proposal',radar:'(burnout) AND (residents)'};
+ const refinementOutput={refinedProposal,framework:'PICO',frameworkElements:[],alternativeTitles:[],meshTerms:[],literatureSignal:'related',gapAssessment:'Gap',similarityRisk:'Review',refinementRationale:'Grounded in literature',sources:[],caution:'Review the sources'};
+ refinedIdea.refinements[0].resolve({data:{output:refinementOutput,operationId:'refinement-123',pubmedQuery:beforeRefinement.radar,pubmedTotal:12}});await tick();
+ // Let the former automatic-save branch complete to reproduce its navigation.
+ if(refinedIdea.pending[0]){refinedIdea.pending[0].resolve({error:null});await tick();}
+ assert.equal(refinedIdea.destinations.length,0,'finishing refinement must remain in Ideas');assert.equal(refinedIdea.handoffs.length,0,'refinement must not schedule a Radar handoff');
+ assert.equal(refinedIdea.card().props.expanded,true,'the result stays visible in Ideas');assert.equal(refinedIdea.card().props.refining,false);assert.equal(refinedIdea.card().props.idea.title,beforeRefinement.title,'refinement is reviewed before applying');
+ assert.equal(refinedIdea.card().props.refinement.output.refinedProposal.title,refinedProposal.title);
+ refinedIdea.card().props.onApplyRefinement();assert.equal(refinedIdea.card().props.idea.title,refinedProposal.title);assert.equal(refinedIdea.destinations.length,0,'applying refinement does not leave Ideas');
+ const writesBeforeRadar=refinedIdea.writes.length;refinedIdea.card().props.onRadar(refinedIdea.card().props.idea);await tick();
+ assert.equal(refinedIdea.writes.length,writesBeforeRadar+1);assert.equal(refinedIdea.writes.at(-1).proposal.title,refinedProposal.title);assert.equal(refinedIdea.destinations.length,0,'explicit validation waits for the refined version to be saved');
+ refinedIdea.pending.at(-1).resolve({error:null});await tick();assert.equal(refinedIdea.destinations.length,1);assert.equal(new URL(refinedIdea.destinations[0],'https://local').searchParams.get('tema'),refinedProposal.radar);
+ const failedIdeaRefinement=ideasHarness();failedIdeaRefinement.render();await tick();failedIdeaRefinement.restore();failedIdeaRefinement.card().props.onRefine(failedIdeaRefinement.card().props.idea);await tick();failedIdeaRefinement.refinements[0].reject(new Error('Literature unavailable'));await tick();assert.equal(failedIdeaRefinement.destinations.length,0);assert.equal(failedIdeaRefinement.card().props.refining,false);assert(failedIdeaRefinement.card().props.refinementError.length>0,'a failed refinement stays on the page with an error');
+ const switchedRefinement=ideasHarness();switchedRefinement.render();await tick();switchedRefinement.restore();switchedRefinement.card().props.onRefine(switchedRefinement.card().props.idea);await tick();switchedRefinement.library.userId='owner-b';switchedRefinement.render();switchedRefinement.refinements[0].resolve({data:{output:refinementOutput}});await tick();switchedRefinement.restore();assert.equal(switchedRefinement.card().props.refinement,undefined,'an old account response must not populate the new account');assert.equal(switchedRefinement.destinations.length,0);
  const translated = ideasHarness(); translated.render(); await tick(); translated.restore();
  const original = translated.card().props.idea;
  const translationPromise = translated.card().props.onTranslate('en'); await tick();
@@ -230,6 +251,6 @@ function radarHarness(query='tema=burnout&origem=ideias') {
  r.requests[6].resolve({ ok: false, json: async () => ({ error: 'Encerrar' }) }); await broadSearch;
  const page = fs.readFileSync('app/meu-trabalho/page.tsx', 'utf8'); assert.match(page, /window\.location\.assign\(id \?[^;]+: "\/ideias"/);
  for (const file of ['app/dashboard/page.tsx', 'app/documentos/page.tsx', 'app/resultados/page.tsx', 'app/manuscrito/page.tsx']) assert(!fs.readFileSync(file, 'utf8').includes('/meu-trabalho?novo=1'));
- console.log(locale+' PASS: idea autosave before Radar, edits, duplicate clicks, failure/retry, account changes, search/lookup loading dialogs, terminology/timeouts, visible AI preparation, broader filters and new-project routing.');
+ console.log(locale+' PASS: refinement stays in Ideas until explicitly applied/validated, idea autosave before Radar, edits, duplicate clicks, failure/retry, account changes, search/lookup loading dialogs, terminology/timeouts, visible AI preparation, broader filters and new-project routing.');
  }
 })().catch(error => { console.error(error); process.exitCode = 1; });

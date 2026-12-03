@@ -1,5 +1,4 @@
 "use client";
-import { appliedPubmedStrategy } from "@/lib/literature/search-limits";
 import { studyFormatText } from "@/lib/research/study-format";
 import { intlLocale } from "@/lib/i18n/format";
 
@@ -231,8 +230,8 @@ export default function IdeasPage() {
     void createIdeasWithAI();
   });
 
-  async function saveVersion(idea: Idea, forRadar = false, reason?: string, afterRefinement = false): Promise<boolean> {
-    if (!library.userId || !snapshot || stale || savingRef.current || generationInFlight.current || (refinementInFlight.current && !afterRefinement)) return false;
+  async function saveVersion(idea: Idea, forRadar = false, reason?: string): Promise<boolean> {
+    if (!library.userId || !snapshot || stale || savingRef.current || generationInFlight.current || refinementInFlight.current) return false;
     const owner = library.userId;
     savingRef.current = true; setSaving(true); setMessage("");
     try {
@@ -282,21 +281,23 @@ export default function IdeasPage() {
     router.push(`/descobrir?${new URLSearchParams({ tema: ideaRadarQuery(idea.radar), ...(idea !== original ? { temaIdeia: idea.title, recorteIdeia: idea.question } : {}), ...(projectId ? { projeto: projectId } : {}), origem: "ideias" }).toString()}`);
   }
 
-  async function refineWithLiterature(idea: Idea, language = outputLanguage, original = idea) {
-    if (refiningId || refinementInFlight.current || generationInFlight.current || translationInFlight.current) return;
+  async function refineWithLiterature(idea: Idea, language = outputLanguage) {
+    const owner = library.userId;
+    if (!owner || stale || savingRef.current || refiningId || refinementInFlight.current || generationInFlight.current || translationInFlight.current) return;
     refinementInFlight.current = true;
     setRefiningId(idea.id);
     setRefinementErrors(current => ({ ...current, [idea.id]: "" }));
     try {
       const { data } = await postAI<{ output?: IdeaRefinement; operationId?: string; pubmedQuery?: string; pubmedTotal?: number; usage?: AIUsage }>("/api/ai/refine-idea", { idea, projectId: projectId || null, language });
+      if (previousOwner.current !== owner) return;
       if (!data.output) throw new AIRequestError("A IA não retornou um refinamento válido. Confira o registro antes de tentar novamente.", data.operationId);
       setRefinements(current => ({ ...current, [idea.id]: { output: data.output!, operationId: data.operationId || "", pubmedQuery: data.pubmedQuery || idea.radar, pubmedTotal: data.pubmedTotal || 0, usage: data.usage, language } }));
-      const query = appliedPubmedStrategy(data.pubmedQuery || "").topic;
-      if (!await saveVersion(original, true, "Salvamento automático antes de abrir o Radar", true)) return;
-      const handoff = crypto.randomUUID();
-      sessionStorage.setItem(`scholar-radar-refinement:${handoff}`, query);
-      router.push(`/descobrir?${new URLSearchParams({ origem: "ideias", busca: handoff, ...(idea !== original ? { temaIdeia: idea.title, recorteIdeia: idea.question } : {}), ...(projectId ? { projeto: projectId } : {}) })}`);
+      setExpandedIdeas(current => current.includes(idea.id) ? current : [...current, idea.id]);
+      setMessage(locale === "es"
+        ? "Refinamiento listo. Revisa el resultado y aplícalo a la propuesta si lo deseas. Para continuar al Radar, usa Validar en Radar."
+        : "Refinamento concluído. Revise o resultado e aplique à proposta se desejar. Para continuar ao Radar, use Validar no Radar.");
     } catch (error) {
+      if (previousOwner.current !== owner) return;
       setRefinementErrors(current => ({ ...current, [idea.id]: error instanceof Error ? `${error.message}${error instanceof AIRequestError && error.operationId ? ` Código da operação: ${error.operationId}.` : ""}` : "Não foi possível refinar esta proposta." }));
     } finally { refinementInFlight.current = false; setRefiningId(""); }
   }
@@ -432,7 +433,7 @@ export default function IdeasPage() {
 
     {ideas.length > 0 && <section id="propostas-geradas" className="mt-10 scroll-mt-24" aria-label={uiText("screen.527c4fcb7372")}>
       <div className="flex flex-wrap justify-between gap-3 items-end"><div><p className="text-xs uppercase tracking-widest text-teal font-semibold">Resultado</p><h2 className="font-display text-3xl mt-2"><InterfaceText message="screen.68ecf8d47262" /></h2><p className="text-sm text-ink-soft mt-2"><InterfaceText message="screen.ead99db1a928" /></p></div><span className="text-sm text-teal">{selected.length}<InterfaceText message="screen.a78859242313" /></span></div>
-      <div className="space-y-3 mt-6">{ideas.map((idea, index) => <IdeaCard key={idea.id} idea={idea} index={index} expanded={expandedIdeas.includes(idea.id)} onToggle={() => setExpandedIdeas(current => current.includes(idea.id) ? current.filter(id => id !== idea.id) : [...current, idea.id])} qualityIssues={qualityChecks.find(check => check.proposalIndex === index)?.issues || []} selected={selected.includes(idea.id)} editing={editing === idea.id} stale={stale} saving={saving || translating} translating={translating} onTranslate={language => translateIdea(idea, language)} loggedIn={Boolean(library.userId)} refining={refiningId === idea.id} refinement={refinements[idea.id]} refinementError={refinementErrors[idea.id] || ""} onCompare={() => toggleComparison(idea.id)} onEdit={() => setEditing(current => current === idea.id ? null : idea.id)} onChange={(key, value) => setIdeas(current => current.map(item => item.id === idea.id ? { ...item, [key]: value, translations: undefined } : item))} onRadar={version => void validateInRadar(version, idea)} onRefine={(version, language) => void refineWithLiterature(version, language || ideaOrigins[idea.id]?.language || outputLanguage, idea)} onApplyRefinement={() => applyRefinement(idea.id)} onTransfer={(version, language) => transfer(version, undefined, language)} onSave={() => void saveVersion(idea)} onDownload={download} />)}</div>
+      <div className="space-y-3 mt-6">{ideas.map((idea, index) => <IdeaCard key={idea.id} idea={idea} index={index} expanded={expandedIdeas.includes(idea.id)} onToggle={() => setExpandedIdeas(current => current.includes(idea.id) ? current.filter(id => id !== idea.id) : [...current, idea.id])} qualityIssues={qualityChecks.find(check => check.proposalIndex === index)?.issues || []} selected={selected.includes(idea.id)} editing={editing === idea.id} stale={stale} saving={saving || translating} translating={translating} onTranslate={language => translateIdea(idea, language)} loggedIn={Boolean(library.userId)} refining={refiningId === idea.id} refinement={refinements[idea.id]} refinementError={refinementErrors[idea.id] || ""} onCompare={() => toggleComparison(idea.id)} onEdit={() => setEditing(current => current === idea.id ? null : idea.id)} onChange={(key, value) => setIdeas(current => current.map(item => item.id === idea.id ? { ...item, [key]: value, translations: undefined } : item))} onRadar={version => void validateInRadar(version, idea)} onRefine={(version, language) => void refineWithLiterature(version, language || ideaOrigins[idea.id]?.language || outputLanguage)} onApplyRefinement={() => applyRefinement(idea.id)} onTransfer={(version, language) => transfer(version, undefined, language)} onSave={() => void saveVersion(idea)} onDownload={download} />)}</div>
     </section>}
 
     {selectedIdeas.length >= 2 && <Comparison ideas={selectedIdeas} />}
