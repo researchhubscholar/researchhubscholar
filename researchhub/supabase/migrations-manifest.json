@@ -400,6 +400,15 @@
         "scholar_flexible_plans_20261202.sql"
       ],
       "sha256": "5adc4f9b3740beb54a24746fedf20bd55d3a32d014825f20f21a163abfd6e68e"
+    },
+    {
+      "file": "scholar_20261203144751_flexible_qa_discount.sql",
+      "kind": "schema",
+      "repeatability": "guarded-idempotent",
+      "dependsOn": [
+        "scholar_20261203133739_flexible_checkout_qa.sql"
+      ],
+      "sha256": "ace563d07be35606b1effb07b2f75dfc87a67ac680da8edc8e2ed7395341c3d8"
     }
   ]
 }
