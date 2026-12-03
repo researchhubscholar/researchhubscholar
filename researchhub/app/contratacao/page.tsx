@@ -111,7 +111,7 @@ export default function CommercePage() {
     const intent = readPurchaseIntent(new URLSearchParams(window.location.search));
     setPurchase(intent);
     if (intent.plan) setPlan(intent.plan);
-    if (intent.coupon && (!intent.plan || !isFlexiblePlan(intent.plan))) setCoupon(intent.coupon);
+    if (intent.coupon) setCoupon(intent.coupon);
     void load(true);
   }, []);
 
@@ -400,9 +400,9 @@ export default function CommercePage() {
         {kind === "institutional" ? <label className="text-sm md:col-span-2"><InterfaceText message="screen.8f92935483c2" />
           <input required minLength={2} maxLength={200} value={organizationName} onChange={event => setOrganizationName(event.target.value)} className="mt-2 block w-full rounded-card border p-3" placeholder={uiText("screen.f24b447bf58e")} />
         </label> : null}
-        {!flexible && <label className="text-sm md:col-span-2"><InterfaceText message="screen.0145d934eb76" />
+        <label className="text-sm md:col-span-2"><InterfaceText message="screen.0145d934eb76" />
           <input maxLength={40} value={coupon} onChange={event => setCoupon(event.target.value.toUpperCase())} className="mt-2 block w-full rounded-card border p-3 uppercase" placeholder={formatLocale === "es" ? "Código de descuento (opcional)" : "Código de desconto (opcional)"} />
-        </label>}
+        </label>
       </div>
 
       <p className="mt-3 text-xs text-ink-soft">{formatLocale === "es" ? "El valor final se valida antes de abrir el pago." : "O valor final será validado antes de abrir o pagamento."}</p>

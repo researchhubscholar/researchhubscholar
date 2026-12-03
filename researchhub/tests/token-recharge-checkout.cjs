@@ -34,6 +34,12 @@ async function scenario(options={}){
  for(const flags of [{flexible:false},{rollover:null}])for(const checkout of [null,checkoutId]){const r=await scenario({...flags,order:{kind:'individual',plan:'foco',billing_schedule:'upfront',provider_checkout_id:checkout}});assert.equal(r.status,503);assert.equal(r.calls.length,0);assert.equal(r.linked,false);}
  const qa=await scenario({flexible:false,qaPermit:true,order:{kind:'individual',plan:'foco',billing_schedule:'upfront',total_amount_cents:9999}});assert.equal(qa.status,200);assert.equal(qa.calls[0].body.items[0].value,99.99);
  for(const bad of [{qaPermit:true,qaError:true},{qaPermit:'true'},{qaPermit:true,rollover:null}]){const r=await scenario({flexible:false,...bad,order:{kind:'individual',plan:'foco',billing_schedule:'upfront'}});assert.equal(r.status,503);assert.equal(r.calls.length,0);}
+ const couponOrder={kind:'individual',plan:'foco',billing_schedule:'upfront',coupon_code:'TESTEFOCO95',gross_amount_cents:9999,discount_cents:9499,total_amount_cents:500,token_allowance:500000};
+ const coupon=await scenario({flexible:false,qaPermit:true,order:couponOrder});assert.equal(coupon.status,200);assert.equal(coupon.calls[0].body.items[0].value,5);
+ for(const patch of [{total_amount_cents:200},{discount_cents:9498},{gross_amount_cents:59900},{token_allowance:1000000},{plan:'jornada'},{billing_schedule:'12x'},{kind:'recharge'}]){
+  for(const linked of [null,checkoutId]){const r=await scenario({flexible:false,qaPermit:true,order:{...couponOrder,...patch,provider_checkout_id:linked}});assert.equal(r.status,patch.kind==='recharge'?422:409);assert.equal(r.calls.length,0);}
+ }
+ const publicCoupon=await scenario({flexible:true,order:couponOrder});assert.equal(publicCoupon.status,409);assert.equal(publicCoupon.calls.length,0);
  const repeat=await scenario({order:{provider_checkout_id:checkoutId}});assert.equal(repeat.status,200);assert.equal(repeat.calls.length,0);
  process.env.RESEARCHHUB_ASAAS_CHECKOUT_READY='false';const gated=await scenario();assert.equal(gated.status,503);assert.equal(gated.calls.length,0);
  console.log('PASS: recharge checkout uses the owned server quote, validates active license and AI readiness, supports Pix/card and never grants tokens from a browser callback.');

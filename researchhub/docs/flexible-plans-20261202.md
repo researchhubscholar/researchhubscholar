@@ -98,3 +98,16 @@ Validado em PostgreSQL descartável com handlers reais e provedor externo simula
 Também corrigido o rótulo do resumo para Plano flexível / Plan flexible nos flexíveis. Os anuais conservam o rótulo de licença anual. Essa correção está no novo código; o preview imutável de checkout real anterior mantém sua versão original.
 
 A criação de checkout já suporta o preço persistido pelo novo SQL; a confirmação em produção utiliza o mesmo handler/RPC. É possível concluir o teste no preview configurado `researchhubscholar-q8otsl655-research-hub-scholar.vercel.app`, sem ampliar novamente o escopo das credenciais. Primeiro o usuário precisa executar o novo SQL no Supabase do ResearchHub. Nenhuma nova cobrança foi criada nesta etapa e nenhum pagamento foi feito pelo agente. Vendas gerais continuam desativadas; não publicar/promover ainda.
+
+
+## Publicação autorizada para teste pelo site oficial — 03/12/2026
+
+O usuário autorizou publicar os novos planos em produção para percorrer a compra desde o catálogo e aplicar um cupom que deixe o Foco em R$5,00. Essa autorização substitui a orientação anterior de manter toda a versão somente em preview. As vendas gerais dos flexíveis continuam fechadas até finalizar a homologação.
+
+O cupom `TESTEFOCO95` é opcional na interface e validado no servidor. Apenas a primeira compra Foco da conta confirmada e autorizada recebe o desconto de R$94,99; tabela R$99,99; total R$5,00; três meses; 500 mil tokens. A autorização é consumida na ativação paga. Não se aplica a outro plano, conta, recarga ou recontratação, não acumula com bônus e não altera PESQUISA100. Saber o código não autoriza outras contas.
+
+Complemento genérico: `supabase/scholar_20261203194827_flexible_qa_coupon.sql`. Preflight por hash da cotação e criação de pedido aceita tanto a autorização de checkout original quanto o complemento de desconto automático anterior; a partir daqui, o desconto requer o cupom digitado. O pedido persiste `coupon_code`, e o checkout valida também plano, modo, preço, desconto, total e franquia do teste antes de criar ou retomar cobrança. O arquivo operacional é privado, fora do repositório, com a conta escolhida, prazo de 48 horas e validações de primeira compra/ausência de pedido pendente. Instalar o complemento não cria cobrança nem licença.
+
+Validações: handlers de checkout/webhook e PostgreSQL descartável, interface real de contratação com cupom levado à cotação e ao pedido, rejeição de outro usuário/plano/valor/franquia, idempotência e preservação dos direitos. O arquivo exato de instalação também foi executado em dois estados anteriores de banco, com e sem desconto automático instalado, incluindo rollback em conta ausente, licenciada ou com pedido pendente. A versão instalada no banco remoto continua dependendo da execução manual pelo usuário.
+
+A produção antes desta publicação aponta para `dpl_AUs8YxKMFgAmKnefj48J77WUfXVz` (base `ab63834b395bdf39108ba4c1576a949bd2603e65`). A nova versão parte dessa base homologada, preservando o Escrever com IA e incorporando os planos atuais. Não substituir pela main antiga nem pelo conceito de preços. Publicar a origem revisada e validada da branch de planos.

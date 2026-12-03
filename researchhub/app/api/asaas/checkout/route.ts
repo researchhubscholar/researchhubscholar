@@ -122,6 +122,12 @@ export async function POST(request: Request) {
       if (!scopedCheckoutAllowed || typeof commerce.flexible_recharge_rollover !== "boolean")
         return NextResponse.json({ error: "Planos flexíveis em preparação. Nenhuma nova cobrança foi aberta." }, { status: 503 });
     }
+    if (purchase.coupon_code === "TESTEFOCO95" &&
+        (purchase.kind !== "individual" || purchase.plan !== "foco" || purchase.billing_schedule !== "upfront" ||
+         purchase.gross_amount_cents !== 9999 || purchase.discount_cents !== 9499 ||
+         purchase.total_amount_cents !== 500 || purchase.token_allowance !== 500000 ||
+         commerce.flexible_plans_enabled !== false))
+      return NextResponse.json({ error: "Cupom de teste indisponível. Confira o plano e o valor de R$ 5,00." }, { status: 409 });
     if (!["annual", "12x", "upfront"].includes(purchase.billing_schedule))
       return NextResponse.json({ error: "Forma de pagamento inválida." }, { status: 422 });
     if (purchase.plan && isFlexiblePlan(purchase.plan) && purchase.billing_schedule !== "upfront")

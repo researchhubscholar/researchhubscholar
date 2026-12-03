@@ -23,6 +23,7 @@ function harness(order=pending,options={}){
    assert.equal(name,'scholar_commerce_quote');
    if(args.p_kind==='recharge')return options.quoteError?{data:null,error:{message:'QUOTE_UNAVAILABLE'}}:
     {data:{totalAmountCents:7900*args.p_quantity,tokenAllowance:1000000*args.p_quantity},error:null};
+   if(args.p_plan==='foco'&&args.p_coupon==='TESTEFOCO95')return {data:{grossAmountCents:9999,discountCents:9499,totalAmountCents:500,tokenAllowance:500000},error:null};
    if(args.p_plan==='foco')return {data:{grossAmountCents:9999,discountCents:800,totalAmountCents:9199,tokenAllowance:500000},error:null};
    return {data:{grossAmountCents:59900,discountCents:0,totalAmountCents:59900,tokenAllowance:3000000},error:null};
   },
@@ -68,6 +69,10 @@ function harness(order=pending,options={}){
  assert.match(text(expired.render()),/91,99/,'server renewal discount is shown in the actual summary');
  const renew=nodes(expired.render()).find(node=>node.type==='button'&&text(node)==='Continuar para pagamento seguro');assert(renew);await renew.props.onClick();
  assert.equal(expired.createCalls()[0].args.p_plan,'foco');assert.equal(expired.createCalls()[0].args.p_billing_schedule,'upfront');expired.dispose();
+ const testCoupon=harness(pending,{search:'?plano=foco&cupom=TESTEFOCO95',licenses:[]});await testCoupon.mount();
+ assert(testCoupon.rpc.some(call=>call.name==='scholar_commerce_quote'&&call.args.p_plan==='foco'&&call.args.p_coupon==='TESTEFOCO95'));
+ assert.match(text(testCoupon.render()),/5,00/);const couponInput=nodes(testCoupon.render()).find(node=>node.type==='input'&&node.props.maxLength===40);assert.equal(couponInput.props.value,'TESTEFOCO95');
+ const buyCoupon=nodes(testCoupon.render()).find(node=>node.type==='button'&&text(node)==='Continuar para pagamento seguro');await buyCoupon.props.onClick();assert.equal(testCoupon.createCalls()[0].args.p_coupon,'TESTEFOCO95');assert.equal(testCoupon.createCalls()[0].args.p_billing_schedule,'upfront');testCoupon.dispose();
  // An unavailable or outdated quote must not authorize another order.
  const unavailable=harness(pending,{quoteError:true});await unavailable.mount();assert(unavailable.button().props.disabled);await unavailable.button().props.onClick();assert.equal(unavailable.createCalls().length,0);assert.equal(unavailable.http.length,0);unavailable.dispose();
  const quantity=harness();await quantity.mount();const input=nodes(quantity.render()).find(node=>node.type==='input'&&node.props.type==='number'&&node.props.max===100);assert(input);input.props.onChange({target:{value:'2'}});quantity.render();assert(quantity.button().props.disabled,'new quantity waits for a new server quote');await quantity.button().props.onClick();assert.equal(quantity.createCalls().length,0);await quantity.flushTimers();assert.equal(quantity.button().props.disabled,false);await quantity.button().props.onClick();assert.equal(quantity.createCalls()[0].args.p_quantity,2);assert(quantity.rpc.some(call=>call.name==='scholar_commerce_quote'&&call.args.p_kind==='recharge'&&call.args.p_quantity===2));quantity.dispose();
