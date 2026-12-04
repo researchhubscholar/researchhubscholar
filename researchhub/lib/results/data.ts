@@ -1,3 +1,4 @@
+import { validEvidenceWorkspace, type EvidenceWorkspace } from "../research-data/evidence";
 import type { Locale } from "../i18n/locale";
 import { formatNumber } from "../i18n/format";
 import { validAdjusted, type AdjustedConfig } from "../clinical/adjusted";
@@ -11,7 +12,7 @@ export type Dataset = { columns: string[]; rows: string[][] };
 export type Figure = { column: string; title: string; caption: string; kind: "bar" | "histogram" };
 export type CaseEvent = { id: string; moment: string; event: string; finding: string; evolution: string };
 export type ReviewDecision = { articleId: string; status: "pending" | "included" | "excluded"; reason: string };
-export type ResultsWorkspace = { reviewScreening?: ReviewDecision[]; caseTimeline?: CaseEvent[]; dataset: Dataset; figure: Figure; flow: { label: string; count: number }[]; notes: string; analysis?: AnalysisConfig; collection?: ClinicalCollection; comparison?: GroupComparison; followup?: ClinicalFollowup; paired?: PairedConfig; repeated?: RepeatedConfig; adjusted?: AdjustedConfig };
+export type ResultsWorkspace = { reviewEvidence?: EvidenceWorkspace; reviewScreening?: ReviewDecision[]; caseTimeline?: CaseEvent[]; dataset: Dataset; figure: Figure; flow: { label: string; count: number }[]; notes: string; analysis?: AnalysisConfig; collection?: ClinicalCollection; comparison?: GroupComparison; followup?: ClinicalFollowup; paired?: PairedConfig; repeated?: RepeatedConfig; adjusted?: AdjustedConfig };
 export const emptyResults: ResultsWorkspace = { dataset: { columns: [], rows: [] }, figure: { column: "", title: "", caption: "", kind: "bar" }, flow: [{ label: "Identificados", count: 0 }, { label: "Avaliados", count: 0 }, { label: "Incluídos", count: 0 }], notes: "" };
 export function parseCsv(text: string): Dataset {
   const source = text.replace(/^\uFEFF/, "");
@@ -70,6 +71,7 @@ export function chartData(dataset: Dataset, column: string, kind: Figure["kind"]
 export function validWorkspace(input: unknown): input is ResultsWorkspace {
   if (!input || typeof input !== "object") return false;
   const x = input as ResultsWorkspace;
+  if (x.reviewEvidence !== undefined && !validEvidenceWorkspace(x.reviewEvidence)) return false;
   if (x.reviewScreening !== undefined && (!Array.isArray(x.reviewScreening) || x.reviewScreening.length > 5000 ||
     !x.reviewScreening.every(item => item && typeof item.articleId === "string" && /^[0-9a-f-]{36}$/i.test(item.articleId) &&
       ["pending","included","excluded"].includes(item.status) && typeof item.reason === "string" && item.reason.length <= 500 &&

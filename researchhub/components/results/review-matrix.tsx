@@ -45,7 +45,7 @@ export default function ReviewMatrix({ projectId, systematic }: { projectId: str
         <h2 className="font-display text-2xl">{es ? "Matriz de estudios" : "Matriz de estudos"}</h2>
         <p className="mt-2 text-sm text-ink-soft">{es ? "Extrae los datos de cada estudio vinculado. Los cambios también aparecen en la Biblioteca." : "Registre o que cada estudo vinculado informa. As alterações também aparecem na Biblioteca."}</p>
       </div>
-      <Link className="text-sm font-medium text-teal underline" href={`/biblioteca?projeto=${encodeURIComponent(projectId)}`}>{es ? "Abrir biblioteca del proyecto" : "Abrir Biblioteca do projeto"}</Link>
+      <div className="flex flex-wrap gap-4"><Link className="text-sm font-medium text-teal underline" href={`/biblioteca?projeto=${encodeURIComponent(projectId)}`}>{es ? "Abrir biblioteca del proyecto" : "Abrir Biblioteca do projeto"}</Link><Link className="text-sm font-medium text-teal underline" href={`/resultados/extracao?projeto=${encodeURIComponent(projectId)}`}>{es ? "Extraer resultados de artículos y PDF" : "Extrair resultados de artigos e PDFs"}</Link></div>
     </div>
     {library.error && <p role="alert" className="mt-4 text-sm text-red-700">{library.error}</p>}
     {library.message && <p role="status" className="mt-4 text-sm text-teal">{library.message}</p>}

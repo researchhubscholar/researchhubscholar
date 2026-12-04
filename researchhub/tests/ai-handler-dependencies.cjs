@@ -1,6 +1,7 @@
 // Load real, side-effect-free helpers used by the shared AI HTTP handler.
 // Provider, database and network dependencies stay explicit in each harness.
 const pureModules = new Set([
+  "@/lib/research-data/evidence", "@/lib/research-data/extraction",
   '@/lib/ideas/translation', '@/lib/ai/areas', '@/lib/ai/guide',
   '@/lib/literature/manuscript-draft-sources',
   '@/lib/ai/manuscript-draft-citations', '@/lib/ai/manuscript-draft-batches',
