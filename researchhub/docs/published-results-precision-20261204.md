@@ -57,3 +57,39 @@ Cinco artigos do mesmo editor são um piloto pequeno. O fluxo não atesta relaç
 geométricas entre células, não executa OCR, não verifica confiabilidade metodológica
 dos artigos e não combina resultados. Depois desse piloto, ampliar formatos e
 submeter a referência a revisão independente antes de estimar precisão geral.
+
+## Homologação parcial registrada
+
+- Preview funcional: `dpl_2TpPhM1SsyLJcpbjdk35RKZwUtQV`, commit
+  `90b2b4766193f537537344e170917309894a47cc`, sem publicação em produção.
+- O corpus de cinco PDFs foi processado com PDF.js e importado no navegador como
+  fontes com hash, texto e páginas físicas. Os quatro casos de tabela tiveram
+  conferência visual das páginas usadas no gabarito. Isso não equivale a cinco
+  extrações do modelo ao vivo: somente uma delas foi concluída.
+- A operação real `35a91b8d-2702-48a5-a54e-43fd8356c585` gerou duas propostas
+  para o artigo e0295645. Ambas trouxeram `T 24`, sem correção manual. Desfecho,
+  grupo, valor, momento e intervalo concordaram com a referência: 10/10 campos
+  presentes avaliados; o n analisado permaneceu vazio nos dois resultados.
+  A interface informou 4.487 tokens e US$ 0,000889.
+- A cópia `tests/fixtures/published-results-live-pilot-20261204.json` preserva
+  as fontes e os campos/trechos lidos pela interface, com decisões pendentes.
+  O checkpoint distingue um caso concluído de quatro ainda não concluídos.
+  A equivalência desse piloto não é uma estimativa de precisão geral.
+- Na Biblioteca da mesma conta de QA, um PDF publicado foi salvo e carregado
+  na extração: páginas 1 e 2 de 15, com o mesmo SHA-256. O resumo já salvo do
+  SPRINT foi carregado separadamente como somente resumo, sem página de PDF.
+  Esse teste ocorreu no preview anterior, cujo adaptador da Biblioteca é o mesmo.
+- A tentativa seguinte de IA (e0294302) retornou 401; o salvamento também recebeu
+  uma resposta de acesso inesperada. A renovação do link viabilizou o primeiro caso,
+  mas não resolveu o acesso de forma duradoura. A conta conectada à Vercel mostrou
+  falta de acesso direto ao preview; a solicitação de login foi interrompida.
+  A causa final da falha das requisições não foi demonstrada por logs de aplicação.
+- A suíte completa de 99 scripts, lint, tipos, build e smoke passou antes do
+  ajuste final de mensagens. O teste específico com erro estruturado passou,
+  preservando o rascunho e sem mostrar “[object Object]”. A reinicialização do
+  executor falhou antes da coleta da checagem final; nova verificação integral
+  deve ser registrada quando disponível.
+
+Próximo passo pendente: concluir o acesso ao preview e executar os quatro casos
+de tabela sem correções manuais antes da comparação. Só então registrar as
+divergências por campo e decidir o próximo ajuste ou a integração ao manuscrito.

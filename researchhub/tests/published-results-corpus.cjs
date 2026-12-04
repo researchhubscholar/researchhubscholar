@@ -34,4 +34,12 @@ const approved = { ...withWarnings, results: [core.confirmPublishedResult(rows[0
 assert(evidenceExportRows(approved, 'pt-BR').rows[1].includes(warning));
 assert(evidenceExportRows(approved, 'es').rows[1].includes(warning));
 const oversized = clone(withWarnings); oversized.results[0].extractionWarnings = ['x'.repeat(501)]; assert.equal(core.validEvidenceWorkspace(oversized), false);
+const live = require('./fixtures/published-results-live-pilot-20261204.json');
+const liveReport = evaluate({ cases: corpus.cases.filter(item => live.pilot.completedCases.includes(item.id)) }, live.workspace);
+assert.equal(liveReport.totals.receivedRows, 2);
+assert.equal(liveReport.totals.matchingPresent, 10);
+assert.equal(liveReport.totals.expectedPresent, 10);
+assert.equal(liveReport.totals.matchingNull, 2);
+assert.equal(liveReport.totals.expectedNull, 2);
+assert(live.workspace.results.every(row => row.review.status === 'pending'));
 console.log('PASS: five published CC BY sources, eight visually anchored references, field-level agreement, omitted timepoints, wrong n/median/page and recoverable bounded warnings.');

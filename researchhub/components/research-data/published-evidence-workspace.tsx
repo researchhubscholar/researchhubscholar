@@ -79,7 +79,7 @@ export default function PublishedEvidenceWorkspace({ preview = false, projectId,
       if (error || auth.user?.id !== ownerId) { clear(); return; }
       const response = await fetch(`/api/results?project=${encodeURIComponent(projectId || "")}`, { signal: controller.signal });
       const body = await response.json();
-      if (!response.ok) throw Error(body.error);
+      if (!response.ok) throw Error(typeof body?.error === "string" ? body.error : t("Não foi possível carregar os resultados. Reabra o projeto e tente novamente.", "No se pudieron cargar los resultados. Vuelve a abrir el proyecto e inténtalo de nuevo."));
       if (body.workspace !== null && !validWorkspace(body.workspace)) throw Error(t("Resultados incompatíveis. A edição foi bloqueada para preservar os dados.", "Resultados incompatibles. La edición se bloqueó para conservar los datos."));
       if (!active || token !== epoch.current) return;
       const initial = body.workspace || { ...emptyResults, reviewEvidence: emptyEvidence() };
@@ -128,7 +128,7 @@ export default function PublishedEvidenceWorkspace({ preview = false, projectId,
       const body = await response.json();
       if (token !== epoch.current) return;
       if (response.status === 409) throw Error(t("O projeto mudou em outra janela. Suas alterações continuam aqui; baixe uma cópia JSON antes de atualizar a página.", "El proyecto cambió en otra ventana. Tus cambios siguen aquí; descarga una copia JSON antes de actualizar la página."));
-      if (!response.ok || !Number.isInteger(body.revision) || body.revision < 1) throw Error(body.error || t("O servidor não confirmou o salvamento.", "El servidor no confirmó el guardado."));
+      if (!response.ok || !Number.isInteger(body?.revision) || body.revision < 1) throw Error(typeof body?.error === "string" ? body.error : t("Não foi possível confirmar o salvamento. O rascunho continua aqui; baixe uma cópia JSON antes de reabrir o projeto.", "No se pudo confirmar el guardado. El borrador sigue aquí; descarga una copia JSON antes de volver a abrir el proyecto."));
       revision.current = body.revision; saved.current = workspace; setDirty(currentEdit !== editRevision.current); ok = true;
       setMessage(t("Extrações e fontes salvas no projeto.", "Extracciones y fuentes guardadas en el proyecto."));
     });

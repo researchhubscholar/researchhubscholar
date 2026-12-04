@@ -22,7 +22,7 @@ function harness({locale='pt-BR',preview=true,failLoad=false,failSave=false,defe
   if(deferredAI)return new Promise(resolve=>{resolveAI=()=>resolve(result);});return result;
  };
  vm.runInNewContext(js,{module:mod,exports:mod.exports,crypto:require('node:crypto').webcrypto,TextEncoder,AbortController,AbortSignal,File,Map,URL:{createObjectURL:()=> 'blob:article',revokeObjectURL(){}},window:{getSelection:()=>null},fetch:async(path,options={})=>{
-  if(options.method==='PUT'){writes.push(JSON.parse(options.body));return new Response(JSON.stringify(failSave?{error:'conflict'}:{revision:6}),{status:failSave?409:200});}
+  if(options.method==='PUT'){writes.push(JSON.parse(options.body));return new Response(JSON.stringify(failSave?{error:failSave==='structured'?{message:'Unexpected gateway shape'}:'conflict'}:{revision:6}),{status:failSave==='structured'?502:failSave?409:200});}
   return new Response(JSON.stringify(failLoad?{error:'load_failed'}:{workspace:received,revision:5}),{status:failLoad?503:200});
  },require(name){
   if(name==='react')return react;if(name==='react/jsx-runtime')return{jsx,jsxs:jsx};
@@ -91,6 +91,7 @@ function harness({locale='pt-BR',preview=true,failLoad=false,failSave=false,defe
  assert.deepEqual(h.writes[0].workspace.reviewEvidence.results[0].extractionWarnings,['Confira o momento na frase e a relação entre cabeçalho e valor.']);
  await h.click('Fontes');await h.click('Propor resultados com IA');assert.equal(h.requests.length,1,'Existing extraction is reused instead of billing again.');
  const conflict=harness({preview:false,failSave:true});conflict.render();await flush();await conflict.upload('PDF local',new File(['%PDF-test'],'published.pdf'));await conflict.click('Carregar texto do PDF');await conflict.click('Salvar no projeto');assert(text(conflict.render()).includes('outra janela'));assert(conflict.guard().dirty);
+ const structured=harness({preview:false,failSave:'structured'});structured.render();await flush();await structured.upload('PDF local',new File(['%PDF-test'],'published.pdf'));await structured.click('Carregar texto do PDF');await structured.click('Salvar no projeto');assert(text(structured.render()).includes('O rascunho continua aqui'));assert(!text(structured.render()).includes('[object Object]'));assert(structured.guard().dirty);
  const failed=harness({preview:false,failLoad:true});failed.render();await flush();assert(failed.button('Carregar texto do PDF').props.disabled);assert.equal(failed.writes.length,0);
  const late=harness({preview:false,deferredAI:true});late.render();await flush();await late.upload('PDF local',new File(['%PDF-test'],'published.pdf'));await late.click('Carregar texto do PDF');await late.field('Qual desfecho','Dor aos seis meses');await late.field('Confirmei que o conteúdo',true);await late.click('Propor resultados com IA');late.logout();late.resolveAI();await flush();assert.equal(late.writes.length,0);assert(text(late.render()).includes('0/0'));assert(!text(late.render()).includes(fixture.source.title));
  console.log('PASS: real PT/ES extraction UI events, manual/AI branches, published excerpts, confirmation, Word/Excel/JSON, revision conflicts, existing data, load failure, reuse and late account responses.');

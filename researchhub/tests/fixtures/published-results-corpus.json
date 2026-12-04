@@ -10,7 +10,7 @@
       "doi": "10.1371/journal.pone.0295645",
       "publisherUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0295645",
       "pdfUrl": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0295645&type=printable",
-      "license": "CC BY 4.0; attribution to the authors and PLOS ONE; publication-specific citation in supplied PDF",
+      "license": "CC BY; original authors and PLOS ONE; see publisher DOI for license and citation.",
       "source": {
         "id": "pdf:46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124:1-2:7612",
         "kind": "pdf",
@@ -136,7 +136,8 @@
       "reviewNotes": [
         "Allocated n=10 is not proof of analyzed n at T 24.",
         "Raw PDF spaces in time and negative numbers must remain."
-      ]
+      ],
+      "citation": "de Souza Júnior JR et al. (2024). PLoS ONE 19(1): e0295645."
     },
     {
       "id": "0294302",
@@ -144,7 +145,7 @@
       "doi": "10.1371/journal.pone.0294302",
       "publisherUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0294302",
       "pdfUrl": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0294302&type=printable",
-      "license": "CC BY 4.0; attribution to the authors and PLOS ONE; publication-specific citation in supplied PDF",
+      "license": "CC BY; original authors and PLOS ONE; see publisher DOI for license and citation.",
       "source": {
         "id": "pdf:4b8d4f772c2ae24bc338bcc8d1d2af51d2d699c8d7dd427939b5125d07162fd0:9-9:3555",
         "kind": "pdf",
@@ -266,7 +267,8 @@
       "reviewNotes": [
         "The page itself alternates six weeks and six months; Post intervention is the literal table label. This is a source reporting inconsistency, not an error to silently repair.",
         "The table reports unadjusted means; ANCOVA in a p-value footnote does not make these means adjusted."
-      ]
+      ],
+      "citation": "Sidiq M et al. (2024). PLoS ONE 19(5): e0294302."
     },
     {
       "id": "0239429",
@@ -274,7 +276,7 @@
       "doi": "10.1371/journal.pone.0239429",
       "publisherUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0239429",
       "pdfUrl": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0239429&type=printable",
-      "license": "CC BY 4.0; attribution to the authors and PLOS ONE; publication-specific citation in supplied PDF",
+      "license": "CC BY; original authors and PLOS ONE; see publisher DOI for license and citation.",
       "source": {
         "id": "pdf:ceef6aa2fa41a4c085ba6ccfe0b65d814165f27ed54d37f0c5703fa4891368f2:7-7:3428",
         "kind": "pdf",
@@ -351,7 +353,8 @@
       "reviewNotes": [
         "n next to poor sleep quality is not explicitly established as all analyzed participants; do not infer denominator or calculate one.",
         "Group quote must establish PA, rather than accidentally borrowing ST or the joint PA/ST comparison in Table 3."
-      ]
+      ],
+      "citation": "Ma C, Zhou L, Xu W, Ma S, Wang Y (2020). PLoS ONE 15(9): e0239429."
     },
     {
       "id": "0229783",
@@ -359,7 +362,7 @@
       "doi": "10.1371/journal.pone.0229783",
       "publisherUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0229783",
       "pdfUrl": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0229783&type=printable",
-      "license": "CC BY 4.0; attribution to the authors and PLOS ONE; publication-specific citation in supplied PDF",
+      "license": "CC BY; original authors and PLOS ONE; see publisher DOI for license and citation.",
       "source": {
         "id": "pdf:79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2:10-10:3198",
         "kind": "pdf",
@@ -480,7 +483,8 @@
       ],
       "reviewNotes": [
         "Manual PDF inspection establishes the column and sub-sample relation. Literal quote location by itself does not prove it."
-      ]
+      ],
+      "citation": "Dahlberg LE, Dell’Isola A, Lohmander LS, Nero H (2020). PLoS ONE 15(3): e0229783."
     },
     {
       "id": "0303594",
@@ -488,7 +492,7 @@
       "doi": "10.1371/journal.pone.0303594",
       "publisherUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0303594",
       "pdfUrl": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0303594&type=printable",
-      "license": "CC BY 4.0; attribution to the authors and PLOS ONE; publication-specific citation in supplied PDF",
+      "license": "CC BY; original authors and PLOS ONE; see publisher DOI for license and citation.",
       "source": {
         "id": "pdf:12db05780004e2e9376f4a0f319625d30678180d0c60eeec646583c2b76ff427:13-13:3162",
         "kind": "pdf",
@@ -565,7 +569,8 @@
       "reviewNotes": [
         "The PDF text layer loses an inequality glyph in the duration definition. Keep the legible label and require visual review rather than manufacture a sign.",
         "The figure before the table contains Egger statistics unrelated to the clinical subgroup effect."
-      ]
+      ],
+      "citation": "Zhang Z, Liu J-Y, Zhu K-T, Huo G-Q (2025). PLoS ONE 20(1): e0303594."
     }
   ]
 }
