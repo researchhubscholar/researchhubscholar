@@ -16,6 +16,7 @@ function harness({locale='pt-BR',preview=true,failLoad=false,failSave=false,defe
  const postAI=async(path,payload)=>{
   requests.push({path,payload});
   const raw={...assist.simulatedOutput('reading'),recommendations:[{label:'Result',content:{results:[{measure:'effect',fields:{...core.emptyEvidenceValues(),value:{raw:'− 3.2',page:1,quote:fixture.resultsQuote}}}]},targetField:'reportedResults',source:'',confidence:'media',rationale:'Source'}]};
+  raw.warnings=['Confira o momento na frase e a relação entre cabeçalho e valor.'];
   const output=extract.normalizeResultsExtractionOutput(raw);output.recommendations[0].content=JSON.stringify(extract.groundResultsExtraction(output,payload.context));
   const result={data:{mode:'live',operationId:'11111111-1111-4111-8111-111111111111',output,usage:{inputTokens:1000,outputTokens:500,costUsd:.001}}};
   if(deferredAI)return new Promise(resolve=>{resolveAI=()=>resolve(result);});return result;
@@ -78,12 +79,16 @@ function harness({locale='pt-BR',preview=true,failLoad=false,failSave=false,defe
  await h.upload('PDF local',new File(['%PDF-test'],'published.pdf'));await h.click('Carregar texto do PDF');
  await h.field('Qual desfecho','Dor aos seis meses');await h.field('Confirmei que o conteúdo',true);
  await h.click('Propor resultados com IA');assert.equal(h.requests.length,1);
+ assert(text(h.render()).includes('Confira o momento na frase e a relação entre cabeçalho e valor.'));
+ await h.click('Momento ·');
+ assert(text(h.render()).includes('Campo não extraído'));
  assert.equal(h.requests[0].payload.feature,'reading');assert.equal(h.requests[0].payload.projectId,'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb');
  assert(h.button('Confirmar resultado').props.disabled);
  await h.field('Conferi no artigo',true);await h.field('Conferi as ausências',true);await h.click('Confirmar resultado');
  await h.click('Salvar no projeto');assert.equal(h.writes.length,1);
  assert.equal(h.writes[0].expectedRevision,5);assert.equal(h.writes[0].workspace.notes,h.received.notes);assert.deepEqual(h.writes[0].workspace.dataset,h.received.dataset);
  assert.equal(h.writes[0].workspace.reviewEvidence.results[0].review.status,'confirmed');
+ assert.deepEqual(h.writes[0].workspace.reviewEvidence.results[0].extractionWarnings,['Confira o momento na frase e a relação entre cabeçalho e valor.']);
  await h.click('Fontes');await h.click('Propor resultados com IA');assert.equal(h.requests.length,1,'Existing extraction is reused instead of billing again.');
  const conflict=harness({preview:false,failSave:true});conflict.render();await flush();await conflict.upload('PDF local',new File(['%PDF-test'],'published.pdf'));await conflict.click('Carregar texto do PDF');await conflict.click('Salvar no projeto');assert(text(conflict.render()).includes('outra janela'));assert(conflict.guard().dirty);
  const failed=harness({preview:false,failLoad:true});failed.render();await flush();assert(failed.button('Carregar texto do PDF').props.disabled);assert.equal(failed.writes.length,0);

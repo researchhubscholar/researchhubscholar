@@ -12,7 +12,7 @@ export type FieldEvidence = { raw: string | null; page: number | null; quote: st
 export type EvidenceValues = Record<EvidenceField, FieldEvidence>;
 export type PublishedResult = {
   id: string; sourceId: string; studyId: string; objective: string; measure: EvidenceMeasure;
-  fields: EvidenceValues; operationId: string | null;
+  fields: EvidenceValues; operationId: string | null; extractionWarnings?: string[];
   review: { status: "pending" | "confirmed" | "rejected"; contextConfirmed: boolean; missingConfirmed: boolean; stamp: string; reason: string };
 };
 export type EvidenceWorkspace = { version: 1; sources: EvidenceSource[]; results: PublishedResult[] };
@@ -110,7 +110,9 @@ export function validEvidenceWorkspace(value: unknown): value is EvidenceWorkspa
   return w.results.every(result => {
     if (!result || !validId(result.id) || !validId(result.sourceId) || !short(result.studyId, 100) || !result.studyId.trim()
       || !short(result.objective, 1200) || !evidenceMeasures.includes(result.measure) || !(result.operationId === null || uuid(result.operationId))
-      || !result.fields || !evidenceFields.every(field => validFieldEvidence(result.fields[field]))) return false;
+      || !result.fields || !evidenceFields.every(field => validFieldEvidence(result.fields[field]))
+      || result.extractionWarnings !== undefined && (!Array.isArray(result.extractionWarnings) || result.extractionWarnings.length > 8
+        || !result.extractionWarnings.every(warning => short(warning, 500)))) return false;
     const source = w.sources.find(item => item.id === result.sourceId), review = result.review;
     if (!source || !review || !["pending", "confirmed", "rejected"].includes(review.status) || typeof review.contextConfirmed !== "boolean"
       || typeof review.missingConfirmed !== "boolean" || !short(review.stamp, 100) || !short(review.reason, 1000)) return false;
