@@ -63,10 +63,38 @@ em preview, preservando o domínio de produção.
 - O PDF original de 15 páginas foi processado com PDF.js 4.10, incluindo espaços
   entre sinal negativo e valor e entre T e o momento: essas grafias são preservadas.
 
-Registrar na entrega os resultados da suíte completa, do build e do navegador.
-O teste com resposta controlada do provedor não mede a precisão real do modelo.
-A homologação de IA ao vivo e do salvamento remoto exige uma sessão autenticada
-de uma conta com projeto e franquia; não deve ser confundida com os testes de contrato.
+### Homologação no Cloud Browser em 04/12/2026
+
+- Commit funcional validado: `96fe786801f5903d3eda63c3cf5487b2121c93d9`.
+  Preview `dpl_AUc5v3VmHLk1DEk4E1JvHBtUoBda`; produção preservada.
+- `npm run verify` passou: lint, tipos, 98 scripts, build e smoke das rotas.
+- O navegador leu as páginas 1 e 2 do PDF publicado de 15 páginas e exibiu
+  cobertura parcial e SHA-256 `46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124`.
+- Valor manual `999`, ausente do trecho, bloqueou a confirmação; o valor literal
+  negativo `− 3.2` foi localizado. A conferência e a tabela preservaram `T 24`.
+- Word, Excel e JSON foram baixados. O JSON foi reimportado e os dados retornaram
+  pendentes de conferência. A interface em espanhol manteve o texto-fonte original.
+- Uma sessão autenticada abriu o projeto já destinado a QA, carregou seu workspace,
+  importou a fonte real e salvou os dados remotamente.
+- A operação real `05dbdbe8-b173-4b62-8d24-add05e1825bb` propôs duas comparações
+  em dor durante a corrida: Impact x Control (`− 3.2`, IC95% `− 5.1` a `− 1.3`)
+  e Cadence x Control (`− 2.9`, IC95% `− 4.8` a `− 1.0`). A interface informou
+  4.027 tokens e US$ 0,000772. Os valores, grupos, desfecho e intervalos coincidiram
+  com os trechos da página 1; todas as propostas começaram pendentes.
+- Limitação observada: o momento ficou vazio nas duas propostas, apesar de estar
+  no texto. Foi preenchido manualmente como `T 24`, com trecho literal de apoio,
+  antes da confirmação. O número de participantes na alocação não foi usado como
+  n analisado no seguimento; n, unidade e ajuste permaneceram explicitamente ausentes
+  nesta leitura parcial, após conferência.
+- A confirmação exigiu novas marcações para cada resultado. O registro manual
+  duplicado foi rejeitado; somente as duas comparações revisadas apareceram na tabela.
+- O salvamento e uma nova carga recuperaram fonte, campos, rejeição e as duas
+  confirmações. Word, Excel e JSON também foram baixados do projeto autenticado.
+
+Este caso confirma o funcionamento integrado da leitura, chamada real, conferência,
+persistência e downloads. Não estima sensibilidade ou precisão geral da IA. A
+leitura de PDF/resumo já armazenado na Biblioteca e as relações visuais de células
+de tabelas ainda precisam de cobertura em um corpus maior.
 
 ## Limites e próximo passo
 
