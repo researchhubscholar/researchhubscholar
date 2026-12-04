@@ -84,11 +84,16 @@ submeter a referência a revisão independente antes de estimar precisão geral.
   mas não resolveu o acesso de forma duradoura. A conta conectada à Vercel mostrou
   falta de acesso direto ao preview; a solicitação de login foi interrompida.
   A causa final da falha das requisições não foi demonstrada por logs de aplicação.
-- A suíte completa de 99 scripts, lint, tipos, build e smoke passou antes do
-  ajuste final de mensagens. O teste específico com erro estruturado passou,
-  preservando o rascunho e sem mostrar “[object Object]”. A reinicialização do
-  executor falhou antes da coleta da checagem final; nova verificação integral
-  deve ser registrada quando disponível.
+- Verificação integral final executada na Vercel para o commit
+  `80425f898c5fff1835cedbf3c17a668260a339b8`: `npm run verify` passou,
+  incluindo lint, tipos, os 99 scripts, build e smoke das rotas. Preview final
+  `dpl_D3mkhpD7z3ViPir5aADR6S7RyzsX`, estado READY e target de preview.
+- A regressão de erro estruturado passou: o rascunho é preservado e a mensagem
+  não exibe “[object Object]”. A versão final dessa mensagem foi validada pelos
+  testes; não houve nova sessão de navegador após a interrupção da autenticação.
+- O executor local falhou ao reiniciar. Os ajustes finais e o checkpoint foram
+  recuperados e salvos diretamente no GitHub; a verificação remota acima cobriu
+  essa versão final. Produção permaneceu sem alterações.
 
 Próximo passo pendente: concluir o acesso ao preview e executar os quatro casos
 de tabela sem correções manuais antes da comparação. Só então registrar as
