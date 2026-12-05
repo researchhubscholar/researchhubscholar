@@ -95,6 +95,8 @@ submeter a referência a revisão independente antes de estimar precisão geral.
   recuperados e salvos diretamente no GitHub; a verificação remota acima cobriu
   essa versão final. Produção permaneceu sem alterações.
 
-Próximo passo pendente: concluir o acesso ao preview e executar os quatro casos
-de tabela sem correções manuais antes da comparação. Só então registrar as
-divergências por campo e decidir o próximo ajuste ou a integração ao manuscrito.
+Atualização de 05/12: o acesso necessário voltou a funcionar e os quatro casos
+restantes foram executados. A rodada consolidada está em
+`published-results-live-20261205.md`: sete propostas para oito alvos, com um falso
+negativo e quatro campos omitidos em propostas existentes. O próximo passo é
+corrigir a leitura das tabelas e repetir os mesmos casos antes de integrar ao manuscrito.
