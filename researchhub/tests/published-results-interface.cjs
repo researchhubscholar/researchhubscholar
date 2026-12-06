@@ -8,7 +8,7 @@ const text=node=>node==null||node===false?'':typeof node!=='object'?String(node)
 const nodes=tree=>tree==null||typeof tree!=='object'?[]:Array.isArray(tree)?tree.flatMap(nodes):[tree,...nodes(tree.props?.children)];
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 async function flush(){for(let i=0;i<8;i++)await tick();}
-function harness({locale='pt-BR',preview=true,failLoad=false,failSave=false,deferredAI=false}={}){
+function harness({locale='pt-BR',preview=true,failLoad=false,failSave=false,deferredAI=false,emptyAI=false}={}){
  const state=[],effects=[],downloads=[],writes=[],requests=[],owner='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',project='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';let cursor=0,authCallback,saveGuard,resolveAI;
  const received={...data.emptyResults,dataset:{columns:['existing'],rows:[['42']]},notes:'Preserve the existing project'};
  const jsx=(type,props)=>({type,props:props||{}}),mod={exports:{}};
@@ -17,6 +17,7 @@ function harness({locale='pt-BR',preview=true,failLoad=false,failSave=false,defe
   requests.push({path,payload});
   const raw={...assist.simulatedOutput('reading'),recommendations:[{label:'Result',content:{results:[{measure:'effect',fields:{...core.emptyEvidenceValues(),value:{raw:'− 3.2',page:1,quote:fixture.resultsQuote}}}]},targetField:'reportedResults',source:'',confidence:'media',rationale:'Source'}]};
   raw.warnings=['Confira o momento na frase e a relação entre cabeçalho e valor.'];
+  if(emptyAI)raw.recommendations[0].content.results=[];
   const output=extract.normalizeResultsExtractionOutput(raw);output.recommendations[0].content=JSON.stringify(extract.groundResultsExtraction(output,payload.context));
   const result={data:{mode:'live',operationId:'11111111-1111-4111-8111-111111111111',output,usage:{inputTokens:1000,outputTokens:500,costUsd:.001}}};
   if(deferredAI)return new Promise(resolve=>{resolveAI=()=>resolve(result);});return result;
@@ -90,6 +91,13 @@ function harness({locale='pt-BR',preview=true,failLoad=false,failSave=false,defe
  assert.equal(h.writes[0].workspace.reviewEvidence.results[0].review.status,'confirmed');
  assert.deepEqual(h.writes[0].workspace.reviewEvidence.results[0].extractionWarnings,['Confira o momento na frase e a relação entre cabeçalho e valor.']);
  await h.click('Fontes');await h.click('Propor resultados com IA');assert.equal(h.requests.length,1,'Existing extraction is reused instead of billing again.');
+ for(const locale of ['pt-BR','es']){
+  const empty=harness({preview:false,emptyAI:true,locale});empty.render();await flush();
+  const es=locale==='es';await empty.upload(es?'PDF local':'PDF local',new File(['%PDF-test'],'published.pdf'));await empty.click(es?'Cargar texto del PDF':'Carregar texto do PDF');
+  await empty.field(es?'¿Qué desenlace':'Qual desfecho','Pain followup');await empty.field(es?'Confirmé que':'Confirmei que',true);await empty.click(es?'Proponer resultados con IA':'Propor resultados com IA');
+  assert(text(empty.render()).includes('Confira o momento na frase e a relação entre cabeçalho e valor.'),'Even an empty proposal keeps operation warnings visible');
+  assert(text(empty.render()).includes('0/0'));
+ }
  const conflict=harness({preview:false,failSave:true});conflict.render();await flush();await conflict.upload('PDF local',new File(['%PDF-test'],'published.pdf'));await conflict.click('Carregar texto do PDF');await conflict.click('Salvar no projeto');assert(text(conflict.render()).includes('outra janela'));assert(conflict.guard().dirty);
  const structured=harness({preview:false,failSave:'structured'});structured.render();await flush();await structured.upload('PDF local',new File(['%PDF-test'],'published.pdf'));await structured.click('Carregar texto do PDF');await structured.click('Salvar no projeto');assert(text(structured.render()).includes('O rascunho continua aqui'));assert(!text(structured.render()).includes('[object Object]'));assert(structured.guard().dirty);
  const failed=harness({preview:false,failLoad:true});failed.render();await flush();assert(failed.button('Carregar texto do PDF').props.disabled);assert.equal(failed.writes.length,0);

@@ -34,6 +34,7 @@ export default function PublishedEvidenceWorkspace({ preview = false, projectId,
   const [field, setField] = useState<EvidenceField>("value"), [pageNumber, setPageNumber] = useState(1), [selectedQuote, setSelectedQuote] = useState("");
   const [usage, setUsage] = useState<ReturnType<typeof readAIUsage>>(null);
   const [operationId, setOperationId] = useState("");
+  const [operationWarnings, setOperationWarnings] = useState<string[]>([]);
   const epoch = useRef(0), locked = useRef(false), editRevision = useRef(0), revision = useRef<number | null>(null);
   const originals = useRef(new Map<string, string>()), saved = useRef<ResultsWorkspace>({ ...emptyResults });
   const sourceText = useRef<HTMLParagraphElement | null>(null);
@@ -68,7 +69,7 @@ export default function PublishedEvidenceWorkspace({ preview = false, projectId,
     const db = supabaseBrowser();
     const clear = () => {
       ++epoch.current; controller.abort(); setReady(false); setWorkspace({ ...emptyResults, reviewEvidence: emptyEvidence() });
-      setSourceId(""); setResultId(""); setFile(null); setUsage(null); setDirty(false);
+      setSourceId(""); setResultId(""); setFile(null); setUsage(null); setOperationId(""); setOperationWarnings([]); setDirty(false);
       originals.current.forEach(url => URL.revokeObjectURL(url)); originals.current.clear();
       setMessage(t("A sessão mudou. Reabra o projeto com a conta correta.", "La sesión cambió. Vuelve a abrir el proyecto con la cuenta correcta."));
     };
@@ -98,7 +99,7 @@ export default function PublishedEvidenceWorkspace({ preview = false, projectId,
     if (!validEvidenceWorkspace(next)) throw Error("evidence_invalid");
     editRevision.current++; setWorkspace(previous => ({ ...previous, reviewEvidence: next })); setDirty(true); setMessage("");
   }
-  function pickSource(next: EvidenceSource) { setSourceId(next.id); setResultId(""); setPageNumber(next.pages[0].page); setSelectedQuote(""); setArticleConfirmed(false); setUsage(null); setOperationId(""); }
+  function pickSource(next: EvidenceSource) { setSourceId(next.id); setResultId(""); setPageNumber(next.pages[0].page); setSelectedQuote(""); setArticleConfirmed(false); setUsage(null); setOperationId(""); setOperationWarnings([]); }
   function pickResult(next: PublishedResult) {
     setResultId(next.id); setSourceId(next.sourceId); setContextConfirmed(false); setMissingConfirmed(false); setSelectedQuote("");
     setPageNumber(next.fields[field].page ?? evidence.sources.find(item => item.id === next.sourceId)!.pages[0].page);
@@ -171,6 +172,7 @@ export default function PublishedEvidenceWorkspace({ preview = false, projectId,
       if (token !== epoch.current) return;
       if (data.mode !== "live" || !data.operationId || !isAssistantOutput(data.output)) throw Error(t("A extração requer IA ativa nesta conta. Você pode registrar os valores manualmente.", "La extracción requiere IA activa en esta cuenta. Puedes registrar los valores manualmente."));
       setUsage(readAIUsage(data.usage)); setOperationId(data.operationId);
+      setOperationWarnings(data.output.warnings.slice(0, 8).map(warning => warning.slice(0, 500)));
       const checked = groundResultsExtraction(data.output, context), rows = extractionRows(checked, source, context.objective, data.operationId, data.output.warnings);
       if (!rows.length) { setMessage(t("Nenhum resultado numérico com trecho verificável foi localizado nas páginas recebidas. Confira o intervalo ou registre o resultado manualmente.", "No se encontró un resultado numérico con fragmento verificable en las páginas recibidas. Revisa el intervalo o registra el resultado manualmente.")); return; }
       change(addPublishedResults(evidence, rows)); setResultId(rows[0].id); setStage("review"); setContextConfirmed(false); setMissingConfirmed(false);
@@ -196,6 +198,7 @@ export default function PublishedEvidenceWorkspace({ preview = false, projectId,
     {message && <p role="status" className={s.notice}>{message}</p>}{busy && <p role="status" className={s.notice}>{t("Processando a fonte. Aguarde a conclusão antes de iniciar outra operação.", "Procesando la fuente. Espera a que termine antes de iniciar otra operación.")}</p>}
     {usage && <p className={s.small}>{(usage.inputTokens + usage.outputTokens).toLocaleString(es ? "es" : "pt-BR")} tokens · US$ {usage.costUsd.toFixed(6)}</p>}
     {operationId && <a className={s.textButton} href={`/geracoes/${operationId}`}>{t("Ver registro da operação", "Ver registro de la operación")}</a>}
+    {stage === "sources" && !!operationWarnings.length && <aside className={s.notice} aria-label={t("Alertas da operação", "Avisos de la operación")}><strong>{t("Pontos para conferência", "Puntos para verificar")}</strong><ul>{operationWarnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul></aside>}
     {!ready && <p>{t("Carregando resultados e verificando o acesso…", "Cargando resultados y verificando el acceso…")}</p>}
 
     {stage === "sources" && <fieldset disabled={disabled} className={s.fieldset}>

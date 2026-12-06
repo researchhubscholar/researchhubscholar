@@ -1,4 +1,4 @@
-import { isResultsExtraction, validateResultsExtraction, resultsExtractionInstructions } from "../research-data/extraction";
+import { isResultsExtraction, validateResultsExtraction, resultsExtractionInstructions, resultsExtractionPromptContext } from "../research-data/extraction";
 import { manuscriptAuditPromptContext } from "./manuscript-coherence";
 import { manuscriptPlaceholder } from "./manuscript-section-rules";
 import { ideaTranslationSource } from "../ideas/translation";
@@ -228,7 +228,7 @@ export function assistantPrompt(feature: AssistantFeature, context: unknown, sel
 
 REGRAS: não invente evidências, referências, resultados, validações, autorizações ou dados de pacientes; não faça diagnóstico médico; explicite incertezas; produza sugestões para revisão humana, nunca decisões finais. Em source, indique a origem presente no contexto ou escreva "Contexto informado pelo usuário".
 
-CONTEXTO\n${JSON.stringify(drafting === "coherence_review" ? manuscriptAuditPromptContext(context, selectedLanguage) : context)}`;
+CONTEXTO\n${JSON.stringify(drafting === "coherence_review" ? manuscriptAuditPromptContext(context, selectedLanguage) : feature === "reading" && isResultsExtraction(context) ? resultsExtractionPromptContext(context) : context)}`;
 }
 
 export function simulatedOutput(feature: AssistantFeature, language: OutputLanguage = "pt-BR"): AssistantOutput {

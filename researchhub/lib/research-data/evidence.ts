@@ -60,11 +60,15 @@ export function locateField(source: EvidenceSource, field: FieldEvidence, key: E
   if (key === "value" || key === "denominator") {
     const number = raw.replace(/^[<>≤≥]=?\s*/, "").replace(/[−–]/g, "-").replace(/^([+-])\s+/, "$1");
     if (!/^[+-]?(?:\d[\d ,.]*|\.\d+)(?:[eE][+-]?\d+)?%?$/.test(number)) { contains = false; reason ||= "invalid_number"; }
-    const pos = quote.indexOf(raw);
-    const before = quote[pos - 1] || "", after = quote[pos + raw.length] || "";
-    if (pos < 0 || /[\dA-Za-z]/.test(before) || /[\dA-Za-z]/.test(after)
-      || /[.,]/.test(before) && /\d/.test(quote[pos - 2] || "")
-      || /[.,]/.test(after) && /\d/.test(quote[pos + raw.length + 1] || "")) { contains = false; reason ||= "numeric_fragment"; }
+    let pos = quote.indexOf(raw), fullToken = false;
+    while (pos >= 0) {
+      const before = quote[pos - 1] || "", after = quote[pos + raw.length] || "";
+      if (!(/[\dA-Za-z]/.test(before) || /[\dA-Za-z]/.test(after)
+        || /[.,]/.test(before) && /\d/.test(quote[pos - 2] || "")
+        || /[.,]/.test(after) && /\d/.test(quote[pos + raw.length + 1] || ""))) { fullToken = true; break; }
+      pos = quote.indexOf(raw, pos + raw.length);
+    }
+    if (!fullToken) { contains = false; reason ||= "numeric_fragment"; }
   }
   return start < 0 || !contains ? { state: "unverified" as const, start: null, end: null, reason }
     : { state: "located" as const, start, end: start + quote.length, reason: null };

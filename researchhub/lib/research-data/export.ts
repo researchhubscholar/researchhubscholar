@@ -1,8 +1,8 @@
 import type { Locale } from "../i18n/locale";
 import { confirmedEvidence, evidenceFields, locateField, resultReadiness, type EvidenceField, type EvidenceWorkspace } from "./evidence";
 export function evidenceLabels(locale: Locale): Record<EvidenceField, string> {
-  return locale === "es" ? { outcome: "Desenlace", group: "Grupo", timepoint: "Momento", value: "Valor publicado", denominator: "n analizado", unit: "Unidad", uncertainty: "Dispersión / intervalo", adjustment: "Ajuste / modelo" }
-    : { outcome: "Desfecho", group: "Grupo", timepoint: "Momento", value: "Valor publicado", denominator: "n analisado", unit: "Unidade", uncertainty: "Dispersão / intervalo", adjustment: "Ajuste / modelo" };
+  return locale === "es" ? { outcome: "Desenlace", group: "Grupo", timepoint: "Momento", value: "Valor publicado", denominator: "n publicado", unit: "Unidad", uncertainty: "Dispersión / intervalo", adjustment: "Ajuste / modelo" }
+    : { outcome: "Desfecho", group: "Grupo", timepoint: "Momento", value: "Valor publicado", denominator: "n publicado", unit: "Unidade", uncertainty: "Dispersão / intervalo", adjustment: "Ajuste / modelo" };
 }
 export function evidenceExportRows(workspace: EvidenceWorkspace, locale: Locale) {
   const es = locale === "es", labels = evidenceLabels(locale), confirmed = confirmedEvidence(workspace);
