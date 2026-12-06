@@ -1,5 +1,5 @@
 import { normalizeEvidence } from "@/lib/research-data/evidence";
-import { isResultsExtraction, resultsExtractionSchema, normalizeResultsExtractionOutput, groundResultsExtraction, resultsExtractionVersion } from "@/lib/research-data/extraction";
+import { isResultsExtraction, resultsExtractionSchema, normalizeResultsExtractionOutput, groundResultsExtraction, resultsExtractionVersion, extractionVerificationWarnings } from "@/lib/research-data/extraction";
 import { ideaTranslationSource, validateIdeaTranslation } from "@/lib/ideas/translation";
 import { localizeAIError } from "@/lib/ai/localized-output";
 import { languageInstruction, requestOutputLanguage } from "@/lib/ai/language";
@@ -200,7 +200,7 @@ output=validatedOutput;
 if(input.feature==="reading" && isResultsExtraction(input.context)){
  const checked=groundResultsExtraction(output,input.context);
  output.recommendations[0].content=JSON.stringify(checked);
- if(checked.discarded||checked.clearedFields)output.warnings=[...output.warnings,`${checked.discarded} resultado(s) e ${checked.clearedFields} campo(s) sem suporte literal foram removidos.`].slice(0,8);
+ output.warnings=[...extractionVerificationWarnings(checked,language),...output.warnings].slice(0,8);
 }
 
 if(input.feature==="idea_translation"){

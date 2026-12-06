@@ -43,6 +43,21 @@ assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtra
 const wrongN=clone(native);wrongN.recommendations[0].content.results[0].fields.denominator=field('999');
 const cleared=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(wrongN),context);
 assert.equal(cleared.results[0].fields.denominator.raw,null);assert.equal(cleared.clearedFields,1);
+assert.deepEqual(cleared.rejectedFields,[{row:1,field:'denominator',reason:'raw_not_in_quote',proposed:field('999')}]);
+assert(extraction.extractionVerificationWarnings(cleared,'pt-BR')[0].includes('n: rótulo fora do trecho'));
+assert(extraction.extractionVerificationWarnings(cleared,'es')[0].includes('n: rótulo fuera de la cita'));
+assert.equal(wrongN.recommendations[0].content.results[0].fields.denominator.raw,'999','Rejected provider proposal remains diagnosable without mutating its input.');
+const headerSource={...source,pages:[{page:1,text:'First cohort Knee OA (n = 301). Mean pain 3.1 (2.9–3.4). Second cohort Knee OA (n = 78). Mean pain 2.9 (2.4–3.5).'}]};
+const headerContext={...context,source:headerSource};
+for(const [raw,reason] of [['n = 301','invalid_number'],['301 patients','raw_not_in_quote']]){
+ const candidate={measure:'mean',fields:{...core.emptyEvidenceValues(),value:field('3.1','Mean pain 3.1 (2.9–3.4).'),denominator:field(raw,'First cohort Knee OA (n = 301).')}};
+ const check=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([candidate])),headerContext);
+ assert.equal(check.results[0].fields.denominator.raw,null);assert.equal(check.rejectedFields[0].reason,reason);
+}
+const literalHeader={measure:'mean',fields:{...core.emptyEvidenceValues(),value:field('3.1','Mean pain 3.1 (2.9–3.4).'),denominator:field('301','First cohort Knee OA (n = 301).')}};
+assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([literalHeader])),headerContext).results[0].fields.denominator.raw,'301');
+const badQuote=clone(literalHeader);badQuote.fields.denominator=field('301','First cohort ... Knee OA (n = 301).');
+assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([badQuote])),headerContext).rejectedFields[0].reason,'quote_not_literal');
 const duplicated=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([native.recommendations[0].content.results[0],native.recommendations[0].content.results[0]])),context);
 assert.equal(duplicated.results.length,1);assert.equal(duplicated.discarded,1);
 assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([])),context).results.length,0);

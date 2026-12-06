@@ -50,23 +50,24 @@ export function validFieldEvidence(value: unknown): value is FieldEvidence {
 
 /** Offsets always refer to normalized supplied text, never PDF coordinates or table cells. */
 export function locateField(source: EvidenceSource, field: FieldEvidence, key: EvidenceField) {
-  if (field.raw === null || !field.raw.trim()) return { state: "missing" as const, start: null, end: null };
+  if (field.raw === null || !field.raw.trim()) return { state: "missing" as const, start: null, end: null, reason: null };
   const page = source.pages.find(item => item.page === field.page);
   const raw = normalizeEvidence(field.raw), quote = normalizeEvidence(field.quote || "");
   const body = normalizeEvidence(page?.text || "");
   const start = quote.length >= 8 && quote.length <= 700 ? body.indexOf(quote) : -1;
   let contains = quote.includes(raw);
+  let reason = !page ? "page_not_supplied" : start < 0 ? "quote_not_literal" : !contains ? "raw_not_in_quote" : null;
   if (key === "value" || key === "denominator") {
     const number = raw.replace(/^[<>≤≥]=?\s*/, "").replace(/[−–]/g, "-").replace(/^([+-])\s+/, "$1");
-    if (!/^[+-]?(?:\d[\d ,.]*|\.\d+)(?:[eE][+-]?\d+)?%?$/.test(number)) contains = false;
+    if (!/^[+-]?(?:\d[\d ,.]*|\.\d+)(?:[eE][+-]?\d+)?%?$/.test(number)) { contains = false; reason ||= "invalid_number"; }
     const pos = quote.indexOf(raw);
     const before = quote[pos - 1] || "", after = quote[pos + raw.length] || "";
     if (pos < 0 || /[\dA-Za-z]/.test(before) || /[\dA-Za-z]/.test(after)
       || /[.,]/.test(before) && /\d/.test(quote[pos - 2] || "")
-      || /[.,]/.test(after) && /\d/.test(quote[pos + raw.length + 1] || "")) contains = false;
+      || /[.,]/.test(after) && /\d/.test(quote[pos + raw.length + 1] || "")) { contains = false; reason ||= "numeric_fragment"; }
   }
-  return start < 0 || !contains ? { state: "unverified" as const, start: null, end: null }
-    : { state: "located" as const, start, end: start + quote.length };
+  return start < 0 || !contains ? { state: "unverified" as const, start: null, end: null, reason }
+    : { state: "located" as const, start, end: start + quote.length, reason: null };
 }
 
 function digest(text: string) {
