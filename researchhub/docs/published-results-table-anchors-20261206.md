@@ -41,6 +41,29 @@ A v4 passou em `npm run verify` e foi instalada no preview `dpl_G8ZXP74cj49egoPT
 
 Recuperou todos os campos pontuados da revisão e de osteoartrite; manteve o ensaio de corrida. Faltou Control no ensaio de educação em dor. No transversal, a IA escreveu o rótulo composto não contíguo “PA High” e escolheu o trecho numérico para a unidade OR, que não estava ali: ambos foram removidos. A presença das citações exatas não resolveu essas duas falhas de geração. Backup e placar têm sufixo `20261206-v4`.
 
-A v4.1 mantém o mesmo mecanismo e exige cobrir todos os alvos explicitamente pedidos, avisando qual não foi extraído. Para cabeçalho e rótulo separados, pede somente o rótulo contíguo com um trecho que contenha seu contexto. Não aceita concatenação nem preenche campos por reparo silencioso. Homologação real da v4.1 pendente neste registro.
+A v4.1 mantém o mesmo mecanismo e exige cobrir todos os alvos explicitamente pedidos, avisando qual não foi extraído. Para cabeçalho e rótulo separados, pede somente o rótulo contíguo com um trecho que contenha seu contexto. Não aceita concatenação nem preenche campos por reparo silencioso. A v4.1 foi instalada no preview `dpl_9dohVzdFSzEtD44rG3EeLE78BTsj`, commit `25cc24bbf19cd180dd4d5b03cd2d9a30af70854a`. Lint, TypeScript, testes direcionados de extração/API/corpus, build e smoke passaram depois do ajuste de prompt. O mecanismo/interface da v4 já havia passado pelos 99 scripts completos; eles não foram repetidos integralmente para as duas instruções adicionais.
+
+## Rodada final v4.1 — ganho medido, revisão ainda necessária
+
+Cinco novas operações reais no navegador, mesmas fontes, páginas, perguntas e gabarito, sem editar ou confirmar campos. As oito propostas foram salvas e recuperadas após recarregar. Todas continuam pendentes.
+
+| Rodada | Linhas / 8 | Concordantes / 44 esperados preenchidos | Campos omitidos nas propostas | Campos em linhas não propostas | Nulos concordantes / 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v2 — 04/05 de dezembro | 7 | 36 | 4 | 4 | 2 |
+| v3 — 06 de dezembro | 7 | 35 | 3 | 6 | 4 |
+| v4 — 06 de dezembro | 7 | 37 | 1 | 6 | 4 |
+| v4.1 — 06 de dezembro | 8 | 43 | 1 | 0 | 4 |
+
+Na v4.1, os seis campos pontuados são desfecho, grupo, momento, valor, n e intervalo/DP. Não houve valor preenchido conflitante com a referência, medida incorreta ou âncora literal inválida nesses campos. O desfecho da segunda comparação de corrida ficou vazio: a IA escolheu `p1a7`, cujo texto começa depois do rótulo “running pain”. O valor, o grupo, T 24 e o intervalo dessa linha conferem. O campo não foi preenchido por aproximação nem por copiar a outra linha.
+
+A unidade OR do transversal também foi removida por apontar ao trecho errado; ela e o detalhamento do ajuste não fazem parte desse placar. Os dois rótulos de osteoartrite voltaram a ser Knee OA; as citações distinguem subamostras, mas a apresentação principal ainda pode explicitar melhor esse contexto. A divergência semanas/meses do ensaio de educação em dor não recebeu aviso específico da IA. Por isso, 43/44 não significa qualidade completa, nem 8/8 linhas significa oito resultados aprovados.
+
+Consumo final: 23.825 tokens / US$ 0,003551. Backups e placares preservados com sufixos `20261206-v3`, `20261206-v4` e `20261206-v41`. O teste real de interface em espanhol preservou sete propostas pendentes da rodada v4 e manteve Word/Excel bloqueados; o idioma foi restaurado para PT antes da rodada final.
+
+Esta referência de cinco artigos do mesmo editor foi revista com assistência de IA e usada para ajustar o extrator. Não é avaliação independente nem amostra de validação externa.
+
+## Próximo passo
+
+Resolver a seleção de trecho para rótulos e unidades sem concatenação ou preenchimento por inferência, melhorar a apresentação de subamostras e medir alertas de inconsistência da fonte. Depois testar fontes de outras editoras, com gabarito preparado antes das chamadas e conferência independente, antes de integrar a tabela ao manuscrito.
 
 Sem pooling, OCR, aprovação automática ou publicação em produção.

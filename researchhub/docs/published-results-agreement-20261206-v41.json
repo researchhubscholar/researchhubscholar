@@ -1,0 +1,441 @@
+{
+  "scope": "Agreement with fixed reference before manual corrections; five-article pilot, AI-assisted visual reference, not independent expert validation. Text equivalence is conservative and requires review of discrepancies.",
+  "totals": {
+    "expectedRows": 8,
+    "receivedRows": 8,
+    "missingRows": 0,
+    "extraRows": 0,
+    "wrongMeasures": 0,
+    "expectedPresent": 44,
+    "matchingPresent": 43,
+    "omitted": 1,
+    "unproposedPresent": 0,
+    "conflicting": 0,
+    "unsupported": 0,
+    "expectedNull": 4,
+    "matchingNull": 4,
+    "unproposedNull": 0,
+    "unexpectedPresent": 0
+  },
+  "cases": [
+    {
+      "id": "0295645",
+      "doi": "10.1371/journal.pone.0295645",
+      "received": 2,
+      "extra": 0,
+      "details": [
+        {
+          "referenceValue": "− 3.2",
+          "expectedMeasure": "effect",
+          "actualMeasure": "effect",
+          "operationId": "1dbe202e-72ed-4bc7-b9e3-d9c160091786",
+          "resultId": "1dbe202e-72ed-4bc7-b9e3-d9c160091786:1",
+          "fields": {
+            "outcome": {
+              "status": "matching_present",
+              "expected": "running pain",
+              "actual": "running pain",
+              "page": 1
+            },
+            "group": {
+              "status": "matching_present",
+              "expected": "Impact x Control",
+              "actual": "Impact x Control",
+              "page": 1
+            },
+            "timepoint": {
+              "status": "matching_present",
+              "expected": "T 24",
+              "actual": "T 24",
+              "page": 1
+            },
+            "value": {
+              "status": "matching_present",
+              "expected": "− 3.2",
+              "actual": "− 3.2",
+              "page": 1
+            },
+            "denominator": {
+              "status": "matching_null",
+              "expected": null,
+              "actual": null,
+              "page": null
+            },
+            "uncertainty": {
+              "status": "matching_present",
+              "expected": "95% CI − 5.1 to − 1.3",
+              "actual": "95% CI − 5.1 to − 1.3",
+              "page": 1
+            }
+          }
+        },
+        {
+          "referenceValue": "− 2.9",
+          "expectedMeasure": "effect",
+          "actualMeasure": "effect",
+          "operationId": "1dbe202e-72ed-4bc7-b9e3-d9c160091786",
+          "resultId": "1dbe202e-72ed-4bc7-b9e3-d9c160091786:2",
+          "fields": {
+            "outcome": {
+              "status": "omitted",
+              "expected": "running pain",
+              "actual": null,
+              "page": null
+            },
+            "group": {
+              "status": "matching_present",
+              "expected": "Cadence x Control",
+              "actual": "Cadence x Control",
+              "page": 1
+            },
+            "timepoint": {
+              "status": "matching_present",
+              "expected": "T 24",
+              "actual": "T 24",
+              "page": 1
+            },
+            "value": {
+              "status": "matching_present",
+              "expected": "− 2.9",
+              "actual": "− 2.9",
+              "page": 1
+            },
+            "denominator": {
+              "status": "matching_null",
+              "expected": null,
+              "actual": null,
+              "page": null
+            },
+            "uncertainty": {
+              "status": "matching_present",
+              "expected": "95% CI − 4.8 to − 1.0",
+              "actual": "95% CI − 4.8 to − 1.0",
+              "page": 1
+            }
+          }
+        }
+      ],
+      "reviewNotes": [
+        "Allocated n=10 is not proof of analyzed n at T 24.",
+        "Raw PDF spaces in time and negative numbers must remain."
+      ]
+    },
+    {
+      "id": "0294302",
+      "doi": "10.1371/journal.pone.0294302",
+      "received": 2,
+      "extra": 0,
+      "details": [
+        {
+          "referenceValue": "2.21",
+          "expectedMeasure": "mean",
+          "actualMeasure": "mean",
+          "operationId": "bc1c6010-4f62-4762-8ca4-f8b1053fbe73",
+          "resultId": "bc1c6010-4f62-4762-8ca4-f8b1053fbe73:1",
+          "fields": {
+            "outcome": {
+              "status": "matching_present",
+              "expected": "VAS",
+              "actual": "VAS",
+              "page": 9
+            },
+            "group": {
+              "status": "matching_present",
+              "expected": "Experimental",
+              "actual": "Experimental",
+              "page": 9
+            },
+            "timepoint": {
+              "status": "matching_present",
+              "expected": "Post intervention",
+              "actual": "Post intervention",
+              "page": 9
+            },
+            "value": {
+              "status": "matching_present",
+              "expected": "2.21",
+              "actual": "2.21",
+              "page": 9
+            },
+            "denominator": {
+              "status": "matching_present",
+              "expected": "46",
+              "actual": "46",
+              "page": 9
+            },
+            "uncertainty": {
+              "status": "matching_present",
+              "expected": "(0.9)",
+              "actual": "0.9",
+              "page": 9
+            }
+          }
+        },
+        {
+          "referenceValue": "5.6",
+          "expectedMeasure": "mean",
+          "actualMeasure": "mean",
+          "operationId": "bc1c6010-4f62-4762-8ca4-f8b1053fbe73",
+          "resultId": "bc1c6010-4f62-4762-8ca4-f8b1053fbe73:2",
+          "fields": {
+            "outcome": {
+              "status": "matching_present",
+              "expected": "VAS",
+              "actual": "VAS",
+              "page": 9
+            },
+            "group": {
+              "status": "matching_present",
+              "expected": "Control",
+              "actual": "Control",
+              "page": 9
+            },
+            "timepoint": {
+              "status": "matching_present",
+              "expected": "Post intervention",
+              "actual": "Post intervention",
+              "page": 9
+            },
+            "value": {
+              "status": "matching_present",
+              "expected": "5.6",
+              "actual": "5.6",
+              "page": 9
+            },
+            "denominator": {
+              "status": "matching_present",
+              "expected": "46",
+              "actual": "46",
+              "page": 9
+            },
+            "uncertainty": {
+              "status": "matching_present",
+              "expected": "(1.15)",
+              "actual": "1.15",
+              "page": 9
+            }
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The page itself alternates six weeks and six months; Post intervention is the literal table label. This is a source reporting inconsistency, not an error to silently repair.",
+        "The table reports unadjusted means; ANCOVA in a p-value footnote does not make these means adjusted."
+      ]
+    },
+    {
+      "id": "0239429",
+      "doi": "10.1371/journal.pone.0239429",
+      "received": 1,
+      "extra": 0,
+      "details": [
+        {
+          "referenceValue": "0.64",
+          "expectedMeasure": "effect",
+          "actualMeasure": "effect",
+          "operationId": "e675d56a-3a36-459b-9ded-5d674e165b31",
+          "resultId": "e675d56a-3a36-459b-9ded-5d674e165b31:1",
+          "fields": {
+            "outcome": {
+              "status": "matching_present",
+              "expected": "Poor sleep quality",
+              "actual": "Poor sleep quality",
+              "page": 7
+            },
+            "group": {
+              "status": "matching_present",
+              "expected": "High",
+              "actual": "High",
+              "page": 7
+            },
+            "timepoint": {
+              "status": "matching_null",
+              "expected": null,
+              "actual": null,
+              "page": null
+            },
+            "value": {
+              "status": "matching_present",
+              "expected": "0.64",
+              "actual": "0.64",
+              "page": 7
+            },
+            "denominator": {
+              "status": "matching_null",
+              "expected": null,
+              "actual": null,
+              "page": null
+            },
+            "uncertainty": {
+              "status": "matching_present",
+              "expected": "0.55–0.76",
+              "actual": "0.55–0.76",
+              "page": 7
+            }
+          }
+        }
+      ],
+      "reviewNotes": [
+        "n next to poor sleep quality is not explicitly established as all analyzed participants; do not infer denominator or calculate one.",
+        "Group quote must establish PA, rather than accidentally borrowing ST or the joint PA/ST comparison in Table 3."
+      ]
+    },
+    {
+      "id": "0229783",
+      "doi": "10.1371/journal.pone.0229783",
+      "received": 2,
+      "extra": 0,
+      "details": [
+        {
+          "referenceValue": "3.1",
+          "expectedMeasure": "mean",
+          "actualMeasure": "mean",
+          "operationId": "b892f471-5004-4e96-8a46-7e0f5640f5c0",
+          "resultId": "b892f471-5004-4e96-8a46-7e0f5640f5c0:1",
+          "fields": {
+            "outcome": {
+              "status": "matching_present",
+              "expected": "Pain",
+              "actual": "Pain",
+              "page": 10
+            },
+            "group": {
+              "status": "matching_present",
+              "expected": "Knee OA",
+              "actual": "Knee OA",
+              "page": 10
+            },
+            "timepoint": {
+              "status": "matching_present",
+              "expected": "Week 24",
+              "actual": "Week 24",
+              "page": 10
+            },
+            "value": {
+              "status": "matching_present",
+              "expected": "3.1",
+              "actual": "3.1",
+              "page": 10
+            },
+            "denominator": {
+              "status": "matching_present",
+              "expected": "301",
+              "actual": "301",
+              "page": 10
+            },
+            "uncertainty": {
+              "status": "matching_present",
+              "expected": "(2.9–3.4)",
+              "actual": "(2.9–3.4)",
+              "page": 10
+            }
+          }
+        },
+        {
+          "referenceValue": "2.9",
+          "expectedMeasure": "mean",
+          "actualMeasure": "mean",
+          "operationId": "b892f471-5004-4e96-8a46-7e0f5640f5c0",
+          "resultId": "b892f471-5004-4e96-8a46-7e0f5640f5c0:2",
+          "fields": {
+            "outcome": {
+              "status": "matching_present",
+              "expected": "Pain",
+              "actual": "Pain",
+              "page": 10
+            },
+            "group": {
+              "status": "matching_present",
+              "expected": "Knee OA",
+              "actual": "Knee OA",
+              "page": 10
+            },
+            "timepoint": {
+              "status": "matching_present",
+              "expected": "Week 24",
+              "actual": "Week 24",
+              "page": 10
+            },
+            "value": {
+              "status": "matching_present",
+              "expected": "2.9",
+              "actual": "2.9",
+              "page": 10
+            },
+            "denominator": {
+              "status": "matching_present",
+              "expected": "78",
+              "actual": "78",
+              "page": 10
+            },
+            "uncertainty": {
+              "status": "matching_present",
+              "expected": "(2.4–3.5)",
+              "actual": "(2.4–3.5)",
+              "page": 10
+            }
+          }
+        }
+      ],
+      "reviewNotes": [
+        "Manual PDF inspection establishes the column and sub-sample relation. Literal quote location by itself does not prove it."
+      ]
+    },
+    {
+      "id": "0303594",
+      "doi": "10.1371/journal.pone.0303594",
+      "received": 1,
+      "extra": 0,
+      "details": [
+        {
+          "referenceValue": "-0.34",
+          "expectedMeasure": "effect",
+          "actualMeasure": "effect",
+          "operationId": "0114ab1a-2d72-40fe-bc98-e65c97c27736",
+          "resultId": "0114ab1a-2d72-40fe-bc98-e65c97c27736:1",
+          "fields": {
+            "outcome": {
+              "status": "matching_present",
+              "expected": "depressive symptoms",
+              "actual": "depressive symptoms",
+              "page": 13
+            },
+            "group": {
+              "status": "matching_present",
+              "expected": "medium-term",
+              "actual": "medium-term",
+              "page": 13
+            },
+            "timepoint": {
+              "status": "matching_present",
+              "expected": "medium-term",
+              "actual": "medium-term",
+              "page": 13
+            },
+            "value": {
+              "status": "matching_present",
+              "expected": "-0.34",
+              "actual": "-0.34",
+              "page": 13
+            },
+            "denominator": {
+              "status": "matching_present",
+              "expected": "501",
+              "actual": "501",
+              "page": 13
+            },
+            "uncertainty": {
+              "status": "matching_present",
+              "expected": "[-0.63, -0.04]",
+              "actual": "[-0.63, -0.04]",
+              "page": 13
+            }
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The PDF text layer loses an inequality glyph in the duration definition. Keep the legible label and require visual review rather than manufacture a sign.",
+        "The figure before the table contains Egger statistics unrelated to the clinical subgroup effect."
+      ]
+    }
+  ]
+}

@@ -53,4 +53,12 @@ assert.equal(measured.totals.conflicting, 0); assert.equal(measured.totals.unsup
 const notProposed = evaluate(corpus, { ...workspace, results: [] });
 assert.equal(notProposed.totals.matchingNull, 0, 'No proposal is not evidence of a correct null-field abstention.');
 assert.equal(notProposed.totals.missingRows, 8);
+for(const [name,expected] of [['v3',[7,35,3,1]],['v4',[7,37,1,1]],['v41',[8,43,1,0]]]){
+ const round=require(`./fixtures/published-results-live-pilot-20261206-${name}.json`);
+ const score=evaluate(corpus,round.workspace).totals;
+ assert.deepEqual([score.receivedRows,score.matchingPresent,score.omitted,score.missingRows],expected,'Retain unsuccessful live iterations and the final pre-edit comparison.');
+ assert(round.workspace.results.every(row=>row.review.status==='pending'));
+ assert.equal(new Set(round.workspace.results.map(row=>row.operationId)).size,name==='v3'?4:5);
+ assert.equal(score.conflicting,0);assert.equal(score.unsupported,0);
+}
 console.log('PASS: five published CC BY sources, eight visually anchored references, field-level agreement, omitted timepoints, wrong n/median/page and recoverable bounded warnings.');
