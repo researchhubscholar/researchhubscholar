@@ -35,4 +35,12 @@ Os trechos têm até 480 caracteres e podem abranger várias linhas de uma tabel
 
 Regressões verificam recuperação exata de página/citação por ID, recusa de ID inventado ou rótulo ausente, cobertura integral do texto, e procura por token numérico completo quando uma ocorrência anterior é apenas fragmento. O primeiro fragmento não pode ocultar uma ocorrência posterior válida; o critério de token completo permanece.
 
-Homologação real da v4 pendente neste registro; repetir novamente os mesmos cinco casos. Sem pooling, OCR, aprovação automática ou publicação em produção.
+## Rodada real v4 e refinamento v4.1
+
+A v4 passou em `npm run verify` e foi instalada no preview `dpl_G8ZXP74cj49egoPTZiA5ytNaSACr`, commit `015fcb68716287c43aac4f5f0617b8f4a9c889f4`. Cinco novas operações reais: sete linhas, 37/44 campos preenchidos concordantes, um campo omitido e seis na linha não proposta. Os quatro nulos esperados concordaram. Sem conflito numérico nos seis campos pontuados, sem cópia de citação inválida.
+
+Recuperou todos os campos pontuados da revisão e de osteoartrite; manteve o ensaio de corrida. Faltou Control no ensaio de educação em dor. No transversal, a IA escreveu o rótulo composto não contíguo “PA High” e escolheu o trecho numérico para a unidade OR, que não estava ali: ambos foram removidos. A presença das citações exatas não resolveu essas duas falhas de geração. Backup e placar têm sufixo `20261206-v4`.
+
+A v4.1 mantém o mesmo mecanismo e exige cobrir todos os alvos explicitamente pedidos, avisando qual não foi extraído. Para cabeçalho e rótulo separados, pede somente o rótulo contíguo com um trecho que contenha seu contexto. Não aceita concatenação nem preenche campos por reparo silencioso. Homologação real da v4.1 pendente neste registro.
+
+Sem pooling, OCR, aprovação automática ou publicação em produção.
