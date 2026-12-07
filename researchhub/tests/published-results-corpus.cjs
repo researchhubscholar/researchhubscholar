@@ -90,4 +90,10 @@ assert(v6Repeat.workspace.results.every(row=>!v6.workspace.results.some(primary=
 assert.equal(v6.pilot.observedHistoryAudit.anchorReview.status,'skipped_budget');assert.equal(v6Repeat.pilot.observedHistoryAudit.anchorReview.status,'completed');
 assert.equal(v6Repeat.pilot.observedHistoryAudit.anchorReview.decisions[0].selectedAnchorId,'p13a7');
 assert(v6.workspace.results.filter(row=>row.studyId==='10.1371/journal.pone.0303594').every(row=>row.extractionWarnings.some(w=>w.includes('> 8 weeks to � 16 weeks'))));
+const v7Partial=require('./fixtures/published-results-live-pilot-20261207-v7-partial.json');
+const v7Completed=evaluate({cases:[...corpus.cases,...external.cases].filter(test=>v7Partial.pilot.completedCases.includes(test.id))},v7Partial.workspace).totals;
+assert.deepEqual([v7Completed.receivedRows,v7Completed.matchingPresent,v7Completed.omitted,v7Completed.conflicting],[11,60,2,0]);
+assert.equal(evaluate({cases:[...corpus.cases,...external.cases]},v7Partial.workspace).totals.unproposedPresent,6,'An access-interrupted missing paper must not count as correct abstention.');
+assert.equal(v7Partial.pilot.failure.errorName,'AI_NoObjectGeneratedError');assert.equal(v7Partial.pilot.failure.retryCount,1);
+assert(v7Partial.workspace.results.filter(row=>row.studyId==='10.1371/journal.pone.0295645').every(row=>row.fields.outcome.raw==='running pain'));
 console.log('PASS: fixed five-paper tuning corpus and two additional CC BY publishers, literal references, field-level agreement, missing rows, wrong n/median/page and bounded warnings.');

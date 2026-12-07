@@ -6,43 +6,57 @@
       "case": "0295645",
       "v6PromptAndSchemaChars": 24996,
       "v7PromptAndSchemaChars": 17059,
-      "reductionPercent": 31.8
+      "reductionPercent": 31.8,
+      "v71PromptAndSchemaChars": 19377,
+      "v71ReductionPercent": 22.5
     },
     {
       "case": "0294302",
       "v6PromptAndSchemaChars": 18789,
       "v7PromptAndSchemaChars": 12845,
-      "reductionPercent": 31.6
+      "reductionPercent": 31.6,
+      "v71PromptAndSchemaChars": 14022,
+      "v71ReductionPercent": 25.4
     },
     {
       "case": "0239429",
       "v6PromptAndSchemaChars": 19455,
       "v7PromptAndSchemaChars": 13056,
-      "reductionPercent": 32.9
+      "reductionPercent": 32.9,
+      "v71PromptAndSchemaChars": 14220,
+      "v71ReductionPercent": 26.9
     },
     {
       "case": "0229783",
       "v6PromptAndSchemaChars": 21422,
       "v7PromptAndSchemaChars": 13416,
-      "reductionPercent": 37.4
+      "reductionPercent": 37.4,
+      "v71PromptAndSchemaChars": 14460,
+      "v71ReductionPercent": 32.5
     },
     {
       "case": "0303594",
       "v6PromptAndSchemaChars": 17495,
       "v7PromptAndSchemaChars": 12425,
-      "reductionPercent": 29
+      "reductionPercent": 29,
+      "v71PromptAndSchemaChars": 13481,
+      "v71ReductionPercent": 22.9
     },
     {
       "case": "bmc-03790",
       "v6PromptAndSchemaChars": 17969,
       "v7PromptAndSchemaChars": 11677,
-      "reductionPercent": 35
+      "reductionPercent": 35,
+      "v71PromptAndSchemaChars": 12390,
+      "v71ReductionPercent": 31
     },
     {
       "case": "frontiers-1451345",
       "v6PromptAndSchemaChars": 21574,
       "v7PromptAndSchemaChars": 13189,
-      "reductionPercent": 38.9
+      "reductionPercent": 38.9,
+      "v71PromptAndSchemaChars": 13905,
+      "v71ReductionPercent": 35.5
     }
   ],
   "review": {

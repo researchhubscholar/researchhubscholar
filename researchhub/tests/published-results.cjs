@@ -43,8 +43,7 @@ assert(anchors.length>=source.pages.length);assert.equal(new Set(anchors.map(a=>
 for(const anchor of anchors)assert.equal(core.locateField(source,field(anchor.text.slice(0,10),anchor.text,anchor.page),'outcome').state,'located');
 const promptContext=extraction.resultsExtractionPromptContext(context);assert.equal(promptContext.source.pages,undefined);
 assert.deepEqual(promptContext.anchorColumns,['id','page','text']);
-for(const page of source.pages)assert.equal(core.normalizeEvidence(promptContext.anchors.filter(a=>a[1]===page.page).map(a=>a[2]).join(' ')),core.normalizeEvidence(page.text),'Compact blocks preserve all source text in reading order.');
-for(const [id,page,text] of promptContext.anchors){const original=anchors.find(a=>a.id===id);assert.equal(original.page,page);assert(original.text.includes(text.trim()),'Every printed block stays inside the original server citation.');}
+for(const [id,page,text] of promptContext.anchors){const original=anchors.find(a=>a.id===id);assert.equal(original.page,page);assert.equal(text,original.text,'Every printed block includes the complete server citation and its neighboring overlap.');}
 assert.equal(promptContext.scope,require('../lib/research-data/literal-spans.ts').literalFieldSpans(source).scope);
 assert(assist.assistantPrompt('reading',context).includes('"anchors":'));assert(!assist.assistantPrompt('reading',context).includes('"pages":'));
 const nativeFields=Object.fromEntries(core.evidenceFields.map(key=>[key,{raw:null,anchorId:null}]));
@@ -99,7 +98,8 @@ const {equivalent}=require('../scripts/evaluate-published-results.cjs'),{outputB
 for(const test of [...require('./fixtures/published-results-corpus.json').cases,...require('./fixtures/published-results-external-corpus-20261207.json').cases]){
  const bank=literalFieldSpans(test.source),ctx={...context,source:test.source,objective:test.objective};
  const compact=extraction.resultsExtractionPromptContext(ctx);
- for(const page of test.source.pages)assert.equal(core.normalizeEvidence(compact.anchors.filter(a=>a[1]===page.page).map(a=>a[2]).join(' ')),core.normalizeEvidence(page.text),'Do not remove text to improve the corpus score.');
+ const completeAnchors=extraction.resultsSourceAnchors(test.source);
+ for(const [id,page,text] of compact.anchors){const original=completeAnchors.find(a=>a.id===id);assert.equal(original.page,page);assert.equal(text,original.text,'Preserve full literal blocks, headers and overlap.');}
  for(const row of test.expected)for(const key of ['timepoint','uncertainty'])if(row.fields[key].raw!==null)assert(bank[key].some(span=>equivalent(key,{raw:span.raw},row.fields[key],test.id)),`${test.id}:${key} must have a literal candidate before making a provider call.`);
  assert(outputBudget(assist.assistantPrompt('reading',ctx),extraction.resultsExtractionSchema(assist.assistantJsonSchema,ctx),4000,10000,1000)>=1000,'Keep the existing financial reservation.');
  const firstPrompt=assist.assistantPrompt('reading',ctx),firstSchema=extraction.resultsExtractionSchema(assist.assistantJsonSchema,ctx);

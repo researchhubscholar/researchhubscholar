@@ -1,0 +1,857 @@
+{
+  "format": "researchhub-published-evidence",
+  "version": 1,
+  "workspace": {
+    "results": [
+      {
+        "id": "60e495ce-af3c-46de-b38b-d334f11cf13b:1",
+        "sourceId": "pdf:46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124:1-2:7612",
+        "studyId": "10.1371/journal.pone.0295645",
+        "objective": "Extraia as duas diferenças de dor durante corrida em T 24, separando Impact x Control e Cadence x Control, com respectivos intervalos. Não use n de alocação como n analisado no seguimento.",
+        "measure": "effect",
+        "fields": {
+          "outcome": {
+            "raw": "running pain",
+            "page": 1,
+            "quote": "knee flexion, ankle dorsiflexion, tibia inclination, and foot inclination) were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001;"
+          },
+          "group": {
+            "raw": "Impact x Control",
+            "page": 1,
+            "quote": "compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 1 / 15 a1111111111 a1111111111 a1111111111 a1111111111 a1111111111 This is a Registered Report and may have an associated publication; please check the article page on the journal site for any"
+          },
+          "timepoint": {
+            "raw": "T 24",
+            "page": 1,
+            "quote": ") were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion "
+          },
+          "value": {
+            "raw": "− 3.2",
+            "page": 1,
+            "quote": "compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 1 / 15 a1111111111 a1111111111 a1111111111 a1111111111 a1111111111 This is a Registered Report and may have an associated publication; please check the article page on the journal site for any"
+          },
+          "denominator": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "unit": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "uncertainty": {
+            "raw": "− 5.1 to − 1.3",
+            "page": 1,
+            "quote": "ents in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS "
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "60e495ce-af3c-46de-b38b-d334f11cf13b",
+        "extractionWarnings": [
+          "Fonte parcial: a extração se baseia no resumo disponível, não na revisão do texto completo.",
+          "O n analisado em T 24 não está informado nos trechos fornecidos; os n de alocação não foram usados como substitutos."
+        ],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "60e495ce-af3c-46de-b38b-d334f11cf13b:2",
+        "sourceId": "pdf:46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124:1-2:7612",
+        "studyId": "10.1371/journal.pone.0295645",
+        "objective": "Extraia as duas diferenças de dor durante corrida em T 24, separando Impact x Control e Cadence x Control, com respectivos intervalos. Não use n de alocação como n analisado no seguimento.",
+        "measure": "effect",
+        "fields": {
+          "outcome": {
+            "raw": "running pain",
+            "page": 1,
+            "quote": "knee flexion, ankle dorsiflexion, tibia inclination, and foot inclination) were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001;"
+          },
+          "group": {
+            "raw": "Cadence x Control",
+            "page": 1,
+            "quote": "compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 1 / 15 a1111111111 a1111111111 a1111111111 a1111111111 a1111111111 This is a Registered Report and may have an associated publication; please check the article page on the journal site for any"
+          },
+          "timepoint": {
+            "raw": "T 24",
+            "page": 1,
+            "quote": "func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 9"
+          },
+          "value": {
+            "raw": "− 2.9",
+            "page": 1,
+            "quote": "compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 1 / 15 a1111111111 a1111111111 a1111111111 a1111111111 a1111111111 This is a Registered Report and may have an associated publication; please check the article page on the journal site for any"
+          },
+          "denominator": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "unit": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "uncertainty": {
+            "raw": "− 4.8 to − 1.0",
+            "page": 1,
+            "quote": "ct x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10,"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "60e495ce-af3c-46de-b38b-d334f11cf13b",
+        "extractionWarnings": [
+          "Fonte parcial: a extração se baseia no resumo disponível, não na revisão do texto completo.",
+          "O n analisado em T 24 não está informado nos trechos fornecidos; os n de alocação não foram usados como substitutos."
+        ],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "380bca38-6c19-4517-a0f1-c05c9c97303d:1",
+        "sourceId": "pdf:ceef6aa2fa41a4c085ba6ccfe0b65d814165f27ed54d37f0c5703fa4891368f2:7-7:3428",
+        "studyId": "10.1371/journal.pone.0239429",
+        "objective": "Na Tabela 2 extraia apenas o OR ajustado de Poor sleep quality para PA High versus PA Low, com IC. Não use Tabela 3, OR bruto nem ST High. Se a coluna n não identificar o denominador analisado, mantenha-o vazio e sinalize.",
+        "measure": "effect",
+        "fields": {
+          "outcome": {
+            "raw": "Poor sleep quality",
+            "page": 7,
+            "quote": "psychological, and social suboptimal health status. Poor sleep quality Physiological suboptimal health status Psychological suboptimal health status Social suboptimal health status n Crude OR Adjusted OR a n Crude OR Adjusted OR n Crude OR Adjusted OR n Crude OR Adjusted OR 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI ST Low 621 Ref. Ref. 254 Ref. Ref. 324 Ref. Ref. 354 Ref. Ref. High 576 1.22 1.20 289 1.43 1.39 367 1.44 1.43 341 1.20 1.27 1.05–1.40 1.03–1.39 1.20–1.70"
+          },
+          "group": {
+            "raw": "High",
+            "page": 7,
+            "quote": "324 Ref. Ref. 354 Ref. Ref. High 576 1.22 1.20 289 1.43 1.39 367 1.44 1.43 341 1.20 1.27 1.05–1.40 1.03–1.39 1.20–1.70 1.16–1.68 1.23–1.69 1.21–1.69 1.02–1.40 1.08–1.50 PA Low 851 Ref. Ref. 422 Ref. Ref. 537 Ref. Ref. 519 Ref. Ref. High 339 0.66 0.64 118 0.58 0.55 154 0.66 0.57 173 0.61 0.63 0.57–0.77 0.55–0.76 0.50–0.67 0.45–0.71 0.58–0.75 0.47–0.69 0.53–0.70 0.52–0.77 a : Adjusting for age group, gender, student type, residential background, alcohol usage, tobacco usage,"
+          },
+          "timepoint": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "value": {
+            "raw": "0.64",
+            "page": 7,
+            "quote": "324 Ref. Ref. 354 Ref. Ref. High 576 1.22 1.20 289 1.43 1.39 367 1.44 1.43 341 1.20 1.27 1.05–1.40 1.03–1.39 1.20–1.70 1.16–1.68 1.23–1.69 1.21–1.69 1.02–1.40 1.08–1.50 PA Low 851 Ref. Ref. 422 Ref. Ref. 537 Ref. Ref. 519 Ref. Ref. High 339 0.66 0.64 118 0.58 0.55 154 0.66 0.57 173 0.61 0.63 0.57–0.77 0.55–0.76 0.50–0.67 0.45–0.71 0.58–0.75 0.47–0.69 0.53–0.70 0.52–0.77 a : Adjusting for age group, gender, student type, residential background, alcohol usage, tobacco usage,"
+          },
+          "denominator": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "unit": {
+            "raw": "OR",
+            "page": 7,
+            "quote": "psychological, and social suboptimal health status. Poor sleep quality Physiological suboptimal health status Psychological suboptimal health status Social suboptimal health status n Crude OR Adjusted OR a n Crude OR Adjusted OR n Crude OR Adjusted OR n Crude OR Adjusted OR 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI ST Low 621 Ref. Ref. 254 Ref. Ref. 324 Ref. Ref. 354 Ref. Ref. High 576 1.22 1.20 289 1.43 1.39 367 1.44 1.43 341 1.20 1.27 1.05–1.40 1.03–1.39 1.20–1.70"
+          },
+          "uncertainty": {
+            "raw": "0.55–0.76",
+            "page": 7,
+            "quote": " Ref. Ref. 537 Ref. Ref. 519 Ref. Ref. High 339 0.66 0.64 118 0.58 0.55 154 0.66 0.57 173 0.61 0.63 0.57–0.77 0.55–0.76 0.50–0.67 0.45–0.71 0.58–0.75 0.47–0.69 0.53–0.70 0.52–0.77 a : Adjusting for age group, gender, student type"
+          },
+          "adjustment": {
+            "raw": "Adjusted OR",
+            "page": 7,
+            "quote": "psychological, and social suboptimal health status. Poor sleep quality Physiological suboptimal health status Psychological suboptimal health status Social suboptimal health status n Crude OR Adjusted OR a n Crude OR Adjusted OR n Crude OR Adjusted OR n Crude OR Adjusted OR 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI ST Low 621 Ref. Ref. 254 Ref. Ref. 324 Ref. Ref. 354 Ref. Ref. High 576 1.22 1.20 289 1.43 1.39 367 1.44 1.43 341 1.20 1.27 1.05–1.40 1.03–1.39 1.20–1.70"
+          }
+        },
+        "operationId": "380bca38-6c19-4517-a0f1-c05c9c97303d",
+        "extractionWarnings": [
+          "O n associado ao OR ajustado não foi informado, pois a disposição da coluna na tabela não permite determinar com segurança o denominador analisado."
+        ],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "2f9ba677-421c-43af-b0ec-d03d94deee22:1",
+        "sourceId": "pdf:295767d0c7ba1d2083d95166eadd9e4381c2b57bba5926dc7bbddc2a7f518404:5-5:2069",
+        "studyId": "10.1186/s13018-023-03790-w",
+        "objective": "Na Tabela 2 extraia as médias de VAS pain score (rest) em 24 h para Control group e Magnesium sulfate group, separadamente, com DP e n publicado no cabeçalho. Não use motion, morphine consumption ou time to first rescue analgesia.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "VAS pain score (rest)",
+            "page": 5,
+            "quote": "a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson chi-square test † If the patient’s hospital stay was < 72 h, the pain score at discharge was recorded instead of at 72 h after surgery ‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36"
+          },
+          "group": {
+            "raw": "Control group",
+            "page": 5,
+            "quote": "a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson chi-square test † If the patient’s hospital stay was < 72 h, the pain score at discharge was recorded instead of at 72 h after surgery ‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36"
+          },
+          "timepoint": {
+            "raw": "24 h",
+            "page": 5,
+            "quote": "est) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pai"
+          },
+          "value": {
+            "raw": "3.36",
+            "page": 5,
+            "quote": "a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motion) a 6 h 4.89 ± 0.86 4.44 ± 0.72 0.017 12 h 5.60 ± 0.89 4.98 ± 0.75 0.001 24 h 5.36 ± 0.68 4.82 ± 0.68 < 0.001 48 h 4.29 ± 0.63 4.11 ± 0.71 0.242 72 h † 3.51 ± 0.69 3.31 ± 0.56 0.165 Morphine consumption (mg) a Within 24 h 11.78 ± 6.76 7.44 ± 8.16"
+          },
+          "denominator": {
+            "raw": "45",
+            "page": 5,
+            "quote": "a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson chi-square test † If the patient’s hospital stay was < 72 h, the pain score at discharge was recorded instead of at 72 h after surgery ‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36"
+          },
+          "unit": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "uncertainty": {
+            "raw": "± 0.68",
+            "page": 5,
+            "quote": " 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (mot"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "2f9ba677-421c-43af-b0ec-d03d94deee22",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "2f9ba677-421c-43af-b0ec-d03d94deee22:2",
+        "sourceId": "pdf:295767d0c7ba1d2083d95166eadd9e4381c2b57bba5926dc7bbddc2a7f518404:5-5:2069",
+        "studyId": "10.1186/s13018-023-03790-w",
+        "objective": "Na Tabela 2 extraia as médias de VAS pain score (rest) em 24 h para Control group e Magnesium sulfate group, separadamente, com DP e n publicado no cabeçalho. Não use motion, morphine consumption ou time to first rescue analgesia.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "VAS pain score (rest)",
+            "page": 5,
+            "quote": "a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson chi-square test † If the patient’s hospital stay was < 72 h, the pain score at discharge was recorded instead of at 72 h after surgery ‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36"
+          },
+          "group": {
+            "raw": "Magnesium sulfate group",
+            "page": 5,
+            "quote": "a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson chi-square test † If the patient’s hospital stay was < 72 h, the pain score at discharge was recorded instead of at 72 h after surgery ‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36"
+          },
+          "timepoint": {
+            "raw": "24 h",
+            "page": 5,
+            "quote": "est) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pai"
+          },
+          "value": {
+            "raw": "2.87",
+            "page": 5,
+            "quote": "a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motion) a 6 h 4.89 ± 0.86 4.44 ± 0.72 0.017 12 h 5.60 ± 0.89 4.98 ± 0.75 0.001 24 h 5.36 ± 0.68 4.82 ± 0.68 < 0.001 48 h 4.29 ± 0.63 4.11 ± 0.71 0.242 72 h † 3.51 ± 0.69 3.31 ± 0.56 0.165 Morphine consumption (mg) a Within 24 h 11.78 ± 6.76 7.44 ± 8.16"
+          },
+          "denominator": {
+            "raw": "45",
+            "page": 5,
+            "quote": "a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson chi-square test † If the patient’s hospital stay was < 72 h, the pain score at discharge was recorded instead of at 72 h after surgery ‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36"
+          },
+          "unit": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "uncertainty": {
+            "raw": "± 0.79",
+            "page": 5,
+            "quote": " 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motion) a 6 h 4"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "2f9ba677-421c-43af-b0ec-d03d94deee22",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "953225d4-ebcb-49a0-88c3-c55edd1b9db7:1",
+        "sourceId": "pdf:8cbafaf96ec97c7de7ce00b6216ec0357413eacc7ab8b7e0e6dfaf600a5cae95:8-8:2217",
+        "studyId": "10.3389/fphys.2024.1451345",
+        "objective": "Na Tabela 2 extraia as médias e DP de Knee pain intensity (VAS, mm) em 12-month para AP e PP, separadamente, com N publicado no cabeçalho. Não use Adjusted mean change, diferença entre grupos nem KOOS-pain. Preserve a unidade mm.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "Knee pain intensity (VAS, mm)",
+            "page": 8,
+            "quote": "Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to −42.57) 15.57 ± 16.40 −40.62 (−46.96 to −34.93) −6.52 (−12.44 to −0.60) 0.004 b 6-month 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ±"
+          },
+          "group": {
+            "raw": "AP",
+            "page": 8,
+            "quote": "Cui et al. 10.3389/fphys.2024.1451345 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean change (95% CI) a Mean (SD) Adjusted mean change (95% CI) Primary outcome KOOS4 Baseline 57.92 ± 12.25 59.31 ± 14.15 −1.76 (−7.55 to 4.02) 0.549 3-month 76.38 ± 13.91 18.46 (12.71–24.20) 70.91 ± 14.94 11.60 (5.79–17.41) 5.10 (−0.69–10.88) 0.084 6-month 76.03 ± 13.12 18.11"
+          },
+          "timepoint": {
+            "raw": "12-month",
+            "page": 8,
+            "quote": "th 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 O"
+          },
+          "value": {
+            "raw": "13.36",
+            "page": 8,
+            "quote": "Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to −42.57) 15.57 ± 16.40 −40.62 (−46.96 to −34.93) −6.52 (−12.44 to −0.60) 0.004 b 6-month 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ±"
+          },
+          "denominator": {
+            "raw": "44",
+            "page": 8,
+            "quote": "Cui et al. 10.3389/fphys.2024.1451345 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean change (95% CI) a Mean (SD) Adjusted mean change (95% CI) Primary outcome KOOS4 Baseline 57.92 ± 12.25 59.31 ± 14.15 −1.76 (−7.55 to 4.02) 0.549 3-month 76.38 ± 13.91 18.46 (12.71–24.20) 70.91 ± 14.94 11.60 (5.79–17.41) 5.10 (−0.69–10.88) 0.084 6-month 76.03 ± 13.12 18.11"
+          },
+          "unit": {
+            "raw": "mm",
+            "page": 8,
+            "quote": "Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to −42.57) 15.57 ± 16.40 −40.62 (−46.96 to −34.93) −6.52 (−12.44 to −0.60) 0.004 b 6-month 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ±"
+          },
+          "uncertainty": {
+            "raw": "± 13.34",
+            "page": 8,
+            "quote": "4 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ±"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "953225d4-ebcb-49a0-88c3-c55edd1b9db7",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "953225d4-ebcb-49a0-88c3-c55edd1b9db7:2",
+        "sourceId": "pdf:8cbafaf96ec97c7de7ce00b6216ec0357413eacc7ab8b7e0e6dfaf600a5cae95:8-8:2217",
+        "studyId": "10.3389/fphys.2024.1451345",
+        "objective": "Na Tabela 2 extraia as médias e DP de Knee pain intensity (VAS, mm) em 12-month para AP e PP, separadamente, com N publicado no cabeçalho. Não use Adjusted mean change, diferença entre grupos nem KOOS-pain. Preserve a unidade mm.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "Knee pain intensity (VAS, mm)",
+            "page": 8,
+            "quote": "Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to −42.57) 15.57 ± 16.40 −40.62 (−46.96 to −34.93) −6.52 (−12.44 to −0.60) 0.004 b 6-month 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ±"
+          },
+          "group": {
+            "raw": "PP",
+            "page": 8,
+            "quote": "Cui et al. 10.3389/fphys.2024.1451345 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean change (95% CI) a Mean (SD) Adjusted mean change (95% CI) Primary outcome KOOS4 Baseline 57.92 ± 12.25 59.31 ± 14.15 −1.76 (−7.55 to 4.02) 0.549 3-month 76.38 ± 13.91 18.46 (12.71–24.20) 70.91 ± 14.94 11.60 (5.79–17.41) 5.10 (−0.69–10.88) 0.084 6-month 76.03 ± 13.12 18.11"
+          },
+          "timepoint": {
+            "raw": "12-month",
+            "page": 8,
+            "quote": "th 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 O"
+          },
+          "value": {
+            "raw": "17.74",
+            "page": 8,
+            "quote": "± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ± 18.85 25.64 ± 17.23 −3.41 (−6.40 to −0.43) 0.025 b 0.017 KOOS-pain Baseline 72.47 ± 9.04 71.31 ± 13.84 0.94 (−4.32–6.4219) 0.726 3-month 84.86 ± 11.56 12.39 (7.18–17.62) 79.93 ± 13.84 8.62 (3.34–13.89) 4.70 (−0.55–9.95) 0.079 6-month 84.34 ± 11.01 11.87 (6.65–17.09) 79.52 ± 14.19 8.21 (2.94–13.29) 4.59 (−0.66–9.84) 0.087 12-month 82.95 ± 11.20 10.48"
+          },
+          "denominator": {
+            "raw": "43",
+            "page": 8,
+            "quote": "Cui et al. 10.3389/fphys.2024.1451345 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean change (95% CI) a Mean (SD) Adjusted mean change (95% CI) Primary outcome KOOS4 Baseline 57.92 ± 12.25 59.31 ± 14.15 −1.76 (−7.55 to 4.02) 0.549 3-month 76.38 ± 13.91 18.46 (12.71–24.20) 70.91 ± 14.94 11.60 (5.79–17.41) 5.10 (−0.69–10.88) 0.084 6-month 76.03 ± 13.12 18.11"
+          },
+          "unit": {
+            "raw": "mm",
+            "page": 8,
+            "quote": "Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to −42.57) 15.57 ± 16.40 −40.62 (−46.96 to −34.93) −6.52 (−12.44 to −0.60) 0.004 b 6-month 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ±"
+          },
+          "uncertainty": {
+            "raw": "± 15.19",
+            "page": 8,
+            "quote": "0 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ± 18.85 25.64 ± 17.23 −3.41 (−6.40 to −0."
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "953225d4-ebcb-49a0-88c3-c55edd1b9db7",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "527c5e24-2874-4979-887e-fb5ddd7d479d:1",
+        "sourceId": "pdf:4b8d4f772c2ae24bc338bcc8d1d2af51d2d699c8d7dd427939b5125d07162fd0:9-9:3555",
+        "studyId": "10.1371/journal.pone.0294302",
+        "objective": "Na Tabela 2 extraia a média de VAS Post intervention dos grupos Experimental e Control, separadamente, com DP e n do grupo. Não extraia MD ou Cohen d. Verifique divergências entre texto e tabela e não converta semanas em meses.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "VAS",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "group": {
+            "raw": "Experimental",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "timepoint": {
+            "raw": "Post intervention",
+            "page": 9,
+            "quote": "peri- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean "
+          },
+          "value": {
+            "raw": "2.21",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "denominator": {
+            "raw": "46",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "unit": {
+            "raw": "VAS",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "uncertainty": {
+            "raw": "(0.9)",
+            "page": 9,
+            "quote": " 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 R"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "527c5e24-2874-4979-887e-fb5ddd7d479d",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "527c5e24-2874-4979-887e-fb5ddd7d479d:2",
+        "sourceId": "pdf:4b8d4f772c2ae24bc338bcc8d1d2af51d2d699c8d7dd427939b5125d07162fd0:9-9:3555",
+        "studyId": "10.1371/journal.pone.0294302",
+        "objective": "Na Tabela 2 extraia a média de VAS Post intervention dos grupos Experimental e Control, separadamente, com DP e n do grupo. Não extraia MD ou Cohen d. Verifique divergências entre texto e tabela e não converta semanas em meses.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "VAS",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "group": {
+            "raw": "Control",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "timepoint": {
+            "raw": "Post intervention",
+            "page": 9,
+            "quote": ") p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p < 0.001 (0.74) a Improvement (95%CI of MD) 6.8 (0.4, 0.6) 1.0 (0.6, 1.3) SE of mean 0."
+          },
+          "value": {
+            "raw": "5.6",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "denominator": {
+            "raw": "46",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "unit": {
+            "raw": "VAS",
+            "page": 9,
+            "quote": "2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p <"
+          },
+          "uncertainty": {
+            "raw": "(1.15)",
+            "page": 9,
+            "quote": "ome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score P"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "527c5e24-2874-4979-887e-fb5ddd7d479d",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "5842ec91-54e7-4474-bb9e-b4274bdd8cb8:1",
+        "sourceId": "pdf:79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2:10-10:3198",
+        "studyId": "10.1371/journal.pone.0229783",
+        "objective": "Na Tabela 3 extraia médias de Pain em Week 24 para Knee OA, separando a subamostra de 24 semanas da de 48 semanas, com IC e n específico. Não confunda médias, medianas, linha Week 48, Hip OA ou n total da subamostra.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "Pain",
+            "page": 10,
+            "quote": "may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical"
+          },
+          "group": {
+            "raw": "Knee OA",
+            "page": 10,
+            "quote": "may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical"
+          },
+          "timepoint": {
+            "raw": "Week 24",
+            "page": 10,
+            "quote": " = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10"
+          },
+          "value": {
+            "raw": "3.1",
+            "page": 10,
+            "quote": "6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 13.7 (13.2–14.2) 13 (6) 14.2 (13.4–14.9) 13 (6) Week 24 14.3 (13.7–14.8) 14 (6) 14.8 (13.9–15.5) 14 (7) 48-week sub-sample (n = 138) Knee OA (n = 78) Hip OA (n = 60) Pain Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3)"
+          },
+          "denominator": {
+            "raw": "301",
+            "page": 10,
+            "quote": "may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical"
+          },
+          "unit": {
+            "raw": "0–10",
+            "page": 10,
+            "quote": "15 (7) Week 48 14.4 (13.1–15.7) 14 (6) 14.9 (13.7–16.2) 15 (5) a Measured using the Numerical Rating Scale (NRS 0–10). https://doi.org/10.1371/journal.pone.0229783.t003 PLOS ONE Long-term effect of digital OA treatment PLOS ONE | https://doi.org/10.1371/journal.pone.0229783 March 4, 2020 10 / 13"
+          },
+          "uncertainty": {
+            "raw": "(2.9–3.4)",
+            "page": 10,
+            "quote": " Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 1"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "5842ec91-54e7-4474-bb9e-b4274bdd8cb8",
+        "extractionWarnings": [
+          "Proposta 2 — campos removidos: grupo: rótulo fora do trecho; n: rótulo fora do trecho.",
+          "Proposta 2 — desfecho: a IA selecionou outro trecho literal de apoio. Confira sua relação com o resultado no artigo."
+        ],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "5842ec91-54e7-4474-bb9e-b4274bdd8cb8:2",
+        "sourceId": "pdf:79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2:10-10:3198",
+        "studyId": "10.1371/journal.pone.0229783",
+        "objective": "Na Tabela 3 extraia médias de Pain em Week 24 para Knee OA, separando a subamostra de 24 semanas da de 48 semanas, com IC e n específico. Não confunda médias, medianas, linha Week 48, Hip OA ou n total da subamostra.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "Pain",
+            "page": 10,
+            "quote": "may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical"
+          },
+          "group": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "timepoint": {
+            "raw": "Week 24",
+            "page": 10,
+            "quote": "seline 10.3 (9.6–10.9) 10 (4) 11.1 (10.2–12.1) 11 (4) Week 12 13.7 (12.8–14.6) 14 (5) 14.6 (13.5–15.7) 14 (6) Week 24 15.1 (13.9–16.3) 15 (6) 15.4 (14.1–16.7) 15 (7) Week 48 14.4 (13.1–15.7) 14 (6) 14.9 (13.7–16.2) 15 (5) a Mea"
+          },
+          "value": {
+            "raw": "2.9",
+            "page": 10,
+            "quote": "5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3) 3.4 (2.8–3.9) 3 (3) Week 48 3.2 (2.7–3.8) 3 (4) 3.8 (3.1–4.4) 4 (4) Physical function Baseline 10.3 (9.6–10.9) 10 (4) 11.1 (10.2–12.1) 11 (4) Week 12 13.7 (12.8–14.6) 14 (5) 14.6 (13.5–15.7) 14 (6) Week 24 15.1 (13.9–16.3) 15 (6) 15.4 (14.1–16.7) 15 (7) Week 48 14.4 (13.1–15.7) 14 (6) 14.9 (13.7–16.2) 15 (5) a Measured using the Numerical Rating Scale (NRS"
+          },
+          "denominator": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "unit": {
+            "raw": "0–10",
+            "page": 10,
+            "quote": "15 (7) Week 48 14.4 (13.1–15.7) 14 (6) 14.9 (13.7–16.2) 15 (5) a Measured using the Numerical Rating Scale (NRS 0–10). https://doi.org/10.1371/journal.pone.0229783.t003 PLOS ONE Long-term effect of digital OA treatment PLOS ONE | https://doi.org/10.1371/journal.pone.0229783 March 4, 2020 10 / 13"
+          },
+          "uncertainty": {
+            "raw": "(2.4–3.5)",
+            "page": 10,
+            "quote": " Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3) 3.4 (2.8–3.9) 3 (3) Week 48 3.2 (2.7–3.8) 3 (4) 3.8 (3.1–4.4) 4 (4) Physical function Baseline 10.3 (9."
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "5842ec91-54e7-4474-bb9e-b4274bdd8cb8",
+        "extractionWarnings": [
+          "Proposta 2 — campos removidos: grupo: rótulo fora do trecho; n: rótulo fora do trecho.",
+          "Proposta 2 — desfecho: a IA selecionou outro trecho literal de apoio. Confira sua relação com o resultado no artigo."
+        ],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "pdf:46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124:1-2:7612",
+        "doi": "10.1371/journal.pone.0295645",
+        "kind": "pdf",
+        "pages": [
+          {
+            "page": 1,
+            "text": "RESEARCH ARTICLE Effects of two gait retraining programs on pain, function, and lower limb kinematics in runners with patellofemoral pain: A randomized controlled trial Jose ́ Roberto de Souza Ju ́ nior ID 1 * , Pedro Henrique Reis Rabelo 2 , Thiago Vilela Lemos 2,3 , Jean-Francois Esculier 4,5 , Glauber Marques Paraizo Barbosa 6 , Jo ã o Paulo Chieregato Matheus 1 1 Graduate Program of Sciences and Technologies in Health, University of Brası ́lia, Brası ́lia, Federal District, Brazil, 2 Moving Physical Therapy, Goia ˆnia, Goia ́s, Brazil, 3 Department of Physical Therapy, State University of Goia ́s, Goia ˆ nia, Goia ́ s, Brazil, 4 The Running Clinic, Lac Beauport, Quebec, Canada, 5 Department of Physical Therapy, University of British Columbia, Vancouver, British Columbia, Canada, 6 Graduate Program of Sciences in Health, Federal University of Goia ́ s, Goia ˆ nia, Goia ́ s, Brazil * joserobertofisio@gmail.com Abstract Background Patellofemoral Pain (PFP) is one of the main injuries in runners. Consistent evidence sup- port strengthening programs to modulate symptoms, however, few studies investigated the effects of gait retraining programs. Objective To investigate the effects of two different two-week partially supervised gait retraining pro- grams on pain, function, and lower limb kinematics of runners with PFP. Methods Randomized controlled trial. Thirty runners were allocated to gait retraining groups focusing on impact (n = 10) or cadence (n = 10), or to a control group (n = 10). Impact group received guidance to reduce tibial acceleration by 50%, while cadence group was asked to increase cadence by 7.5–10%. The control group did not receive any intervention. Usual and running pain, knee function, and lower limb kinematics (contralateral pelvic drop, hip adduction, knee flexion, ankle dorsiflexion, tibia inclination, and foot inclination) were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 1 / 15 a1111111111 a1111111111 a1111111111 a1111111111 a1111111111 This is a Registered Report and may have an associated publication; please check the article page on the journal site for any related articles. OPEN ACCESS Citation: de Souza Ju ́nior JR, Rabelo PHR, Lemos TV, Esculier J-F, Barbosa GMP, Matheus JPC (2024) Effects of two gait retraining programs on pain, function, and lower limb kinematics in runners with patellofemoral pain: A randomized controlled trial. PLoS ONE 19(1): e0295645. https://doi.org/10.1371/journal.pone.0295645 Editor: Shahnawaz Anwer, The Hong Kong Polytechnic University, HONG KONG Received: April 12, 2023 Accepted: September 27, 2023 Published: January 10, 2024 Copyright: © 2024 de Souza Ju ́nior et al. This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited. Data Availability Statement: All relevant data are within the paper and its Supporting Information files. Funding: JRSJ received scholarship from Coordenac ̧ ã o de Aperfeic ̧oamento de Pessoal de Nı ́vel Superior – Brasil (CAPES) – Finance Code 001. The funders had no role in study design, data"
+          },
+          {
+            "page": 2,
+            "text": "impact group had greater improvements in knee function compared to no intervention at T 2 (Impact x Control–MD 10.8, 95% CI 1.0 to 20.6, p = 0.027). No between-group differences in usual pain and lower limb kinematics were found (p > 0.05). Conclusion Compared to no intervention, both programs were more effective in improving running pain six months after the protocol. The program focused on impact was more effective in improv- ing knee function immediately after the intervention. Clinical trial registry number: RBR-8yb47v Introduction Patellofemoral pain (PFP) can be defined as pain around or behind the patella during func- tional activities that load the patellofemoral joint (e.g., jogging, running, squatting, hopping/ jumping) [1]. It has a prevalence of 29% in adolescents [2], 23% in the general population [2], and 5.5% in runners [3], being one of the main overuse injuries in this sport. In addition, the poor long-term prognosis must be highlighted, 55% of the patients experience unfavorable recovery over 3 months [4], 40% over 12 months [4], and 57% over 5 to 8 years [5]. Interventions that focus on hip and knee-targeted exercises and running biomechanics have been used to manage patients with PFP [6, 7]. Consistent evidence supports that exercise therapy has positive effects on usual pain, pain during activity, and functional ability in the short and long term compared to a control strategy (e.g. no intervention, placebo) [6]. How- ever, only one randomized controlled trial (RCT) provided evidence about the effects of changes in running technique (gait retraining) on clinical outcomes compared with no inter- vention in runners with PFP [8]. A two-week supervised program to change the foot strike pat- tern from rearfoot strike to forefoot strike was applied and runners with PFP presented a reduction in usual pain immediately and one month after the protocol [8]. Unfortunately, the strategy used may not be suitable for all participants. Transitioning to a non-rearfoot strike was associated with reduced peak knee flexion, knee flexion excursion, peak knee extensor moment, and patellofemoral joint (PFJ) stress [9]; at the same time, increases in ankle excursion, plantar flexor moment, eccentric power, negative work, and axial contact force were also reported [9, 10]. These findings suggest that a rapid increase in absorbed ankle energy could represent a potential risk for ankle injuries, especially at the Achilles tendon [10]. In fact, two runners changing to a forefoot strike (25%) in a previous RCT reported ankle soreness at the one-month follow-up [8]. The use of feedback to decrease tibial acceleration [11, 12] and to increase cadence [13–17] may be safer alternatives. A two-week supervised program with feedback on tibial acceleration reduced loading rates in healthy subjects immediately after the protocol [11, 12] and results were maintained through one year [12]. Also, a 62% lower occurrence of running injury was found after a two-week supervised gait retraining program with visual feedback on average vertical loading rate [18]. While PFP was one of the main injuries in the control group (29%), participants that performed the gait retraining program presented mainly Achilles tendinitis (18%) and calf strain (18%) [18]. About cadence, an increase of 5–10% promoted a reduction in peak knee flexion, knee work, peak knee extensor moment, and peak PFJ stress [19]. Additionally, a reduction in vari- ables of the hip (i.e., peak hip adduction and hip work) and ankle (i.e., foot strike angle, PLOS ONE Effects of two gait retraining programs in runners with patellofemoral pain PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 2 / 15 collection and analysis, decision to publish, or preparation of the manuscript. Competing interests: The authors have declared that no competing interests exist."
+          }
+        ],
+        "title": "Effects of two gait retraining programs on pain, function, and lower limb kinematics in runners with patellofemoral pain: A randomized controlled trial",
+        "partial": true,
+        "fileHash": "46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124",
+        "filename": "0295645.pdf",
+        "articleId": null,
+        "totalPages": 15
+      },
+      {
+        "id": "pdf:4b8d4f772c2ae24bc338bcc8d1d2af51d2d699c8d7dd427939b5125d07162fd0:9-9:3555",
+        "doi": "10.1371/journal.pone.0294302",
+        "kind": "pdf",
+        "pages": [
+          {
+            "page": 9,
+            "text": "improvement of 6.85 points or a 54.15% decrease in the level of disability. Conversely, the mean RMDQ score of the participants in the control group was 15.02 at the start of the inter- vention and 14.0 immediately after the intervention period, reflecting a clinical change over time (6 weeks) of 1.02 points improvement or 6.8%. The pain education program led to a nota- ble and statistically significant decline in disability related to LBP, as reported by participants in the experimental group at 6 months post-intervention (see Table 2). Pain . The intensity of pain was measured using the self-reported VAS, a tool that can be completed in less than 1 minute. The scale consists of a 10 cm horizontal line labeled \"no pain\" on the left (assigned ’0’) and \"worst imaginable excruciating pain\" on the right (assigned ’10’). Pre-/post-test scores of pain (VAS) between the experimental and control groups are shown in Table 2. Pain significantly alleviated within both the experimental (mean difference 2.20, 95% CI; 1.55, 2.85, p < 0.01) and control groups (mean difference 2.435, 95% CI; 1.87, 2.99, p < 0.01), with a significant main effect and large effect size (p < 0.001, Cohen’s d = 0.82) between the two groups at post-intervention. Secondary outcomes . The WHO-5 well-being index differed significantly between baseline and 6 months of intervention in favor of the pain education group, with a moderate effect size (p < 0.001, Cohen’s d = 0.58). However, no significant difference was found for the GSE scale (Table 2). Regression model for prognostic predictors . In addition to testing the hypothesis on the effi- cacy of the intervention, we determined the association of potential prognostic variables using a logistic regression model (Table 3). Self-reported higher RMDQ at baseline increased the odds of elevated disability at 6 weeks (OR 1.99, 95% CI 1.42, 3.86), while a higher educational status of the participants was protective against higher disability at post-intervention (OR 0.75, 95% CI 0.41, 0.89). A higher VAS score at baseline was associated with 1.69-fold increased odds of higher pain intensity at 6 weeks (OR 1.69, 95% CI 1.31, 2.03). Better well-being and Table 2. Unadjusted means, standard deviations, standard error, and 95% CI of the mean difference of the continuous outcome measures for control and experi- mental group (n = 92). Outcome measures Experimental (n = 46) Control (n = 46) p-value (ES cohen d) VAS Post intervention 2.21 (0.9) 5.6 (1.15) p < 0.001 (0.82) a Improvement (95%CI of MD) 3.6 (3.2, 4.0) 0.34 (0.2, 0.4) SE of mean 0.18 0.87 RMDQ Score Post intervention 5.8 (3.4) 14.0 (4.6) p < 0.001 (0.74) a Improvement (95%CI of MD) 6.8 (0.4, 0.6) 1.0 (0.6, 1.3) SE of mean 0.40 0.15 WHO-5 Score Post intervention 70.1 (14.7) 56.4 (17.8) p < 0.001 (0.58) a Improvement (95%CI of MD) 17.1 (14.3, 20.0) 2.0 (1.1, 2.8) SE of mean 1.41 0.41 GSF Post intervention 28.8 (5.4) 30.22 (4.36) p 0.097 (-0.035) a Improvement (95%CI of MD) -3.04 (-4.11, -1.98) -4.39 (-5.6, -3.09) SE of mean 0.52 0.64 VAS-Visual analog scale; RMDQ-Roland Morris Disability Questionnaire; WHO-5-The World Health Organization- Five Well-Being Index, GSF: General Self-efficacy Scale, CI of MD—Confidence Interval of mean difference, a Between- group comparison of post intervention with analysis of covariance and effect sizes (ES) were calculated as Cohen d. https://doi.org/10.1371/journal.pone.0294302.t002 PLOS ONE Pain education in for low back pain PLOS ONE | https://doi.org/10.1371/journal.pone.0294302 May 28, 2024 9 / 16"
+          }
+        ],
+        "title": "Effects of pain education on disability, pain, quality of life, and self-efficacy in chronic low back pain: A randomized controlled trial",
+        "partial": true,
+        "fileHash": "4b8d4f772c2ae24bc338bcc8d1d2af51d2d699c8d7dd427939b5125d07162fd0",
+        "filename": "0294302.pdf",
+        "articleId": null,
+        "totalPages": 16
+      },
+      {
+        "id": "pdf:ceef6aa2fa41a4c085ba6ccfe0b65d814165f27ed54d37f0c5703fa4891368f2:7-7:3428",
+        "doi": "10.1371/journal.pone.0239429",
+        "kind": "pdf",
+        "pages": [
+          {
+            "page": 7,
+            "text": "interactive associations of PA and ST with poor sleep quality ( P < 0.001), physiological subop- timal health status ( P = 0.001), psychological suboptimal health status ( P = 0.016), and social suboptimal health status ( P < 0.001). Compared to those with low PA and high ST, students with high PA and low ST showed significantly lowest risks of poor sleep quality (aOR = 0.56, 95% CI: 0.45–0.70), physiological suboptimal health status (aOR = 0.49, 95% CI: 0.39–0.60), psychological suboptimal health status (aOR = 0.48, 95% CI: 0.39–0.58), and social suboptimal health status (aOR = 0.49, 95% CI: 0.40–0.59). The risks of poor sleep quality (aOR = 0.83, 95% CI: 0.70–0.99), physiological suboptimal health status (aOR = 0.78, 95% CI: 0.67–0.92), psy- chological suboptimal health status (aOR = 0.74, 95% CI: 0.64–0.86), and social suboptimal health status (aOR = 0.82, 95% CI: 0.70–0.94) were significantly lower in those with low PA and low ST compared with those with low PA and high ST. Table 2. Associations between ST, PA and sleep quality, and physiological, psychological, and social suboptimal health status. Poor sleep quality Physiological suboptimal health status Psychological suboptimal health status Social suboptimal health status n Crude OR Adjusted OR a n Crude OR Adjusted OR n Crude OR Adjusted OR n Crude OR Adjusted OR 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI 95%CI ST Low 621 Ref. Ref. 254 Ref. Ref. 324 Ref. Ref. 354 Ref. Ref. High 576 1.22 1.20 289 1.43 1.39 367 1.44 1.43 341 1.20 1.27 1.05–1.40 1.03–1.39 1.20–1.70 1.16–1.68 1.23–1.69 1.21–1.69 1.02–1.40 1.08–1.50 PA Low 851 Ref. Ref. 422 Ref. Ref. 537 Ref. Ref. 519 Ref. Ref. High 339 0.66 0.64 118 0.58 0.55 154 0.66 0.57 173 0.61 0.63 0.57–0.77 0.55–0.76 0.50–0.67 0.45–0.71 0.58–0.75 0.47–0.69 0.53–0.70 0.52–0.77 a : Adjusting for age group, gender, student type, residential background, alcohol usage, tobacco usage, and losing weight. ST: screen time; PA: physical activity; OR: odds ratio; CI: Confidence interval. https://doi.org/10.1371/journal.pone.0239429.t002 Table 3. Interactive associations between ST, PA and sleep quality, and physiological, psychological, and social suboptimal health status. Low PA High PA n Crude OR Adjusted OR a n Crude OR Adjusted OR 95% CI 95% CI 95% CI 95% CI Poor sleep quality High ST 424 Ref. Ref. 148 0.82 (0.69–0.98) 0.61 (0.48–0.78) Low ST 427 0.65 (0.51–0.81) 0.83 (0.70–0.99) 191 0.57 (0.46–0.70) 0.56 (0.45–0.70) physiological suboptimal health status High ST 469 Ref. Ref. 129 0.75 (0.65–0.88) 0.62 (0.49–0.78) Low ST 428 0.58 (0.47–0.73) 0.78 (0.67–0.92) 145 0.45 (0.37–0.55) 0.49 (0.39–0.60) psychological suboptimal health status High ST 591 Ref. Ref. 192 0.72 (0.63–0.83) 0.70 (0.57–0.86) Low ST 538 0.71 (0.58–0.86) 0.74 (0.64–0.86) 202 0.47 (0.39–0.56) 0.48 (0.39–0.58) Social suboptimal health status High ST 574 Ref. Ref. 167 0.82 (0.74–0.98) 0.58 (0.47–0.71) Low ST 576 0.62 (0.51–0.76) 0.82 (0.70–0.94) 212 0.52 (0.43–0.63) 0.49 (0.40–0.59) a : Adjusting for age group, gender, student type, residential background, alcohol usage, tobacco usage, and losing weight. ST: screen time; PA: physical activity; OR: odds ratio; CI: Confidence interval. https://doi.org/10.1371/journal.pone.0239429.t003 PLOS ONE Associations of physical activity and screen time with suboptimal health status and sleep quality PLOS ONE | https://doi.org/10.1371/journal.pone.0239429 September 18, 2020 7 / 15"
+          }
+        ],
+        "title": "Associations of physical activity and screen time with suboptimal health status and sleep quality among Chinese college freshmen: A cross-sectional study",
+        "partial": true,
+        "fileHash": "ceef6aa2fa41a4c085ba6ccfe0b65d814165f27ed54d37f0c5703fa4891368f2",
+        "filename": "0239429.pdf",
+        "articleId": null,
+        "totalPages": 15
+      },
+      {
+        "id": "pdf:79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2:10-10:3198",
+        "doi": "10.1371/journal.pone.0229783",
+        "kind": "pdf",
+        "pages": [
+          {
+            "page": 10,
+            "text": "mean would be expected, although the magnitude is uncertain. Only a randomized controlled trial can provide a specific answer to the degree of regression to the mean. Since results are based on a register of patients voluntarily choosing whether to report their outcomes and when to end treatment, reflecting clinical reality, some data is missing. Although the results suggest that those ending treatment do not importantly differ from included participants in terms of descriptive factors at baseline, for future studies it would be of value to interview and follow those ending treatment, and their OA-related outcomes. Spe- cifically, it would be valuable due to the current program being continuous and having no defined ending. The participant sample was drawn from a register and inclusion criteria com- prised of a hip or knee OA diagnosis and having initiated treatment with a 70% adherence for the initial weeks, supporting generalisability. Hence, the sample should reflect the population to a greater extent than randomized controlled trials that commonly have more stringent inclusion criteria. Adding on, the 30 CST was instructed using a video and the patient thus performed the test accordingly without the supervision of a physiotherapist, hence the result from the measure should be interpreted with caution when compared to other studies. Finally, we could not control for other treatments undertaken by the participants during the study period, therefore use of concurrent non-pharmacological or pharmacological treatments may have influenced the results. The challenges and barriers of delivering exercise and education based self-management programmes to the growing OA population are substantial. Considering the positive results showed in this and previous studies, digital interventions may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 13.7 (13.2–14.2) 13 (6) 14.2 (13.4–14.9) 13 (6) Week 24 14.3 (13.7–14.8) 14 (6) 14.8 (13.9–15.5) 14 (7) 48-week sub-sample (n = 138) Knee OA (n = 78) Hip OA (n = 60) Pain Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3) 3.4 (2.8–3.9) 3 (3) Week 48 3.2 (2.7–3.8) 3 (4) 3.8 (3.1–4.4) 4 (4) Physical function Baseline 10.3 (9.6–10.9) 10 (4) 11.1 (10.2–12.1) 11 (4) Week 12 13.7 (12.8–14.6) 14 (5) 14.6 (13.5–15.7) 14 (6) Week 24 15.1 (13.9–16.3) 15 (6) 15.4 (14.1–16.7) 15 (7) Week 48 14.4 (13.1–15.7) 14 (6) 14.9 (13.7–16.2) 15 (5) a Measured using the Numerical Rating Scale (NRS 0–10). https://doi.org/10.1371/journal.pone.0229783.t003 PLOS ONE Long-term effect of digital OA treatment PLOS ONE | https://doi.org/10.1371/journal.pone.0229783 March 4, 2020 10 / 13"
+          }
+        ],
+        "title": "Improving osteoarthritis care by digital means - Effects of a digital self-management program after 24- or 48-weeks of treatment",
+        "partial": true,
+        "fileHash": "79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2",
+        "filename": "0229783.pdf",
+        "articleId": null,
+        "totalPages": 13
+      },
+      {
+        "id": "pdf:12db05780004e2e9376f4a0f319625d30678180d0c60eeec646583c2b76ff427:13-13:3162",
+        "doi": "10.1371/journal.pone.0303594",
+        "kind": "pdf",
+        "pages": [
+          {
+            "page": 13,
+            "text": "value of -0.92. This resulted in a P-value of 0.381 and a 95% confidence interval from -3.47215 to 1.447811, which, again, encompasses the null value, as illustrated in Fig 5 These statistical findings provide robust evidence against the presence of publication bias in our dataset. Despite the initial visual trend observed in Egger’s publication bias plot suggesting that smaller studies might report larger effect sizes, the statistical analysis using Egger’s test did not confirm the significance of this trend. Consequently, we can assert with greater confidence that our analysis is not marred by significant publication bias. This enhances the reliability of our results, suggesting that the studies included in our meta-analysis represent a comprehensive sample. It implies that our findings are less likely to be influenced by systematic biases or the exclusion of unpublished research. This assurance of minimal publication bias reinforces the credibility of our meta-analysis, affirming its contribution to the understanding of exercise interventions in middle-aged and older patients with depression. 3.4.4 Subgroup analysis. In this investigation, we meticulously structured subgroups to dissect four pivotal aspects of the exercise regimen: the format (individual versus collective), the nature of the exercise intervention, the length of each exercise session, and the overall span of the intervention (refer to Table 2 for detailed categorization). The exercise interventions were categorized into distinct series: Balance Series, Vitality Aerobic Series, Strength Building Series, and the cutting-edge Interactive Science and Technology Fitness Series. Furthermore, the exercise session lengths were sub-divided into three categories: short-duration ( � 30 min- utes), medium-duration (30 to 60 minutes), and long-duration ( > 60 minutes). Similarly, the duration of the exercise programmes was classified into short-term ( � 8 weeks), medium-term ( > 8 weeks to � 16 weeks), and long-term ( > 16 weeks), providing a comprehensive framework for our systematic analysis. Fig 5. Egger’s test. https://doi.org/10.1371/journal.pone.0303594.g005 Table 2. Subgroup analysis of an exercise intervention for depressive symptoms in middle-aged and older adults. Adjustment variables Subgroup Heterogeneity test Sample size SMD [95%CI] P I 2 (%) Collective 0.65 0% 600 -0.36[-0.64,-0.08] Individual 394 -0.45[0.73, -0.17] Type of exercise Balance Series 0.64 0% 585 -0.41[-0.62,-0.20] Vitality Aerobic Series 242 -0.48[-1.28,0.33] Strength Building Series 110 -0.23[-0.70,0.24] Interactive technology fitness 57 -0.70[-1.23,-0.16] Exercise session lengths short-duration 0.75 0% 40 -0.68[-1.32,-0.04] medium-duration 364 -0.50[-0.80,-0.20] long-duration 311 -0.39[-0.81,0.03] Duration of the exercise programmes short-term 0.38 0% 97 -0.69[-1.10, -0.28] medium-term 501 -0.34[-0.63, -0.04] long-term 396 -0.40[-0.75, -0.06] https://doi.org/10.1371/journal.pone.0303594.t002 PLOS ONE A META analysis of the effects of exercise interventions on elderly patients with depression PLOS ONE | https://doi.org/10.1371/journal.pone.0303594 January 9, 2025 13 / 23"
+          }
+        ],
+        "title": "A META analysis and systematic review of the effects of exercise interventions on middle-aged and elderly patients with depression",
+        "partial": true,
+        "fileHash": "12db05780004e2e9376f4a0f319625d30678180d0c60eeec646583c2b76ff427",
+        "filename": "0303594.pdf",
+        "articleId": null,
+        "totalPages": 23
+      },
+      {
+        "id": "pdf:295767d0c7ba1d2083d95166eadd9e4381c2b57bba5926dc7bbddc2a7f518404:5-5:2069",
+        "doi": "10.1186/s13018-023-03790-w",
+        "kind": "pdf",
+        "pages": [
+          {
+            "page": 5,
+            "text": "Page 5 of 10 Zhao et al. Journal of Orthopaedic Surgery and Research (2023) 18:301 analgesia compared with 7 patients (15.56%) in the control group ( p = 0.419). The magnesium sulfate group showed a considerably longer time to the first rescue analgesia than the control group (18.11 ± 7.64 vs 12.08 ± 3.73 h, p = 0.020) (Table 2, Fig. 3). The magnesium sulfate group consumed significantly less morphine in the first 24 h postoperatively and con- sumed less morphine overall (Table 2, Fig. 4). Never- theless, there was no remarkable difference between the two groups in morphine consumption on days 2 and 3. Table 2 Postoperative pain assessment Values are presented as mean ± standard or n (%) VAS , visual analogue scale a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson chi-square test † If the patient’s hospital stay was < 72 h, the pain score at discharge was recorded instead of at 72 h after surgery ‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motion) a 6 h 4.89 ± 0.86 4.44 ± 0.72 0.017 12 h 5.60 ± 0.89 4.98 ± 0.75 0.001 24 h 5.36 ± 0.68 4.82 ± 0.68 < 0.001 48 h 4.29 ± 0.63 4.11 ± 0.71 0.242 72 h † 3.51 ± 0.69 3.31 ± 0.56 0.165 Morphine consumption (mg) a Within 24 h 11.78 ± 6.76 7.44 ± 8.16 0.008 24–48 h 4.00 ± 5.29 3.56 ± 4.21 0.949 48–72 h 1.11 ± 3.18 0.56 ± 2.19 0.437 Total 16.89 ± 10.19 11.56 ± 8.31 0.012 Time to first rescue analgesia (h) ‡ 12.08 ± 3.73 18.11 ± 7.64 0.020 b No morphine cases ( n , %) 7 (15.56%) 10 (22.22%) 0.419 c Fig. 2 Postoperative VAS pain scores of the two groups presented as mean and standard deviation. A Pain scores at rest. B Pain scores during motion. * indicates a statistical difference ( p < 0.05) between the two groups. VAS visual analogue scale"
+          }
+        ],
+        "title": "Effects of magnesium sulfate on periarticular infiltration analgesia in total knee arthroplasty: a prospective, double-blind, randomized controlled trial",
+        "partial": true,
+        "fileHash": "295767d0c7ba1d2083d95166eadd9e4381c2b57bba5926dc7bbddc2a7f518404",
+        "filename": "bmc-03790.pdf",
+        "articleId": null,
+        "totalPages": 10
+      },
+      {
+        "id": "pdf:8cbafaf96ec97c7de7ce00b6216ec0357413eacc7ab8b7e0e6dfaf600a5cae95:8-8:2217",
+        "doi": "10.3389/fphys.2024.1451345",
+        "kind": "pdf",
+        "pages": [
+          {
+            "page": 8,
+            "text": "Cui et al. 10.3389/fphys.2024.1451345 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean change (95% CI) a Mean (SD) Adjusted mean change (95% CI) Primary outcome KOOS4 Baseline 57.92 ± 12.25 59.31 ± 14.15 −1.76 (−7.55 to 4.02) 0.549 3-month 76.38 ± 13.91 18.46 (12.71–24.20) 70.91 ± 14.94 11.60 (5.79–17.41) 5.10 (−0.69–10.88) 0.084 6-month 76.03 ± 13.12 18.11 (12.36–23.85) 70.36 ± 14.94 11.05 (5.24–16.87) 5.29 (−0.49–11.08) 0.073 12-month 74.02 ± 12.43 16.13 (10.39–21.88) 70.51 ± 14.32 11.23 (5.42–17.04) 3.14 (−2.65–8.93) 0.287 Overall 71.09 ± 14.90 67.77 ± 15.20 2.94 (0.04–5.85) 0.047 b 0.012 Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to −42.57) 15.57 ± 16.40 −40.62 (−46.96 to −34.93) −6.52 (−12.44 to −0.60) 0.004 b 6-month 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ± 18.85 25.64 ± 17.23 −3.41 (−6.40 to −0.43) 0.025 b 0.017 KOOS-pain Baseline 72.47 ± 9.04 71.31 ± 13.84 0.94 (−4.32–6.4219) 0.726 3-month 84.86 ± 11.56 12.39 (7.18–17.62) 79.93 ± 13.84 8.62 (3.34–13.89) 4.70 (−0.55–9.95) 0.079 6-month 84.34 ± 11.01 11.87 (6.65–17.09) 79.52 ± 14.19 8.21 (2.94–13.29) 4.59 (−0.66–9.84) 0.087 12-month 82.95 ± 11.20 10.48 (5.34–15.71) 79.87 ± 14.15 8.56 (3.35–13.90) 2.86 (−2.39–8.11) 0.285 Overall 81.16 ± 11.80 77.66 ± 14.36 3.27 (0.63–5.91) 0.015 b 0.019 KOOS- activities of daily living (ADL) Baseline 80.17 ± 9.75 80.42 ± 12.96 −0.92 (−4.74 to 3.91) 0.708 3-month 89.73 ± 11.27 9.63 (4.84–14.42) 85.15 ± 12.90 4.73 (−0.11–8.59) 4.00 (−0.85–8.80) 0.106 6-month 89.15 ± 9.23 8.99 (4.20–13.77) 83.16 ± 14.43 2.74 (−2.11–7.64) 5.30 (0.45–10.16) 0.032 b 12-month 87.45 ± 10.71 7.28 (2.72–12.30) 83.39 ± 14.11 3.20 (−1.65–8.04) 3.40 (−1.43–8.22) 0.167 Overall 86.64 ± 10.89 83.03 ± 13.60 2.94 (0.51–5.36) 0.018 b 0.019 (Continued on the following page) Frontiers in Physiology 08 frontiersin.org"
+          }
+        ],
+        "title": "Effectiveness of multimodal active physiotherapy for chronic knee pain: a 12-month randomized controlled trial follow-up study",
+        "partial": true,
+        "fileHash": "8cbafaf96ec97c7de7ce00b6216ec0357413eacc7ab8b7e0e6dfaf600a5cae95",
+        "filename": "frontiers-1451345.pdf",
+        "articleId": null,
+        "totalPages": 14
+      }
+    ],
+    "version": 1
+  },
+  "pilot": {
+    "date": "2026-12-07",
+    "promptVersion": "reading.results.v7-compact-source-review",
+    "functionalCommit": "87e374e3ced89b85a0c6a57c5143ac352901009a",
+    "deploymentId": "dpl_7X6ridDNgFCP7o9ZLMzpehDkRwBG",
+    "completedCases": [
+      "0295645",
+      "0239429",
+      "bmc-03790",
+      "frontiers-1451345",
+      "0294302",
+      "0229783"
+    ],
+    "remainingCases": [
+      "0303594"
+    ],
+    "operations": [
+      {
+        "case": "0295645",
+        "operationId": "60e495ce-af3c-46de-b38b-d334f11cf13b",
+        "totalTokens": 4792,
+        "costUsd": 0.000682
+      },
+      {
+        "case": "0239429",
+        "operationId": "380bca38-6c19-4517-a0f1-c05c9c97303d",
+        "totalTokens": 4258,
+        "costUsd": 0.000568
+      },
+      {
+        "case": "bmc-03790",
+        "operationId": "2f9ba677-421c-43af-b0ec-d03d94deee22",
+        "totalTokens": 3760,
+        "costUsd": 0.000557
+      },
+      {
+        "case": "frontiers-1451345",
+        "operationId": "953225d4-ebcb-49a0-88c3-c55edd1b9db7",
+        "totalTokens": 5125,
+        "costUsd": 0.00071
+      },
+      {
+        "case": "0294302",
+        "operationId": "527c5e24-2874-4979-887e-fb5ddd7d479d",
+        "totalTokens": 3869,
+        "costUsd": 0.000602
+      },
+      {
+        "case": "0229783",
+        "operationId": "5842ec91-54e7-4474-bb9e-b4274bdd8cb8",
+        "totalTokens": 5741,
+        "costUsd": 0.000781
+      }
+    ],
+    "failure": {
+      "case": "bmc-03790",
+      "operationId": "d8734251-9b6f-44ca-a27d-d3bc13e48d9f",
+      "errorName": "AI_NoObjectGeneratedError",
+      "inputTokens": 3308,
+      "outputTokens": 1097,
+      "debitedTokens": 0,
+      "estimatedCostRounded": 0.0009,
+      "retryCount": 1
+    },
+    "accessInterruption": {
+      "case": "0303594",
+      "httpStatus": 401,
+      "reason": "Vercel preview access expired; reload showed You Need Access. Existing connector regenerated preview access and QA Anthonny session recovered. No settings changed, no request sent to owner."
+    },
+    "capture": "Cloud Browser JSON downloaded with eleven pending proposals before reload. No edits/approvals. Both gait outcomes recovered; second OA group/n removed for wrong anchor. Meta-analysis was not executed before preview access expired. Preserve this incomplete iteration; do not substitute winning rows into another round."
+  }
+}
