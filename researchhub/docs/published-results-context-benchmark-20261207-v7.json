@@ -8,7 +8,9 @@
       "v7PromptAndSchemaChars": 17059,
       "reductionPercent": 31.8,
       "v71PromptAndSchemaChars": 19377,
-      "v71ReductionPercent": 22.5
+      "v71ReductionPercent": 22.5,
+      "v72PromptAndSchemaChars": 20664,
+      "v72ReductionPercent": 17.3
     },
     {
       "case": "0294302",
@@ -16,7 +18,9 @@
       "v7PromptAndSchemaChars": 12845,
       "reductionPercent": 31.6,
       "v71PromptAndSchemaChars": 14022,
-      "v71ReductionPercent": 25.4
+      "v71ReductionPercent": 25.4,
+      "v72PromptAndSchemaChars": 15309,
+      "v72ReductionPercent": 18.5
     },
     {
       "case": "0239429",
@@ -24,7 +28,9 @@
       "v7PromptAndSchemaChars": 13056,
       "reductionPercent": 32.9,
       "v71PromptAndSchemaChars": 14220,
-      "v71ReductionPercent": 26.9
+      "v71ReductionPercent": 26.9,
+      "v72PromptAndSchemaChars": 15507,
+      "v72ReductionPercent": 20.3
     },
     {
       "case": "0229783",
@@ -32,7 +38,9 @@
       "v7PromptAndSchemaChars": 13416,
       "reductionPercent": 37.4,
       "v71PromptAndSchemaChars": 14460,
-      "v71ReductionPercent": 32.5
+      "v71ReductionPercent": 32.5,
+      "v72PromptAndSchemaChars": 15747,
+      "v72ReductionPercent": 26.5
     },
     {
       "case": "0303594",
@@ -40,7 +48,9 @@
       "v7PromptAndSchemaChars": 12425,
       "reductionPercent": 29,
       "v71PromptAndSchemaChars": 13481,
-      "v71ReductionPercent": 22.9
+      "v71ReductionPercent": 22.9,
+      "v72PromptAndSchemaChars": 14768,
+      "v72ReductionPercent": 15.6
     },
     {
       "case": "bmc-03790",
@@ -48,7 +58,9 @@
       "v7PromptAndSchemaChars": 11677,
       "reductionPercent": 35,
       "v71PromptAndSchemaChars": 12390,
-      "v71ReductionPercent": 31
+      "v71ReductionPercent": 31,
+      "v72PromptAndSchemaChars": 13677,
+      "v72ReductionPercent": 23.9
     },
     {
       "case": "frontiers-1451345",
@@ -56,7 +68,9 @@
       "v7PromptAndSchemaChars": 13189,
       "reductionPercent": 38.9,
       "v71PromptAndSchemaChars": 13905,
-      "v71ReductionPercent": 35.5
+      "v71ReductionPercent": 35.5,
+      "v72PromptAndSchemaChars": 15192,
+      "v72ReductionPercent": 29.6
     }
   ],
   "review": {

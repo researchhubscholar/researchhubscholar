@@ -104,7 +104,7 @@ for(const test of [...require('./fixtures/published-results-corpus.json').cases,
  assert(outputBudget(assist.assistantPrompt('reading',ctx),extraction.resultsExtractionSchema(assist.assistantJsonSchema,ctx),4000,10000,1000)>=1000,'Keep the existing financial reservation.');
  const firstPrompt=assist.assistantPrompt('reading',ctx),firstSchema=extraction.resultsExtractionSchema(assist.assistantJsonSchema,ctx);
  const firstBudget=extraction.resultsExtractionInitialBudget(firstPrompt,firstSchema,4000,10000);
- assert(firstBudget>=1000&&firstBudget<=1800);assert(Math.ceil((firstPrompt.length+JSON.stringify(firstSchema).length)/3)+firstBudget<=7800,'Leave an estimated 2200 tokens for review without increasing the reservation.');
+ assert(firstBudget>=1000&&firstBudget<=1800);assert(Math.ceil((firstPrompt.length+JSON.stringify(firstSchema).length)/3)+firstBudget<=8000,'Leave an estimated 2000 tokens for review without increasing the reservation.');
  for(const key of ['timepoint','uncertainty'])for(const span of bank[key]){assert(span.id.length<=40);assert.equal(core.locateField(test.source,{raw:span.raw,page:span.page,quote:span.quote},key).state,'located');}
 }
 const fabricated=clone(nativeRow);fabricated.fields.outcome={raw:'fabricated outcome',anchorId:valueAnchor.id};

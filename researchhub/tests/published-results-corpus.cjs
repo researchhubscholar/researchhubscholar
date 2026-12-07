@@ -96,4 +96,7 @@ assert.deepEqual([v7Completed.receivedRows,v7Completed.matchingPresent,v7Complet
 assert.equal(evaluate({cases:[...corpus.cases,...external.cases]},v7Partial.workspace).totals.unproposedPresent,6,'An access-interrupted missing paper must not count as correct abstention.');
 assert.equal(v7Partial.pilot.failure.errorName,'AI_NoObjectGeneratedError');assert.equal(v7Partial.pilot.failure.retryCount,1);
 assert(v7Partial.workspace.results.filter(row=>row.studyId==='10.1371/journal.pone.0295645').every(row=>row.fields.outcome.raw==='running pain'));
+const v71Partial=require('./fixtures/published-results-live-pilot-20261207-v71-partial.json');
+const v71Score=evaluate({cases:corpus.cases.filter(test=>v71Partial.pilot.completedCases.includes(test.id))},v71Partial.workspace).totals;
+assert.deepEqual([v71Score.receivedRows,v71Score.matchingPresent,v71Score.conflicting,v71Score.unsupported],[3,12,2,0],'Retain a literally supported estimate from the wrong table as a semantic conflict, not a correct extraction.');
 console.log('PASS: fixed five-paper tuning corpus and two additional CC BY publishers, literal references, field-level agreement, missing rows, wrong n/median/page and bounded warnings.');
