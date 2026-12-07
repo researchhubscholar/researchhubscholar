@@ -30,7 +30,7 @@ assert.throws(()=>assist.validateAssistRequest({feature:'reading',projectId,cont
 const request=assist.validateAssistRequest({feature:'reading',projectId,context:{...context,untrustedExtra:'DROP TABLE'}});
 assert.equal(request.context.task,'results_extraction');assert.equal(request.context.untrustedExtra,undefined);
 assert(assist.assistantPrompt('reading',request.context).includes('resultado permanece pendente') || assist.assistantPrompt('reading',request.context).includes('resultado permanece'));
-const schema=extraction.resultsExtractionSchema(assist.assistantJsonSchema);
+const schema=extraction.resultsExtractionSchema(assist.assistantJsonSchema,context);
 assert.equal(schema.properties.recommendations.items.properties.content.type,'object');
 assert.equal(schema.properties.recommendations.items.properties.content.properties.results.maxItems,2);
 const normalized=extraction.normalizeResultsExtractionOutput(native);
@@ -51,6 +51,45 @@ assert.equal(anchored.results[0].fields.value.quote,valueAnchor.text);assert.equ
 const forgedAnchor=clone(nativeRow);forgedAnchor.fields.value.anchorId='p2000a999';
 const refusedAnchor=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([forgedAnchor])),context);
 assert.equal(refusedAnchor.results.length,0);assert.equal(refusedAnchor.rejectedFields[0].reason,'anchor_not_supplied');
+const {literalFieldSpans}=require('../lib/research-data/literal-spans.ts');
+const literalBank=literalFieldSpans(source),literalRow=clone(nativeRow);
+const selectedTime=literalBank.timepoint.find(span=>span.raw==='T 24');
+const selectedCI=literalBank.uncertainty.find(span=>span.raw==='− 5.1 to − 1.3');
+assert(selectedTime&&selectedCI,'The index must cover signed prose intervals, including sentence punctuation.');
+literalRow.fields.timepoint={spanId:selectedTime.id};literalRow.fields.uncertainty={spanId:selectedCI.id};
+const literal=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([literalRow])),context);
+assert.equal(literal.results[0].fields.uncertainty.raw,selectedCI.raw,'Resolve printed numbers without attaching a synthesized CI label.');
+assert.equal(literal.results[0].fields.timepoint.raw,'T 24');assert.equal(literal.results[0].fields.value.raw,'− 3.2');
+for(const key of ['timepoint','uncertainty'])assert.equal(core.locateField(source,literal.results[0].fields[key],key).state,'located');
+assert.equal(literal.spanSelections.length,2);
+const fieldSchema=schema.properties.recommendations.items.properties.content.properties.results.items.properties.fields.properties;
+for(const key of ['timepoint','uncertainty']){assert.deepEqual(fieldSchema[key].required,['spanId']);assert.equal(fieldSchema[key].additionalProperties,false);assert(!fieldSchema[key].properties.raw);assert(fieldSchema[key].properties.spanId.enum.includes(null));}
+assert(fieldSchema.uncertainty.properties.spanId.enum.includes(selectedCI.id));assert(!fieldSchema.timepoint.properties.spanId.enum.includes(selectedCI.id));
+for(const badId of [selectedTime.id,'u:foreign-publication:1:1:1']){
+ const invalid=clone(literalRow);invalid.fields.uncertainty={spanId:badId};
+ const refused=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([invalid])),context);
+ assert.equal(refused.results[0].fields.uncertainty.raw,null);assert.equal(refused.results[0].fields.value.raw,'− 3.2');
+ assert.equal(refused.rejectedFields[0].reason,'literal_span_not_supplied');
+}
+const changedText={...context,source:{...source,pages:source.pages.map(page=>({...page,text:page.text+' Source edited.'}))}};
+assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([literalRow])),changedText).results[0].fields.uncertainty.raw,null,'IDs cannot silently resolve against edited text.');
+const damagedSource={...source,pages:[{page:1,text:'Subgroup medium-term (> 8 weeks to � 16 weeks), short-term (� 8 weeks). Week 24. Média 3.1 (2.9–3.4), DP = 0.8. Seguimiento a 12 meses; pós-intervenção.'}]};
+const damaged=literalFieldSpans(damagedSource);
+assert(damaged.timepoint.some(span=>span.raw==='medium-term'));assert(damaged.timepoint.some(span=>span.raw==='12 meses'));assert(damaged.timepoint.some(span=>span.raw==='pós-intervenção'));
+assert(!damaged.timepoint.some(span=>/8 weeks|16 weeks|�/.test(span.raw)),'Do not offer either a damaged definition or its isolated bounds.');
+assert(damaged.issues.some(issue=>issue.raw==='> 8 weeks to � 16 weeks'));
+assert(damaged.uncertainty.some(span=>span.raw==='(2.9–3.4)'));assert(!damaged.uncertainty.some(span=>span.raw==='2.9–3.4'),'Avoid duplicate candidates nested inside a bracketed interval.');
+assert(damaged.uncertainty.some(span=>span.raw==='0.8'));
+const damagedResult=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([{...nativeRow,fields:{...nativeFields,value:{raw:'3.1',anchorId:'p1a1'},timepoint:{spanId:damaged.timepoint.find(span=>span.raw==='medium-term').id},uncertainty:{spanId:null}}}])),{...context,source:damagedSource});
+for(const language of ['pt-BR','es'])assert(extraction.extractionVerificationWarnings(damagedResult,language).some(w=>w.includes('> 8 weeks to � 16 weeks')&&w.includes('Página 1')));
+assert.throws(()=>extraction.validateResultsExtraction({...context,source:{...source,pages:[{page:1,text:'SD = 0.8; '.repeat(513)}]}}),/menos páginas/,'Reject an oversized candidate bank before the API reserves a wallet.');
+const {equivalent}=require('../scripts/evaluate-published-results.cjs'),{outputBudget}=require('../lib/ai/structured-output.ts');
+for(const test of [...require('./fixtures/published-results-corpus.json').cases,...require('./fixtures/published-results-external-corpus-20261207.json').cases]){
+ const bank=literalFieldSpans(test.source),ctx={...context,source:test.source,objective:test.objective};
+ for(const row of test.expected)for(const key of ['timepoint','uncertainty'])if(row.fields[key].raw!==null)assert(bank[key].some(span=>equivalent(key,{raw:span.raw},row.fields[key],test.id)),`${test.id}:${key} must have a literal candidate before making a provider call.`);
+ assert(outputBudget(assist.assistantPrompt('reading',ctx),extraction.resultsExtractionSchema(assist.assistantJsonSchema,ctx),4000,10000,1000)>=1000,'Keep the existing financial reservation.');
+ for(const key of ['timepoint','uncertainty'])for(const span of bank[key]){assert(span.id.length<=40);assert.equal(core.locateField(test.source,{raw:span.raw,page:span.page,quote:span.quote},key).state,'located');}
+}
 const fabricated=clone(nativeRow);fabricated.fields.outcome={raw:'fabricated outcome',anchorId:valueAnchor.id};
 assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([fabricated])),context).results[0].fields.outcome.raw,null);
 const longSource={...source,pages:[{page:1,text:Array.from({length:1000},(_,i)=>`word${i}`).join(' ')}]};
