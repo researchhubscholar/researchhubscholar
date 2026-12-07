@@ -70,4 +70,10 @@ for(const test of external.cases){
  }
 }
 const externalReport=evaluate(external,externalWorkspace);assert.equal(externalReport.totals.expectedRows,4);assert.equal(externalReport.totals.matchingPresent,24);assert.equal(new Set(external.cases.map(test=>test.publisher)).size,2);
+const v5=require('./fixtures/published-results-live-pilot-20261207-v5.json');
+const v5Tuning=evaluate(corpus,v5.workspace).totals,v5External=evaluate(external,v5.workspace).totals;
+assert.deepEqual([v5Tuning.receivedRows,v5Tuning.matchingPresent,v5Tuning.omitted,v5Tuning.conflicting],[8,41,2,1]);
+assert.deepEqual([v5External.receivedRows,v5External.matchingPresent,v5External.omitted,v5External.conflicting],[4,24,0,0]);
+assert(v5.workspace.results.every(row=>row.review.status==='pending'));assert.equal(v5.pilot.additionalAnchorReviewCalls,0);
+assert.equal(v5.workspace.results.length,12);assert.equal(new Set(v5.workspace.results.map(row=>row.operationId)).size,7);
 console.log('PASS: fixed five-paper tuning corpus and two additional CC BY publishers, literal references, field-level agreement, missing rows, wrong n/median/page and bounded warnings.');

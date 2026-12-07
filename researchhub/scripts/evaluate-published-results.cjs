@@ -50,7 +50,7 @@ function evaluate(corpus, workspace) {
     totals.receivedRows += rows.length; totals.extraRows += unused.length;
     return { id: test.id, doi: test.doi, received: rows.length, extra: unused.length, details, reviewNotes: test.reviewNotes };
   });
-  return { scope: 'Agreement with fixed reference before manual corrections; five-article pilot, AI-assisted visual reference, not independent expert validation. Text equivalence is conservative and requires review of discrepancies.', totals, cases };
+  return { scope: 'Agreement with fixed reference before manual corrections; AI-assisted visual reference, not independent expert validation. Text equivalence is conservative and requires review of discrepancies.', totals, cases };
 }
 module.exports = { evaluate, equivalent };
 if (require.main === module) {
