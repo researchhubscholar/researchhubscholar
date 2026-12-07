@@ -99,4 +99,42 @@ assert(v7Partial.workspace.results.filter(row=>row.studyId==='10.1371/journal.po
 const v71Partial=require('./fixtures/published-results-live-pilot-20261207-v71-partial.json');
 const v71Score=evaluate({cases:corpus.cases.filter(test=>v71Partial.pilot.completedCases.includes(test.id))},v71Partial.workspace).totals;
 assert.deepEqual([v71Score.receivedRows,v71Score.matchingPresent,v71Score.conflicting,v71Score.unsupported],[3,12,2,0],'Retain a literally supported estimate from the wrong table as a semantic conflict, not a correct extraction.');
+const v72=require('./fixtures/published-results-live-pilot-20261207-v72.json');
+const v72Repeat=require('./fixtures/published-results-live-pilot-20261207-v72-repeat.json');
+const finalReference={cases:[...corpus.cases,...external.cases]};
+const finalAgreement=require('../docs/published-results-agreement-20261207-v72.json');
+const finalScore=evaluate(finalReference,v72.workspace);
+assert.deepEqual(finalScore,finalAgreement.combined,'Archive must equal evaluation of the untouched primary proposals.');
+assert.deepEqual([finalScore.totals.receivedRows,finalScore.totals.matchingPresent,finalScore.totals.matchingNull],[12,68,4]);
+for(const key of ['missingRows','extraRows','wrongMeasures','omitted','unproposedPresent','conflicting','unsupported','unproposedNull','unexpectedPresent'])assert.equal(finalScore.totals[key],0,key);
+assert.deepEqual(evaluate(corpus,v72.workspace),finalAgreement.tuning);
+assert.deepEqual(evaluate(external,v72.workspace),finalAgreement.additionalPublishers);
+const finalRepeat=evaluate({cases:corpus.cases.filter(test=>test.id==='0295645')},v72Repeat.workspace);
+assert.deepEqual(finalRepeat,finalAgreement.repeat);
+assert.deepEqual([finalRepeat.totals.receivedRows,finalRepeat.totals.matchingPresent,finalRepeat.totals.matchingNull],[2,10,2]);
+for(const round of [v72,v72Repeat]){
+ assert(round.workspace.results.every(row=>row.review.status==='pending'&&!row.review.contextConfirmed&&!row.review.missingConfirmed&&row.review.stamp===''));
+ assert.equal(round.pilot.reservationTokens,10000);assert.equal(round.pilot.model,'gpt-6-luna');
+ assert.equal(round.pilot.totalTokens,round.pilot.operations.reduce((total,op)=>total+op.totalTokens,0));
+ assert.equal(Number(round.pilot.operations.reduce((total,op)=>total+op.costUsd,0).toFixed(6)),round.pilot.totalCostUsd);
+ for(const op of round.pilot.operations){const ref=finalReference.cases.find(test=>test.id===op.case);const actual=round.workspace.results.filter(row=>row.operationId===op.operationId);assert.equal(actual.length,op.rows);assert(actual.every(row=>row.sourceId===ref.source.id&&row.objective===ref.objective));}
+ const audit=round.pilot.observedHistoryAudit;
+ assert.equal(audit.inputTokens+audit.outputTokens,round.pilot.operations[0].totalTokens);
+ assert.equal(audit.anchorReview.status,'completed');
+ assert.deepEqual(audit.anchorReview.decisions,[{row:2,field:'outcome',raw:'running pain',fromAnchorId:'p1a7',candidateIds:['p1a6','p1a5'],selectedAnchorId:'p1a6'}]);
+}
+assert.equal(new Set(v72.workspace.results.map(row=>row.operationId)).size,7);
+assert(v72Repeat.workspace.results.every(row=>!v72.workspace.results.some(primary=>primary.operationId===row.operationId)),'Repeat stays separate from the primary round.');
+const recovered=v72Repeat.pilot.historyRecovery;
+assert(v72Repeat.pilot.capture.includes('not the original downloaded backup'));
+const recoveredSource=v72Repeat.workspace.sources[0],normalizedPage=core.normalizeEvidence(recoveredSource.pages.find(page=>page.page===1).text);
+assert.equal(normalizedPage.length,recovered.sourceLength);
+for(const [index,row] of recovered.compactRepeat.results.entries())for(const key of core.evidenceFields){
+ const field=row.fields[key],actual=v72Repeat.workspace.results[index].fields[key];
+ assert.equal(actual.raw,field.raw);assert.equal(actual.page,field.page);
+ assert.equal(actual.quote,field.raw===null?null:normalizedPage.slice(field.quoteStart,field.quoteStart+field.quoteLength));
+ if(field.raw!==null)assert.equal(core.locateField(recoveredSource,actual,key).state,'located');
+}
+assert.equal(finalAgreement.consumption.primary.totalTokens,36546);assert.equal(finalAgreement.consumption.baseline.totalTokens,53651);
+assert.equal(finalAgreement.consumption.tokenReductionPercent,31.88);assert.equal(finalAgreement.consumption.costReductionPercent,26.63);
 console.log('PASS: fixed five-paper tuning corpus and two additional CC BY publishers, literal references, field-level agreement, missing rows, wrong n/median/page and bounded warnings.');

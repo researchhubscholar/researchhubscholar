@@ -12,11 +12,11 @@
 
 ## Medida técnica e testes
 
-`docs/published-results-context-benchmark-20261207-v7.json` compara prompt + esquema com o commit v6 `ff69bf742de12d1dcfa32bb9abdcfb6453360be6`: 29,0% a 38,9% menos caracteres nos mesmos sete artigos. Caracteres não são tokens reais. O prompt/esquema da conferência da falha registrada cai de 4.227 para 3.136 caracteres.
+`docs/published-results-context-benchmark-20261207-v7.json` compara prompt + esquema com o commit v6 `ff69bf742de12d1dcfa32bb9abdcfb6453360be6`: a versão final v7.2 usa 15,6% a 29,6% menos caracteres nos mesmos sete artigos. Os 29,0% a 38,9% pertencem à v7 anterior, que não foi aprovada. Caracteres não são tokens reais. O prompt/esquema da conferência da falha registrada cai de 4.227 para 3.136 caracteres.
 
 Os testes reproduzem o uso anterior de 7.434 tokens de entrada + 613 de saída: a conferência compacta cabe no saldo e restaura `running pain` via escolha do candidato permitido. Também verificam preservação dos blocos completos e cobertura integral das páginas, mesmos raw/página/citação entre índices e IDs canônicos, recusa de fonte alterada, limite de orçamento, falha e consumo combinado, sem ampliar reserva. Os provedores desses testes são simulados.
 
-`npm run verify` passou: lint, TypeScript, 99 scripts, build e smoke; os testes específicos da nova reserva também passaram. Instalação e medição real pendentes neste registro. Repetir os sete objetivos fixos uma vez e o caso da omissão separadamente; preservar respostas, falhas e abstenções sem alterar gabaritos ou selecionar melhores linhas de rodadas diferentes.
+`npm run verify` passou na v7: lint, TypeScript, 99 scripts, build e smoke. Depois dos ajustes v7.1/v7.2, passaram os testes específicos, lint, TypeScript, build e smoke. A instalação e medição real da v7.2 estão concluídas abaixo. Respostas, falhas e abstenções anteriores foram preservadas; os gabaritos ficaram fixos e não houve seleção de melhores linhas entre rodadas.
 
 ## Iteração v7 preservada antes do ajuste
 
@@ -24,10 +24,45 @@ Commit `87e374e3ced89b85a0c6a57c5143ac352901009a`, preview READY `dpl_7X6ridDNgF
 
 BMC falhou na primeira tentativa com `AI_NoObjectGeneratedError`, 3.308 tokens de entrada + 1.097 de saída, custo registrado e zero tokens debitados. Uma repetição, sem alteração de código/pergunta, concluiu. A meta-análise não foi processada: a requisição retornou 401, e a recarga exibiu a barreira de proteção da Vercel. O conector existente renovou o acesso temporário; a sessão ResearchHub Anthonny foi recuperada. Não houve alteração de proteção ou pedido enviado ao proprietário.
 
-A versão v7.1 conserva os blocos completos e reforça a escolha de trechos próprios para cabeçalho de grupo/n. Os índices inteiros, a conferência compacta e a reserva permanecem. A versão v7 incompleta está em `tests/fixtures/published-results-live-pilot-20261207-v7-partial.json` e `docs/published-results-agreement-20261207-v7-partial.json`; não será combinada com melhores linhas de outra rodada. A próxima medição deve executar novamente os sete objetivos na v7.1.
+A versão v7.1 conservou os blocos completos e reforçou a escolha de trechos próprios para cabeçalho de grupo/n. Os índices inteiros, a conferência compacta e a reserva permaneceram. A versão v7 incompleta está em `tests/fixtures/published-results-live-pilot-20261207-v7-partial.json` e `docs/published-results-agreement-20261207-v7-partial.json`; não foi combinada com melhores linhas de outra rodada.
 
 ## Iteração v7.1 e decisão conservadora
 
 A v7.1 recuperou ambos os desfechos de corrida, com 5.317 tokens, mas a segunda operação propôs OR 0.55 e IC 0.45–0.71, de outra tabela, para o pedido que esperava 0.64 e 0.55–0.76. O apoio era literal e a escolha semântica estava errada: a conferência literal não prova pertinência. A rodada foi interrompida e preservada em `tests/fixtures/published-results-live-pilot-20261207-v71-partial.json`. Não declarar a extração aprovada.
 
-A v7.2 restaura integralmente as instruções científicas em português da v6, com apenas as alterações de sintaxe exigidas pela representação compacta. Mantém a sobreposição completa e a conferência adicional compacta. A margem estimada da primeira chamada fica em 2.000 tokens, suficiente no teste reproduzido da falha, com consumo real governando a chamada adicional e sem ampliar a reserva. Essa alteração comporta as instruções anteriores e a saída mínima de 1.000 tokens nos sete objetivos. Instalação e rodada completa da v7.2 pendentes neste registro.
+A v7.2 restaura integralmente as instruções científicas em português da v6, com apenas as alterações de sintaxe exigidas pela representação compacta. Mantém a sobreposição completa e a conferência adicional compacta. A margem estimada da primeira chamada fica em 2.000 tokens, suficiente no teste reproduzido da falha, com consumo real governando a chamada adicional e sem ampliar a reserva. Essa alteração comporta as instruções anteriores e a saída mínima de 1.000 tokens nos sete objetivos.
+
+## Instalado e validado no preview
+
+Commit funcional `70ca6118ffd8e21c9007a93ac3ceef7b1ecf1946`, deployment `dpl_HwcAcS8AchUYCzwvPqcj1792wPRg` verificado READY, sem destino de produção. Foram executados os sete objetivos fixos, com as mesmas páginas, perguntas e referências; depois, o caso de corrida foi repetido separadamente. Nenhum campo foi corrigido manualmente ou confirmado para melhorar a comparação.
+
+| Rodada | Propostas | Campos preenchidos concordantes | Vazios esperados preservados | Omissões / conflitos / sem apoio |
+| --- | ---: | ---: | ---: | ---: |
+| v6, sete artigos | 12/12 | 67/68 | 4/4 | 1 / 0 / 0 |
+| v7.2, cinco artigos anteriores | 8/8 | 44/44 | 4/4 | 0 / 0 / 0 |
+| v7.2, dois artigos adicionais | 4/4 | 24/24 | 0/0 | 0 / 0 / 0 |
+| v7.2, conjunto completo | 12/12 | 68/68 | 4/4 | 0 / 0 / 0 |
+| v7.2, repetição de corrida | 2/2 | 10/10 | 2/2 | 0 / 0 / 0 |
+
+Na rodada principal, a operação `381575fd-c07a-4777-94d4-37541622c473` acionou a conferência adicional: `running pain` da segunda comparação foi associado ao candidato permitido `p1a6`, em vez do bloco inicial `p1a7`. O histórico registra `anchorReview.status=completed`, 6.118 tokens de entrada e 576 de saída, total 6.694. Na repetição `57176fe1-db14-49a9-a350-7acfc5e7545d`, a mesma correção ocorreu novamente: 6.114 + 555 = 6.669 tokens. Não houve ampliação da reserva de 10 mil tokens nem troca do modelo `gpt-6-luna`.
+
+| Consumo dos sete artigos | v6 | v7.2 | Redução |
+| --- | ---: | ---: | ---: |
+| Tokens reais registrados | 53.651 | 36.546 | 31,88% |
+| Custo estimado em US$ | 0,007021 | 0,005151 | 26,63% |
+
+A comparação inclui as chamadas adicionais dentro de cada operação. A repetição é separada desses totais: 6.669 tokens e US$ 0,000889 estimados. O custo é a estimativa registrada, não uma fatura.
+
+Os arquivos `tests/fixtures/published-results-live-pilot-20261207-v72.json`, `tests/fixtures/published-results-live-pilot-20261207-v72-repeat.json` e `docs/published-results-agreement-20261207-v72.json` preservam a rodada, a repetição e a avaliação. Após limpeza do workspace, a cópia principal foi baixada novamente do projeto salvo. A cópia original da repetição não estava disponível: seus campos e citações exatos foram recuperados do histórico renderizado da geração, com posições na mesma página normalizada. O arquivo identifica expressamente essa reconstrução; não é apresentado como o backup original nem como uma nova execução de IA.
+
+O Cloud Browser confirmou novamente as sete fontes e 12 propostas salvas, todas pendentes. O acesso temporário ao preview protegido foi renovado pelo conector existente, sem alterar a proteção ou enviar solicitação ao proprietário. A recuperação e o arquivamento não executaram novas chamadas à IA.
+
+Após o arquivamento final, passaram novamente `published-results-corpus.cjs`, `published-results.cjs`, `published-results-api.cjs` e `published-results-interface.cjs`, além de `git diff --check`. As novas verificações comparam o relatório aos arquivos, preservam o histórico das rodadas que falharam, validam as citações recuperadas da repetição e impedem misturar operações ou alterar as perguntas fixas.
+
+## Limites e próxima etapa
+
+O resultado mede concordância com referências fixas conferidas visualmente com apoio de IA; não é validação independente por especialista nem estimativa de acurácia clínica geral. Foram pontuados seis campos: desfecho, grupo, momento, valor, n e incerteza. Unidade e ajuste não integram os 68 campos. Apoio literal não garante que toda associação entre linha, coluna, população e estimativa esteja correta.
+
+Continuam necessários a revisão humana das propostas, a distinção de subamostras de osteoartrite que aparecem com o mesmo rótulo de grupo na interface e o cuidado com inconsistências da publicação entre semanas e meses. O aviso específico dessa última inconsistência ainda não é automático. O símbolo ilegível na definição temporal da meta-análise permanece sinalizado, sem inventar desigualdade.
+
+Esta entrega está implementada, instalada e validada no piloto em preview. A integração ao manuscrito e a publicação em produção não foram realizadas. Próxima etapa: integrar somente resultados conferidos ao manuscrito, preservando fonte, página e decisão do pesquisador.

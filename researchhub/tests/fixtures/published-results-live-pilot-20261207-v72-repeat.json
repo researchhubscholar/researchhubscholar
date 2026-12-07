@@ -1,0 +1,349 @@
+{
+  "format": "researchhub-published-evidence",
+  "version": 1,
+  "workspace": {
+    "version": 1,
+    "sources": [
+      {
+        "id": "pdf:46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124:1-2:7612",
+        "doi": "10.1371/journal.pone.0295645",
+        "kind": "pdf",
+        "pages": [
+          {
+            "page": 1,
+            "text": "RESEARCH ARTICLE Effects of two gait retraining programs on pain, function, and lower limb kinematics in runners with patellofemoral pain: A randomized controlled trial Jose ́ Roberto de Souza Ju ́ nior ID 1 * , Pedro Henrique Reis Rabelo 2 , Thiago Vilela Lemos 2,3 , Jean-Francois Esculier 4,5 , Glauber Marques Paraizo Barbosa 6 , Jo ã o Paulo Chieregato Matheus 1 1 Graduate Program of Sciences and Technologies in Health, University of Brası ́lia, Brası ́lia, Federal District, Brazil, 2 Moving Physical Therapy, Goia ˆnia, Goia ́s, Brazil, 3 Department of Physical Therapy, State University of Goia ́s, Goia ˆ nia, Goia ́ s, Brazil, 4 The Running Clinic, Lac Beauport, Quebec, Canada, 5 Department of Physical Therapy, University of British Columbia, Vancouver, British Columbia, Canada, 6 Graduate Program of Sciences in Health, Federal University of Goia ́ s, Goia ˆ nia, Goia ́ s, Brazil * joserobertofisio@gmail.com Abstract Background Patellofemoral Pain (PFP) is one of the main injuries in runners. Consistent evidence sup- port strengthening programs to modulate symptoms, however, few studies investigated the effects of gait retraining programs. Objective To investigate the effects of two different two-week partially supervised gait retraining pro- grams on pain, function, and lower limb kinematics of runners with PFP. Methods Randomized controlled trial. Thirty runners were allocated to gait retraining groups focusing on impact (n = 10) or cadence (n = 10), or to a control group (n = 10). Impact group received guidance to reduce tibial acceleration by 50%, while cadence group was asked to increase cadence by 7.5–10%. The control group did not receive any intervention. Usual and running pain, knee function, and lower limb kinematics (contralateral pelvic drop, hip adduction, knee flexion, ankle dorsiflexion, tibia inclination, and foot inclination) were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 1 / 15 a1111111111 a1111111111 a1111111111 a1111111111 a1111111111 This is a Registered Report and may have an associated publication; please check the article page on the journal site for any related articles. OPEN ACCESS Citation: de Souza Ju ́nior JR, Rabelo PHR, Lemos TV, Esculier J-F, Barbosa GMP, Matheus JPC (2024) Effects of two gait retraining programs on pain, function, and lower limb kinematics in runners with patellofemoral pain: A randomized controlled trial. PLoS ONE 19(1): e0295645. https://doi.org/10.1371/journal.pone.0295645 Editor: Shahnawaz Anwer, The Hong Kong Polytechnic University, HONG KONG Received: April 12, 2023 Accepted: September 27, 2023 Published: January 10, 2024 Copyright: © 2024 de Souza Ju ́nior et al. This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited. Data Availability Statement: All relevant data are within the paper and its Supporting Information files. Funding: JRSJ received scholarship from Coordenac ̧ ã o de Aperfeic ̧oamento de Pessoal de Nı ́vel Superior – Brasil (CAPES) – Finance Code 001. The funders had no role in study design, data"
+          },
+          {
+            "page": 2,
+            "text": "impact group had greater improvements in knee function compared to no intervention at T 2 (Impact x Control–MD 10.8, 95% CI 1.0 to 20.6, p = 0.027). No between-group differences in usual pain and lower limb kinematics were found (p > 0.05). Conclusion Compared to no intervention, both programs were more effective in improving running pain six months after the protocol. The program focused on impact was more effective in improv- ing knee function immediately after the intervention. Clinical trial registry number: RBR-8yb47v Introduction Patellofemoral pain (PFP) can be defined as pain around or behind the patella during func- tional activities that load the patellofemoral joint (e.g., jogging, running, squatting, hopping/ jumping) [1]. It has a prevalence of 29% in adolescents [2], 23% in the general population [2], and 5.5% in runners [3], being one of the main overuse injuries in this sport. In addition, the poor long-term prognosis must be highlighted, 55% of the patients experience unfavorable recovery over 3 months [4], 40% over 12 months [4], and 57% over 5 to 8 years [5]. Interventions that focus on hip and knee-targeted exercises and running biomechanics have been used to manage patients with PFP [6, 7]. Consistent evidence supports that exercise therapy has positive effects on usual pain, pain during activity, and functional ability in the short and long term compared to a control strategy (e.g. no intervention, placebo) [6]. How- ever, only one randomized controlled trial (RCT) provided evidence about the effects of changes in running technique (gait retraining) on clinical outcomes compared with no inter- vention in runners with PFP [8]. A two-week supervised program to change the foot strike pat- tern from rearfoot strike to forefoot strike was applied and runners with PFP presented a reduction in usual pain immediately and one month after the protocol [8]. Unfortunately, the strategy used may not be suitable for all participants. Transitioning to a non-rearfoot strike was associated with reduced peak knee flexion, knee flexion excursion, peak knee extensor moment, and patellofemoral joint (PFJ) stress [9]; at the same time, increases in ankle excursion, plantar flexor moment, eccentric power, negative work, and axial contact force were also reported [9, 10]. These findings suggest that a rapid increase in absorbed ankle energy could represent a potential risk for ankle injuries, especially at the Achilles tendon [10]. In fact, two runners changing to a forefoot strike (25%) in a previous RCT reported ankle soreness at the one-month follow-up [8]. The use of feedback to decrease tibial acceleration [11, 12] and to increase cadence [13–17] may be safer alternatives. A two-week supervised program with feedback on tibial acceleration reduced loading rates in healthy subjects immediately after the protocol [11, 12] and results were maintained through one year [12]. Also, a 62% lower occurrence of running injury was found after a two-week supervised gait retraining program with visual feedback on average vertical loading rate [18]. While PFP was one of the main injuries in the control group (29%), participants that performed the gait retraining program presented mainly Achilles tendinitis (18%) and calf strain (18%) [18]. About cadence, an increase of 5–10% promoted a reduction in peak knee flexion, knee work, peak knee extensor moment, and peak PFJ stress [19]. Additionally, a reduction in vari- ables of the hip (i.e., peak hip adduction and hip work) and ankle (i.e., foot strike angle, PLOS ONE Effects of two gait retraining programs in runners with patellofemoral pain PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 2 / 15 collection and analysis, decision to publish, or preparation of the manuscript. Competing interests: The authors have declared that no competing interests exist."
+          }
+        ],
+        "title": "Effects of two gait retraining programs on pain, function, and lower limb kinematics in runners with patellofemoral pain: A randomized controlled trial",
+        "partial": true,
+        "fileHash": "46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124",
+        "filename": "0295645.pdf",
+        "articleId": null,
+        "totalPages": 15
+      }
+    ],
+    "results": [
+      {
+        "id": "57176fe1-db14-49a9-a350-7acfc5e7545d:1",
+        "sourceId": "pdf:46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124:1-2:7612",
+        "studyId": "10.1371/journal.pone.0295645",
+        "objective": "Extraia as duas diferenças de dor durante corrida em T 24, separando Impact x Control e Cadence x Control, com respectivos intervalos. Não use n de alocação como n analisado no seguimento.",
+        "measure": "effect",
+        "fields": {
+          "outcome": {
+            "raw": "running pain",
+            "page": 1,
+            "quote": "knee flexion, ankle dorsiflexion, tibia inclination, and foot inclination) were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001;"
+          },
+          "group": {
+            "raw": "Impact x Control",
+            "page": 1,
+            "quote": "knee flexion, ankle dorsiflexion, tibia inclination, and foot inclination) were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001;"
+          },
+          "timepoint": {
+            "raw": "T 24",
+            "page": 1,
+            "quote": ") were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion "
+          },
+          "value": {
+            "raw": "− 3.2",
+            "page": 1,
+            "quote": "knee flexion, ankle dorsiflexion, tibia inclination, and foot inclination) were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001;"
+          },
+          "denominator": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "unit": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "uncertainty": {
+            "raw": "− 5.1 to − 1.3",
+            "page": 1,
+            "quote": "ents in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS "
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "57176fe1-db14-49a9-a350-7acfc5e7545d",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "57176fe1-db14-49a9-a350-7acfc5e7545d:2",
+        "sourceId": "pdf:46dedef50adc1baedd754bca56c13963b757408858a4abe90f9958cb10cad124:1-2:7612",
+        "studyId": "10.1371/journal.pone.0295645",
+        "objective": "Extraia as duas diferenças de dor durante corrida em T 24, separando Impact x Control e Cadence x Control, com respectivos intervalos. Não use n de alocação como n analisado no seguimento.",
+        "measure": "effect",
+        "fields": {
+          "outcome": {
+            "raw": "running pain",
+            "page": 1,
+            "quote": "knee flexion, ankle dorsiflexion, tibia inclination, and foot inclination) were evaluated before (T 0 ), immediately after the intervention (T 2 ), and six months after the protocol (T 24 ). Results A significant group x time interaction was found for running pain (p = 0.010) and knee func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001;"
+          },
+          "group": {
+            "raw": "Cadence x Control",
+            "page": 1,
+            "quote": "compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 1 / 15 a1111111111 a1111111111 a1111111111 a1111111111 a1111111111 This is a Registered Report and may have an associated publication; please check the article page on the journal site for any"
+          },
+          "timepoint": {
+            "raw": "T 24",
+            "page": 1,
+            "quote": "func- tion (p = 0.019). Both programs had greater improvements in running pain compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 9"
+          },
+          "value": {
+            "raw": "− 2.9",
+            "page": 1,
+            "quote": "compared to no intervention at T 24 (Impact x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10, 2024 1 / 15 a1111111111 a1111111111 a1111111111 a1111111111 a1111111111 This is a Registered Report and may have an associated publication; please check the article page on the journal site for any"
+          },
+          "denominator": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "unit": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          },
+          "uncertainty": {
+            "raw": "− 4.8 to − 1.0",
+            "page": 1,
+            "quote": "ct x Control—mean difference (MD) − 3.2, 95% CI − 5.1 to − 1.3, p = 0.001; Cadence x Control—MD − 2.9, 95% CI − 4.8 to − 1.0, p = 0.002). Participants of the PLOS ONE PLOS ONE | https://doi.org/10.1371/journal.pone.0295645 January 10,"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "57176fe1-db14-49a9-a350-7acfc5e7545d",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      }
+    ]
+  },
+  "pilot": {
+    "date": "2026-12-07",
+    "promptVersion": "reading.results.v7.2-preserved-scientific-rules",
+    "functionalCommit": "70ca6118ffd8e21c9007a93ac3ceef7b1ecf1946",
+    "deploymentId": "dpl_HwcAcS8AchUYCzwvPqcj1792wPRg",
+    "model": "gpt-6-luna",
+    "reservationTokens": 10000,
+    "completedCases": [
+      "0295645"
+    ],
+    "remainingCases": [],
+    "capture": "Separate live repeat, identical source and question, no manual corrections or approvals. Original browser backup lost during scratch cleanup. Recovered from the saved generation detail: rendered grounded fields and exact citation offsets into the unchanged normalized page. Reconstructed pending rows using extractionRows; this is a history recovery, not the original downloaded backup and not a new AI run.",
+    "operations": [
+      {
+        "case": "0295645",
+        "operationId": "57176fe1-db14-49a9-a350-7acfc5e7545d",
+        "totalTokens": 6669,
+        "costUsd": 0.000889,
+        "rows": 2
+      }
+    ],
+    "totalTokens": 6669,
+    "totalCostUsd": 0.000889,
+    "observedHistoryAudit": {
+      "operationId": "57176fe1-db14-49a9-a350-7acfc5e7545d",
+      "promptVersion": "reading.results.v7.2-preserved-scientific-rules",
+      "model": "gpt-6-luna",
+      "inputTokens": 6114,
+      "outputTokens": 555,
+      "anchorReview": {
+        "status": "completed",
+        "providerId": "resp_035081254295b89a016b16ca56c74c87d288275f523c4bd0db",
+        "decisions": [
+          {
+            "row": 2,
+            "field": "outcome",
+            "raw": "running pain",
+            "fromAnchorId": "p1a7",
+            "candidateIds": [
+              "p1a6",
+              "p1a5"
+            ],
+            "selectedAnchorId": "p1a6"
+          }
+        ]
+      }
+    },
+    "historyRecovery": {
+      "operationId": "57176fe1-db14-49a9-a350-7acfc5e7545d",
+      "sourceLength": 3727,
+      "compactRepeat": {
+        "results": [
+          {
+            "measure": "effect",
+            "fields": {
+              "outcome": {
+                "raw": "running pain",
+                "page": 1,
+                "quoteStart": 1804,
+                "quoteLength": 480
+              },
+              "group": {
+                "raw": "Impact x Control",
+                "page": 1,
+                "quoteStart": 1804,
+                "quoteLength": 480
+              },
+              "timepoint": {
+                "raw": "T 24",
+                "page": 1,
+                "quoteStart": 1877,
+                "quoteLength": 224
+              },
+              "value": {
+                "raw": "− 3.2",
+                "page": 1,
+                "quoteStart": 1804,
+                "quoteLength": 480
+              },
+              "denominator": {
+                "raw": null,
+                "page": null,
+                "quote": null
+              },
+              "unit": {
+                "raw": null,
+                "page": null,
+                "quote": null
+              },
+              "uncertainty": {
+                "raw": "− 5.1 to − 1.3",
+                "page": 1,
+                "quoteStart": 2148,
+                "quoteLength": 234
+              },
+              "adjustment": {
+                "raw": null,
+                "page": null,
+                "quote": null
+              }
+            }
+          },
+          {
+            "measure": "effect",
+            "fields": {
+              "outcome": {
+                "raw": "running pain",
+                "page": 1,
+                "quoteStart": 1804,
+                "quoteLength": 480
+              },
+              "group": {
+                "raw": "Cadence x Control",
+                "page": 1,
+                "quoteStart": 2169,
+                "quoteLength": 473
+              },
+              "timepoint": {
+                "raw": "T 24",
+                "page": 1,
+                "quoteStart": 2090,
+                "quoteLength": 224
+              },
+              "value": {
+                "raw": "− 2.9",
+                "page": 1,
+                "quoteStart": 2169,
+                "quoteLength": 473
+              },
+              "denominator": {
+                "raw": null,
+                "page": null,
+                "quote": null
+              },
+              "unit": {
+                "raw": null,
+                "page": null,
+                "quote": null
+              },
+              "uncertainty": {
+                "raw": "− 4.8 to − 1.0",
+                "page": 1,
+                "quoteStart": 2210,
+                "quoteLength": 234
+              },
+              "adjustment": {
+                "raw": null,
+                "page": null,
+                "quote": null
+              }
+            }
+          }
+        ],
+        "discarded": 0,
+        "clearedFields": 0,
+        "verification": "literal_in_supplied_text",
+        "rejectedFields": [],
+        "spanSelections": [
+          {
+            "row": 1,
+            "field": "timepoint",
+            "spanId": "t:46dedef51j2hgqk:1:1987:4"
+          },
+          {
+            "row": 1,
+            "field": "uncertainty",
+            "spanId": "u:46dedef51j2hgqk:1:2258:14"
+          },
+          {
+            "row": 2,
+            "field": "timepoint",
+            "spanId": "t:46dedef51j2hgqk:1:2200:4"
+          },
+          {
+            "row": 2,
+            "field": "uncertainty",
+            "spanId": "u:46dedef51j2hgqk:1:2320:14"
+          }
+        ],
+        "sourceIssues": [],
+        "anchorReview": {
+          "status": "completed",
+          "providerId": "resp_035081254295b89a016b16ca56c74c87d288275f523c4bd0db",
+          "decisions": [
+            {
+              "row": 2,
+              "field": "outcome",
+              "raw": "running pain",
+              "fromAnchorId": "p1a7",
+              "candidateIds": [
+                "p1a6",
+                "p1a5"
+              ],
+              "selectedAnchorId": "p1a6"
+            }
+          ]
+        }
+      }
+    },
+    "note": "Agreement with AI-assisted visual reference, not independent expert validation. Keep pending. Preview only; no production release or manuscript handoff."
+  }
+}
