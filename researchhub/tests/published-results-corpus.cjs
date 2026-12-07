@@ -76,4 +76,18 @@ assert.deepEqual([v5Tuning.receivedRows,v5Tuning.matchingPresent,v5Tuning.omitte
 assert.deepEqual([v5External.receivedRows,v5External.matchingPresent,v5External.omitted,v5External.conflicting],[4,24,0,0]);
 assert(v5.workspace.results.every(row=>row.review.status==='pending'));assert.equal(v5.pilot.additionalAnchorReviewCalls,0);
 assert.equal(v5.workspace.results.length,12);assert.equal(new Set(v5.workspace.results.map(row=>row.operationId)).size,7);
+const v6=require('./fixtures/published-results-live-pilot-20261207-v6.json'),v6Repeat=require('./fixtures/published-results-live-pilot-20261207-v6-repeat.json');
+const v6Report=evaluate({cases:[...corpus.cases,...external.cases]},v6.workspace);
+assert.deepEqual([v6Report.totals.receivedRows,v6Report.totals.matchingPresent,v6Report.totals.omitted,v6Report.totals.conflicting],[12,67,1,0]);
+assert.equal(v6Report.totals.matchingNull,4);assert.equal(v6Report.totals.unsupported,0);
+for(const test of v6Report.cases)for(const row of test.details)for(const key of ['timepoint','uncertainty'])assert(row.fields[key].status.startsWith('matching'),`${test.id}:${key}`);
+for(const reference of [...corpus.cases,...external.cases])for(const row of v6.workspace.results.filter(row=>row.sourceId===reference.source.id))assert.equal(row.objective,reference.objective,'Live questions and references stay fixed.');
+const repeated=evaluate({cases:corpus.cases.filter(test=>['0229783','0303594'].includes(test.id))},v6Repeat.workspace);
+assert.equal(repeated.totals.matchingPresent,18);assert.equal(repeated.totals.omitted,0);assert.equal(repeated.totals.conflicting,0);assert.equal(repeated.totals.unsupported,0);
+assert(v6.workspace.results.every(row=>row.review.status==='pending'));assert(v6Repeat.workspace.results.every(row=>row.review.status==='pending'));
+assert.equal(new Set(v6.workspace.results.map(row=>row.operationId)).size,7);assert.equal(new Set(v6Repeat.workspace.results.map(row=>row.operationId)).size,2);
+assert(v6Repeat.workspace.results.every(row=>!v6.workspace.results.some(primary=>primary.operationId===row.operationId)),'Keep repeat results separate; do not select better rows across rounds.');
+assert.equal(v6.pilot.observedHistoryAudit.anchorReview.status,'skipped_budget');assert.equal(v6Repeat.pilot.observedHistoryAudit.anchorReview.status,'completed');
+assert.equal(v6Repeat.pilot.observedHistoryAudit.anchorReview.decisions[0].selectedAnchorId,'p13a7');
+assert(v6.workspace.results.filter(row=>row.studyId==='10.1371/journal.pone.0303594').every(row=>row.extractionWarnings.some(w=>w.includes('> 8 weeks to � 16 weeks'))));
 console.log('PASS: fixed five-paper tuning corpus and two additional CC BY publishers, literal references, field-level agreement, missing rows, wrong n/median/page and bounded warnings.');

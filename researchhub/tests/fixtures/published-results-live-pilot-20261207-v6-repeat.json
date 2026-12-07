@@ -1,0 +1,280 @@
+{
+  "format": "researchhub-published-evidence",
+  "version": 1,
+  "workspace": {
+    "version": 1,
+    "sources": [
+      {
+        "id": "pdf:79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2:10-10:3198",
+        "kind": "pdf",
+        "title": "Improving osteoarthritis care by digital means - Effects of a digital self-management program after 24- or 48-weeks of treatment",
+        "filename": "0229783.pdf",
+        "fileHash": "79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2",
+        "articleId": null,
+        "doi": "10.1371/journal.pone.0229783",
+        "totalPages": 13,
+        "partial": true,
+        "pages": [
+          {
+            "page": 10,
+            "text": "mean would be expected, although the magnitude is uncertain. Only a randomized controlled trial can provide a specific answer to the degree of regression to the mean. Since results are based on a register of patients voluntarily choosing whether to report their outcomes and when to end treatment, reflecting clinical reality, some data is missing. Although the results suggest that those ending treatment do not importantly differ from included participants in terms of descriptive factors at baseline, for future studies it would be of value to interview and follow those ending treatment, and their OA-related outcomes. Spe- cifically, it would be valuable due to the current program being continuous and having no defined ending. The participant sample was drawn from a register and inclusion criteria com- prised of a hip or knee OA diagnosis and having initiated treatment with a 70% adherence for the initial weeks, supporting generalisability. Hence, the sample should reflect the population to a greater extent than randomized controlled trials that commonly have more stringent inclusion criteria. Adding on, the 30 CST was instructed using a video and the patient thus performed the test accordingly without the supervision of a physiotherapist, hence the result from the measure should be interpreted with caution when compared to other studies. Finally, we could not control for other treatments undertaken by the participants during the study period, therefore use of concurrent non-pharmacological or pharmacological treatments may have influenced the results. The challenges and barriers of delivering exercise and education based self-management programmes to the growing OA population are substantial. Considering the positive results showed in this and previous studies, digital interventions may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 13.7 (13.2–14.2) 13 (6) 14.2 (13.4–14.9) 13 (6) Week 24 14.3 (13.7–14.8) 14 (6) 14.8 (13.9–15.5) 14 (7) 48-week sub-sample (n = 138) Knee OA (n = 78) Hip OA (n = 60) Pain Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3) 3.4 (2.8–3.9) 3 (3) Week 48 3.2 (2.7–3.8) 3 (4) 3.8 (3.1–4.4) 4 (4) Physical function Baseline 10.3 (9.6–10.9) 10 (4) 11.1 (10.2–12.1) 11 (4) Week 12 13.7 (12.8–14.6) 14 (5) 14.6 (13.5–15.7) 14 (6) Week 24 15.1 (13.9–16.3) 15 (6) 15.4 (14.1–16.7) 15 (7) Week 48 14.4 (13.1–15.7) 14 (6) 14.9 (13.7–16.2) 15 (5) a Measured using the Numerical Rating Scale (NRS 0–10). https://doi.org/10.1371/journal.pone.0229783.t003 PLOS ONE Long-term effect of digital OA treatment PLOS ONE | https://doi.org/10.1371/journal.pone.0229783 March 4, 2020 10 / 13"
+          }
+        ]
+      },
+      {
+        "id": "pdf:12db05780004e2e9376f4a0f319625d30678180d0c60eeec646583c2b76ff427:13-13:3162",
+        "kind": "pdf",
+        "title": "A META analysis and systematic review of the effects of exercise interventions on middle-aged and elderly patients with depression",
+        "filename": "0303594.pdf",
+        "fileHash": "12db05780004e2e9376f4a0f319625d30678180d0c60eeec646583c2b76ff427",
+        "articleId": null,
+        "doi": "10.1371/journal.pone.0303594",
+        "totalPages": 23,
+        "partial": true,
+        "pages": [
+          {
+            "page": 13,
+            "text": "value of -0.92. This resulted in a P-value of 0.381 and a 95% confidence interval from -3.47215 to 1.447811, which, again, encompasses the null value, as illustrated in Fig 5 These statistical findings provide robust evidence against the presence of publication bias in our dataset. Despite the initial visual trend observed in Egger’s publication bias plot suggesting that smaller studies might report larger effect sizes, the statistical analysis using Egger’s test did not confirm the significance of this trend. Consequently, we can assert with greater confidence that our analysis is not marred by significant publication bias. This enhances the reliability of our results, suggesting that the studies included in our meta-analysis represent a comprehensive sample. It implies that our findings are less likely to be influenced by systematic biases or the exclusion of unpublished research. This assurance of minimal publication bias reinforces the credibility of our meta-analysis, affirming its contribution to the understanding of exercise interventions in middle-aged and older patients with depression. 3.4.4 Subgroup analysis. In this investigation, we meticulously structured subgroups to dissect four pivotal aspects of the exercise regimen: the format (individual versus collective), the nature of the exercise intervention, the length of each exercise session, and the overall span of the intervention (refer to Table 2 for detailed categorization). The exercise interventions were categorized into distinct series: Balance Series, Vitality Aerobic Series, Strength Building Series, and the cutting-edge Interactive Science and Technology Fitness Series. Furthermore, the exercise session lengths were sub-divided into three categories: short-duration ( � 30 min- utes), medium-duration (30 to 60 minutes), and long-duration ( > 60 minutes). Similarly, the duration of the exercise programmes was classified into short-term ( � 8 weeks), medium-term ( > 8 weeks to � 16 weeks), and long-term ( > 16 weeks), providing a comprehensive framework for our systematic analysis. Fig 5. Egger’s test. https://doi.org/10.1371/journal.pone.0303594.g005 Table 2. Subgroup analysis of an exercise intervention for depressive symptoms in middle-aged and older adults. Adjustment variables Subgroup Heterogeneity test Sample size SMD [95%CI] P I 2 (%) Collective 0.65 0% 600 -0.36[-0.64,-0.08] Individual 394 -0.45[0.73, -0.17] Type of exercise Balance Series 0.64 0% 585 -0.41[-0.62,-0.20] Vitality Aerobic Series 242 -0.48[-1.28,0.33] Strength Building Series 110 -0.23[-0.70,0.24] Interactive technology fitness 57 -0.70[-1.23,-0.16] Exercise session lengths short-duration 0.75 0% 40 -0.68[-1.32,-0.04] medium-duration 364 -0.50[-0.80,-0.20] long-duration 311 -0.39[-0.81,0.03] Duration of the exercise programmes short-term 0.38 0% 97 -0.69[-1.10, -0.28] medium-term 501 -0.34[-0.63, -0.04] long-term 396 -0.40[-0.75, -0.06] https://doi.org/10.1371/journal.pone.0303594.t002 PLOS ONE A META analysis of the effects of exercise interventions on elderly patients with depression PLOS ONE | https://doi.org/10.1371/journal.pone.0303594 January 9, 2025 13 / 23"
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "c813e1b2-966b-4f73-9fba-45aa80555d2b:1",
+        "sourceId": "pdf:79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2:10-10:3198",
+        "studyId": "10.1371/journal.pone.0229783",
+        "objective": "Na Tabela 3 extraia médias de Pain em Week 24 para Knee OA, separando a subamostra de 24 semanas da de 48 semanas, com IC e n específico. Não confunda médias, medianas, linha Week 48, Hip OA ou n total da subamostra.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "Pain",
+            "page": 10,
+            "quote": "may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical"
+          },
+          "group": {
+            "raw": "Knee OA",
+            "page": 10,
+            "quote": "may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical"
+          },
+          "timepoint": {
+            "raw": "Week 24",
+            "page": 10,
+            "quote": " = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10"
+          },
+          "value": {
+            "raw": "3.1",
+            "page": 10,
+            "quote": "may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical"
+          },
+          "denominator": {
+            "raw": "301",
+            "page": 10,
+            "quote": "may represent a viable alternative for patients without access to or not interested in participating in traditional face to face Table 3. Pain and physical function at baseline and follow-up. Time Mean (95% CI) Median (IQR) Mean (95% CI) Median (IQR) 24-week sub-sample (n = 499) Knee OA (n = 301) Hip OA (n = 198) Pain Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical"
+          },
+          "unit": {
+            "raw": "Numerical Rating Scale (NRS 0–10)",
+            "page": 10,
+            "quote": "15 (7) Week 48 14.4 (13.1–15.7) 14 (6) 14.9 (13.7–16.2) 15 (5) a Measured using the Numerical Rating Scale (NRS 0–10). https://doi.org/10.1371/journal.pone.0229783.t003 PLOS ONE Long-term effect of digital OA treatment PLOS ONE | https://doi.org/10.1371/journal.pone.0229783 March 4, 2020 10 / 13"
+          },
+          "uncertainty": {
+            "raw": "(2.9–3.4)",
+            "page": 10,
+            "quote": " Baseline 5.6 (5.4–5.8) 6 (2) 5.9 (5.7–6.2) 6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 1"
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "c813e1b2-966b-4f73-9fba-45aa80555d2b",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "c813e1b2-966b-4f73-9fba-45aa80555d2b:2",
+        "sourceId": "pdf:79c0fc7b62a4f20d4f59d5e4babc27164f7a79105df1897b5bb4a284e20723c2:10-10:3198",
+        "studyId": "10.1371/journal.pone.0229783",
+        "objective": "Na Tabela 3 extraia médias de Pain em Week 24 para Knee OA, separando a subamostra de 24 semanas da de 48 semanas, com IC e n específico. Não confunda médias, medianas, linha Week 48, Hip OA ou n total da subamostra.",
+        "measure": "mean",
+        "fields": {
+          "outcome": {
+            "raw": "Pain",
+            "page": 10,
+            "quote": "6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 13.7 (13.2–14.2) 13 (6) 14.2 (13.4–14.9) 13 (6) Week 24 14.3 (13.7–14.8) 14 (6) 14.8 (13.9–15.5) 14 (7) 48-week sub-sample (n = 138) Knee OA (n = 78) Hip OA (n = 60) Pain Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3)"
+          },
+          "group": {
+            "raw": "Knee OA",
+            "page": 10,
+            "quote": "6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 13.7 (13.2–14.2) 13 (6) 14.2 (13.4–14.9) 13 (6) Week 24 14.3 (13.7–14.8) 14 (6) 14.8 (13.9–15.5) 14 (7) 48-week sub-sample (n = 138) Knee OA (n = 78) Hip OA (n = 60) Pain Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3)"
+          },
+          "timepoint": {
+            "raw": "Week 24",
+            "page": 10,
+            "quote": "n = 60) Pain Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3) 3.4 (2.8–3.9) 3 (3) Week 48 3.2 (2.7–3.8) 3 (4) 3.8 (3.1–4.4) 4 (4) Physical function Bas"
+          },
+          "value": {
+            "raw": "2.9",
+            "page": 10,
+            "quote": "6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 13.7 (13.2–14.2) 13 (6) 14.2 (13.4–14.9) 13 (6) Week 24 14.3 (13.7–14.8) 14 (6) 14.8 (13.9–15.5) 14 (7) 48-week sub-sample (n = 138) Knee OA (n = 78) Hip OA (n = 60) Pain Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3)"
+          },
+          "denominator": {
+            "raw": "78",
+            "page": 10,
+            "quote": "6 (2) Week 12 3.4 (3.2–3.7) 3 (3) 3.9 (3.7–4.3) 4 (4) Week 24 3.1 (2.9–3.4) 3 (3) 3.8 (3.4–4.1) 3 (3) Physical function Baseline 10.0 (9.6–10.4) 10 (4) 10.9 (10.4–11.5) 10 (3) Week 12 13.7 (13.2–14.2) 13 (6) 14.2 (13.4–14.9) 13 (6) Week 24 14.3 (13.7–14.8) 14 (6) 14.8 (13.9–15.5) 14 (7) 48-week sub-sample (n = 138) Knee OA (n = 78) Hip OA (n = 60) Pain Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3)"
+          },
+          "unit": {
+            "raw": "Numerical Rating Scale (NRS 0–10)",
+            "page": 10,
+            "quote": "15 (7) Week 48 14.4 (13.1–15.7) 14 (6) 14.9 (13.7–16.2) 15 (5) a Measured using the Numerical Rating Scale (NRS 0–10). https://doi.org/10.1371/journal.pone.0229783.t003 PLOS ONE Long-term effect of digital OA treatment PLOS ONE | https://doi.org/10.1371/journal.pone.0229783 March 4, 2020 10 / 13"
+          },
+          "uncertainty": {
+            "raw": "(2.4–3.5)",
+            "page": 10,
+            "quote": " Baseline 5.7 (5.2–6.1) 6 (3) 5.8 (5.2–6.3) 6 (3) Week 12 3.2 (2.8–3.7) 3 (3) 3.9 (3.3–4.4) 4 (4) Week 24 2.9 (2.4–3.5) 2 (3) 3.4 (2.8–3.9) 3 (3) Week 48 3.2 (2.7–3.8) 3 (4) 3.8 (3.1–4.4) 4 (4) Physical function Baseline 10.3 (9."
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "c813e1b2-966b-4f73-9fba-45aa80555d2b",
+        "extractionWarnings": [],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      },
+      {
+        "id": "52841944-79b6-48ba-af28-999b15eb51b1:1",
+        "sourceId": "pdf:12db05780004e2e9376f4a0f319625d30678180d0c60eeec646583c2b76ff427:13-13:3162",
+        "studyId": "10.1371/journal.pone.0303594",
+        "objective": "Na Tabela 2 extraia SMD, IC e tamanho da amostra do subgrupo medium-term em Duration of the exercise programmes. Não confunda com medium-duration em Exercise session lengths nem com teste de Egger. Preserve o rótulo temporal e sinalize glifos ilegíveis.",
+        "measure": "effect",
+        "fields": {
+          "outcome": {
+            "raw": "depressive symptoms",
+            "page": 13,
+            "quote": "2. Subgroup analysis of an exercise intervention for depressive symptoms in middle-aged and older adults. Adjustment variables Subgroup Heterogeneity test Sample size SMD [95%CI] P I 2 (%) Collective 0.65 0% 600 -0.36[-0.64,-0.08] Individual 394 -0.45[0.73, -0.17] Type of exercise Balance Series 0.64 0% 585 -0.41[-0.62,-0.20] Vitality Aerobic Series 242 -0.48[-1.28,0.33] Strength Building Series 110 -0.23[-0.70,0.24] Interactive technology fitness 57 -0.70[-1.23,-0.16]"
+          },
+          "group": {
+            "raw": "medium-term",
+            "page": 13,
+            "quote": "-0.48[-1.28,0.33] Strength Building Series 110 -0.23[-0.70,0.24] Interactive technology fitness 57 -0.70[-1.23,-0.16] Exercise session lengths short-duration 0.75 0% 40 -0.68[-1.32,-0.04] medium-duration 364 -0.50[-0.80,-0.20] long-duration 311 -0.39[-0.81,0.03] Duration of the exercise programmes short-term 0.38 0% 97 -0.69[-1.10, -0.28] medium-term 501 -0.34[-0.63, -0.04] long-term 396 -0.40[-0.75, -0.06] https://doi.org/10.1371/journal.pone.0303594.t002 PLOS ONE A META"
+          },
+          "timepoint": {
+            "raw": "medium-term",
+            "page": 13,
+            "quote": "-duration 311 -0.39[-0.81,0.03] Duration of the exercise programmes short-term 0.38 0% 97 -0.69[-1.10, -0.28] medium-term 501 -0.34[-0.63, -0.04] long-term 396 -0.40[-0.75, -0.06] https://doi.org/10.1371/journal.pone.0303594.t002 P"
+          },
+          "value": {
+            "raw": "-0.34",
+            "page": 13,
+            "quote": "-0.48[-1.28,0.33] Strength Building Series 110 -0.23[-0.70,0.24] Interactive technology fitness 57 -0.70[-1.23,-0.16] Exercise session lengths short-duration 0.75 0% 40 -0.68[-1.32,-0.04] medium-duration 364 -0.50[-0.80,-0.20] long-duration 311 -0.39[-0.81,0.03] Duration of the exercise programmes short-term 0.38 0% 97 -0.69[-1.10, -0.28] medium-term 501 -0.34[-0.63, -0.04] long-term 396 -0.40[-0.75, -0.06] https://doi.org/10.1371/journal.pone.0303594.t002 PLOS ONE A META"
+          },
+          "denominator": {
+            "raw": "501",
+            "page": 13,
+            "quote": "-0.48[-1.28,0.33] Strength Building Series 110 -0.23[-0.70,0.24] Interactive technology fitness 57 -0.70[-1.23,-0.16] Exercise session lengths short-duration 0.75 0% 40 -0.68[-1.32,-0.04] medium-duration 364 -0.50[-0.80,-0.20] long-duration 311 -0.39[-0.81,0.03] Duration of the exercise programmes short-term 0.38 0% 97 -0.69[-1.10, -0.28] medium-term 501 -0.34[-0.63, -0.04] long-term 396 -0.40[-0.75, -0.06] https://doi.org/10.1371/journal.pone.0303594.t002 PLOS ONE A META"
+          },
+          "unit": {
+            "raw": "SMD",
+            "page": 13,
+            "quote": "2. Subgroup analysis of an exercise intervention for depressive symptoms in middle-aged and older adults. Adjustment variables Subgroup Heterogeneity test Sample size SMD [95%CI] P I 2 (%) Collective 0.65 0% 600 -0.36[-0.64,-0.08] Individual 394 -0.45[0.73, -0.17] Type of exercise Balance Series 0.64 0% 585 -0.41[-0.62,-0.20] Vitality Aerobic Series 242 -0.48[-1.28,0.33] Strength Building Series 110 -0.23[-0.70,0.24] Interactive technology fitness 57 -0.70[-1.23,-0.16]"
+          },
+          "uncertainty": {
+            "raw": "[-0.63, -0.04]",
+            "page": 13,
+            "quote": "0.81,0.03] Duration of the exercise programmes short-term 0.38 0% 97 -0.69[-1.10, -0.28] medium-term 501 -0.34[-0.63, -0.04] long-term 396 -0.40[-0.75, -0.06] https://doi.org/10.1371/journal.pone.0303594.t002 PLOS ONE A META analysis "
+          },
+          "adjustment": {
+            "raw": null,
+            "page": null,
+            "quote": null
+          }
+        },
+        "operationId": "52841944-79b6-48ba-af28-999b15eb51b1",
+        "extractionWarnings": [
+          "Proposta 1 — unidade: a IA selecionou outro trecho literal de apoio. Confira sua relação com o resultado no artigo.",
+          "Página 13 — definição temporal com símbolo ilegível: «> 8 weeks to � 16 weeks». O limite não foi inferido; confira o original.",
+          "Página 13 — definição temporal com símbolo ilegível: «� 30 min». O limite não foi inferido; confira o original.",
+          "Página 13 — definição temporal com símbolo ilegível: «� 8 weeks». O limite não foi inferido; confira o original.",
+          "As definições temporais contêm glifos ilegíveis: “> 8 weeks to � 16 weeks”, “� 30 min” e “� 8 weeks”. Os limites não foram inferidos nem usados como timepoint.",
+          "O denominador 501 é o Sample size publicado para o subgrupo; o trecho não informa se corresponde a participantes com seguimento completo."
+        ],
+        "review": {
+          "status": "pending",
+          "contextConfirmed": false,
+          "missingConfirmed": false,
+          "stamp": "",
+          "reason": ""
+        }
+      }
+    ]
+  },
+  "pilot": {
+    "date": "2026-12-07",
+    "promptVersion": "reading.results.v6-literal-time-intervals",
+    "functionalCommit": "eca4c77d2ff565d011e9e8c9cd0320344fe5d3c3",
+    "deploymentId": "dpl_BFztHXEBDfz5SbTQ3Hdb6P3u263X",
+    "completedCases": [
+      "0229783",
+      "0303594"
+    ],
+    "remainingCases": [],
+    "capture": "Cloud Browser, two preselected failure cases repeated once with identical questions after loading source-only backup; no edits or approvals. Separate from primary round; primary twelve proposals restored/saved/reloaded afterward.",
+    "operations": [
+      {
+        "case": "0229783",
+        "operationId": "c813e1b2-966b-4f73-9fba-45aa80555d2b",
+        "totalTokens": 9055,
+        "costUsd": 0.001177,
+        "rows": 2
+      },
+      {
+        "case": "0303594",
+        "operationId": "52841944-79b6-48ba-af28-999b15eb51b1",
+        "totalTokens": 6360,
+        "costUsd": 0.000844,
+        "rows": 1
+      }
+    ],
+    "totalTokens": 15415,
+    "totalCostUsd": 0.002021,
+    "observedHistoryAudit": {
+      "operationId": "52841944-79b6-48ba-af28-999b15eb51b1",
+      "promptVersion": "reading.results.v6-literal-time-intervals",
+      "model": "gpt-6-luna",
+      "inputTokens": 5840,
+      "outputTokens": 520,
+      "anchorReview": {
+        "status": "completed",
+        "providerId": "resp_06f541544d967d8b016b16bfd659d887d28e32306424cc31a9",
+        "decisions": [
+          {
+            "row": 1,
+            "field": "unit",
+            "raw": "SMD",
+            "fromAnchorId": "p13a8",
+            "candidateIds": [
+              "p13a7"
+            ],
+            "selectedAnchorId": "p13a7"
+          }
+        ]
+      }
+    },
+    "note": "Agreement with AI-assisted visual reference, not independent expert validation. Keep pending. No production release or manuscript handoff."
+  }
+}
