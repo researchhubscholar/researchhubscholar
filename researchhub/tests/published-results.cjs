@@ -41,7 +41,11 @@ assert.equal(grounded.verification,'literal_in_supplied_text');
 const anchors=extraction.resultsSourceAnchors(source);
 assert(anchors.length>=source.pages.length);assert.equal(new Set(anchors.map(a=>a.id)).size,anchors.length);
 for(const anchor of anchors)assert.equal(core.locateField(source,field(anchor.text.slice(0,10),anchor.text,anchor.page),'outcome').state,'located');
-const promptContext=extraction.resultsExtractionPromptContext(context);assert.equal(promptContext.source.pages,undefined);assert.deepEqual(promptContext.anchors,anchors);
+const promptContext=extraction.resultsExtractionPromptContext(context);assert.equal(promptContext.source.pages,undefined);
+assert.deepEqual(promptContext.anchorColumns,['id','page','text']);
+for(const page of source.pages)assert.equal(core.normalizeEvidence(promptContext.anchors.filter(a=>a[1]===page.page).map(a=>a[2]).join(' ')),core.normalizeEvidence(page.text),'Compact blocks preserve all source text in reading order.');
+for(const [id,page,text] of promptContext.anchors){const original=anchors.find(a=>a.id===id);assert.equal(original.page,page);assert(original.text.includes(text.trim()),'Every printed block stays inside the original server citation.');}
+assert.equal(promptContext.scope,require('../lib/research-data/literal-spans.ts').literalFieldSpans(source).scope);
 assert(assist.assistantPrompt('reading',context).includes('"anchors":'));assert(!assist.assistantPrompt('reading',context).includes('"pages":'));
 const nativeFields=Object.fromEntries(core.evidenceFields.map(key=>[key,{raw:null,anchorId:null}]));
 const valueAnchor=anchors.find(a=>a.text.includes('− 3.2'));
@@ -64,7 +68,14 @@ for(const key of ['timepoint','uncertainty'])assert.equal(core.locateField(sourc
 assert.equal(literal.spanSelections.length,2);
 const fieldSchema=schema.properties.recommendations.items.properties.content.properties.results.items.properties.fields.properties;
 for(const key of ['timepoint','uncertainty']){assert.deepEqual(fieldSchema[key].required,['spanId']);assert.equal(fieldSchema[key].additionalProperties,false);assert(!fieldSchema[key].properties.raw);assert(fieldSchema[key].properties.spanId.enum.includes(null));}
-assert(fieldSchema.uncertainty.properties.spanId.enum.includes(selectedCI.id));assert(!fieldSchema.timepoint.properties.spanId.enum.includes(selectedCI.id));
+assert(fieldSchema.uncertainty.properties.spanId.enum.includes(literalBank.uncertainty.indexOf(selectedCI)+1));assert(fieldSchema.uncertainty.properties.spanId.enum.every(x=>x===null||Number.isInteger(x)));
+const indexedOutput=output([clone(literalRow)]);indexedOutput.recommendations[0].content.scope=literalBank.scope;
+indexedOutput.recommendations[0].content.results[0].fields.timepoint={spanId:literalBank.timepoint.indexOf(selectedTime)+1};
+indexedOutput.recommendations[0].content.results[0].fields.uncertainty={spanId:literalBank.uncertainty.indexOf(selectedCI)+1};
+const indexed=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(indexedOutput),context);
+assert.deepEqual(indexed.results,literal.results,'Compact source-bound indexes resolve the same raw, page and citation as canonical IDs.');
+assert.deepEqual(indexed.spanSelections,literal.spanSelections,'Keep canonical span IDs in the audit.');
+for(const scope of [undefined,'another-source']){const stale=clone(indexedOutput);stale.recommendations[0].content.scope=scope;assert.throws(()=>extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(stale),context),/fonte recebida/);}
 for(const badId of [selectedTime.id,'u:foreign-publication:1:1:1']){
  const invalid=clone(literalRow);invalid.fields.uncertainty={spanId:badId};
  const refused=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([invalid])),context);
@@ -73,6 +84,7 @@ for(const badId of [selectedTime.id,'u:foreign-publication:1:1:1']){
 }
 const changedText={...context,source:{...source,pages:source.pages.map(page=>({...page,text:page.text+' Source edited.'}))}};
 assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([literalRow])),changedText).results[0].fields.uncertainty.raw,null,'IDs cannot silently resolve against edited text.');
+assert.throws(()=>extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(indexedOutput),changedText),/fonte recebida/,'Indexes also refuse changed source content.');
 const damagedSource={...source,pages:[{page:1,text:'Subgroup medium-term (> 8 weeks to � 16 weeks), short-term (� 8 weeks). Week 24. Média 3.1 (2.9–3.4), DP = 0.8. Seguimiento a 12 meses; pós-intervenção.'}]};
 const damaged=literalFieldSpans(damagedSource);
 assert(damaged.timepoint.some(span=>span.raw==='medium-term'));assert(damaged.timepoint.some(span=>span.raw==='12 meses'));assert(damaged.timepoint.some(span=>span.raw==='pós-intervenção'));
@@ -86,8 +98,13 @@ assert.throws(()=>extraction.validateResultsExtraction({...context,source:{...so
 const {equivalent}=require('../scripts/evaluate-published-results.cjs'),{outputBudget}=require('../lib/ai/structured-output.ts');
 for(const test of [...require('./fixtures/published-results-corpus.json').cases,...require('./fixtures/published-results-external-corpus-20261207.json').cases]){
  const bank=literalFieldSpans(test.source),ctx={...context,source:test.source,objective:test.objective};
+ const compact=extraction.resultsExtractionPromptContext(ctx);
+ for(const page of test.source.pages)assert.equal(core.normalizeEvidence(compact.anchors.filter(a=>a[1]===page.page).map(a=>a[2]).join(' ')),core.normalizeEvidence(page.text),'Do not remove text to improve the corpus score.');
  for(const row of test.expected)for(const key of ['timepoint','uncertainty'])if(row.fields[key].raw!==null)assert(bank[key].some(span=>equivalent(key,{raw:span.raw},row.fields[key],test.id)),`${test.id}:${key} must have a literal candidate before making a provider call.`);
  assert(outputBudget(assist.assistantPrompt('reading',ctx),extraction.resultsExtractionSchema(assist.assistantJsonSchema,ctx),4000,10000,1000)>=1000,'Keep the existing financial reservation.');
+ const firstPrompt=assist.assistantPrompt('reading',ctx),firstSchema=extraction.resultsExtractionSchema(assist.assistantJsonSchema,ctx);
+ const firstBudget=extraction.resultsExtractionInitialBudget(firstPrompt,firstSchema,4000,10000);
+ assert(firstBudget>=1000&&firstBudget<=1800);assert(Math.ceil((firstPrompt.length+JSON.stringify(firstSchema).length)/3)+firstBudget<=7800,'Leave an estimated 2200 tokens for review without increasing the reservation.');
  for(const key of ['timepoint','uncertainty'])for(const span of bank[key]){assert(span.id.length<=40);assert.equal(core.locateField(test.source,{raw:span.raw,page:span.page,quote:span.quote},key).state,'located');}
 }
 const fabricated=clone(nativeRow);fabricated.fields.outcome={raw:'fabricated outcome',anchorId:valueAnchor.id};
@@ -125,6 +142,7 @@ for(const [id,key,raw,anchorId] of [['0295645','outcome','running pain','p1a7'],
  const rowNumber=id==='0295645'?2:1;
  const initial={results:actual.map(row=>({measure:row.measure,fields:row.fields})),discarded:0,clearedFields:1,verification:'literal_in_supplied_text',rejectedFields:[{row:rowNumber,field:key,reason:'raw_not_in_quote',proposed:{raw,page:test.source.pages[0].page,quote:'Incorrect original anchor'},anchorId}]};
  const untouched=clone(initial),plan=reviewAnchors.planAnchorReview(initial,ctx);assert(plan&&plan.targets.length===1);assert(plan.targets[0].candidates.length<=4);
+ if(id==='0295645')assert(outputBudget(plan.prompt,plan.schema,600,10000-7434-613-500,256)>=256,'The exact previous live input/output usage must now leave room for descriptor review.');
  const target=plan.targets[0],choice={row:target.row,field:target.field,anchorId:target.candidates[0].id};
  const fixed=reviewAnchors.applyAnchorReview(initial,ctx,plan,{decisions:[choice]},'review-provider');
  assert.equal(fixed.results[rowNumber-1].fields[key].raw,raw);assert.equal(fixed.clearedFields,0);assert.equal(fixed.anchorReview.decisions[0].fromAnchorId,anchorId);

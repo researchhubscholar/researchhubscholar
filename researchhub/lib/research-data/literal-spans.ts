@@ -3,7 +3,7 @@ import { normalizeEvidence, type EvidenceSource, type FieldEvidence } from "./ev
 export type LiteralSpanField = "timepoint" | "uncertainty";
 export type LiteralSpan = { id: string; page: number; start: number; end: number; raw: string; kind: string; quote: string };
 export type LiteralSpanIssue = { field: LiteralSpanField; page: number; raw: string; reason: "unreadable_temporal_span" };
-export type LiteralSpanBank = { timepoint: LiteralSpan[]; uncertainty: LiteralSpan[]; issues: LiteralSpanIssue[] };
+export type LiteralSpanBank = { scope: string; timepoint: LiteralSpan[]; uncertainty: LiteralSpan[]; issues: LiteralSpanIssue[] };
 
 // These patterns index printed text. They do not interpret a CI, assign a row,
 // convert units, infer a missing bound or decide whether a number is an SD.
@@ -19,7 +19,13 @@ function citation(text: string, start: number, end: number) {
 }
 
 export function literalFieldSpans(source: EvidenceSource): LiteralSpanBank {
-  const bank: LiteralSpanBank = { timepoint: [], uncertainty: [], issues: [] };
+  // Bind compact per-field indexes to this exact source selection. This is a
+  // stale-context checksum, not an authorization token or a scientific verdict.
+  let a = 2166136261, b = 5381;
+  const scopedText = JSON.stringify([source.id, source.fileHash, source.kind,
+    source.pages.map(page => [page.page, normalizeEvidence(page.text)])]);
+  for (let i = 0; i < scopedText.length; i++) { const ch = scopedText.charCodeAt(i); a = Math.imul(a ^ ch, 16777619); b = Math.imul(b, 33) ^ ch; }
+  const bank: LiteralSpanBank = { scope: `ls1-${(a >>> 0).toString(36)}-${(b >>> 0).toString(36)}`, timepoint: [], uncertainty: [], issues: [] };
   for (const page of source.pages) {
     const text = normalizeEvidence(page.text), seen = new Set<string>();
     // The file digest binds the publication; this suffix also invalidates IDs

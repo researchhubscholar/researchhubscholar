@@ -1,0 +1,52 @@
+{
+  "scope": "Static character counts, not measured provider tokens; source/objectives/references unchanged",
+  "baselineCommit": "ff69bf742de12d1dcfa32bb9abdcfb6453360be6",
+  "cases": [
+    {
+      "case": "0295645",
+      "v6PromptAndSchemaChars": 24996,
+      "v7PromptAndSchemaChars": 17059,
+      "reductionPercent": 31.8
+    },
+    {
+      "case": "0294302",
+      "v6PromptAndSchemaChars": 18789,
+      "v7PromptAndSchemaChars": 12845,
+      "reductionPercent": 31.6
+    },
+    {
+      "case": "0239429",
+      "v6PromptAndSchemaChars": 19455,
+      "v7PromptAndSchemaChars": 13056,
+      "reductionPercent": 32.9
+    },
+    {
+      "case": "0229783",
+      "v6PromptAndSchemaChars": 21422,
+      "v7PromptAndSchemaChars": 13416,
+      "reductionPercent": 37.4
+    },
+    {
+      "case": "0303594",
+      "v6PromptAndSchemaChars": 17495,
+      "v7PromptAndSchemaChars": 12425,
+      "reductionPercent": 29
+    },
+    {
+      "case": "bmc-03790",
+      "v6PromptAndSchemaChars": 17969,
+      "v7PromptAndSchemaChars": 11677,
+      "reductionPercent": 35
+    },
+    {
+      "case": "frontiers-1451345",
+      "v6PromptAndSchemaChars": 21574,
+      "v7PromptAndSchemaChars": 13189,
+      "reductionPercent": 38.9
+    }
+  ],
+  "review": {
+    "v6Chars": 4227,
+    "v7Chars": 3136
+  }
+}
