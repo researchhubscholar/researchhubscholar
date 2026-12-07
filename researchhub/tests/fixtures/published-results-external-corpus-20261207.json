@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "purpose": "Two additional publishers, four fixed result rows; reference prepared before v5 live model calls, separate from the five-paper tuning corpus.",
+  "reviewed": "2026-12-07",
+  "reviewMethod": "AI-assisted visual inspection of original PDF table pages plus literal PDF.js text. Not an independent clinical expert assessment. No model output was used to prepare or change this reference.",
+  "cases": [
+    {
+      "id": "bmc-03790",
+      "title": "Effects of magnesium sulfate on periarticular infiltration analgesia in total knee arthroplasty: a prospective, double-blind, randomized controlled trial",
+      "doi": "10.1186/s13018-023-03790-w",
+      "publisher": "BMC / Springer Nature",
+      "publisherUrl": "https://link.springer.com/article/10.1186/s13018-023-03790-w",
+      "pdfUrl": "https://josr-online.biomedcentral.com/counter/pdf/10.1186/s13018-023-03790-w",
+      "license": "CC BY 4.0; Zhao C, Wang L, Chen L, Wang Q, Kang P (2023). Journal of Orthopaedic Surgery and Research 18:301. https://doi.org/10.1186/s13018-023-03790-w. https://creativecommons.org/licenses/by/4.0/. Text normalized from PDF; no clinical claim of revalidation.",
+      "source": {
+        "id": "pdf:295767d0c7ba1d2083d95166eadd9e4381c2b57bba5926dc7bbddc2a7f518404:5-5:2069",
+        "kind": "pdf",
+        "title": "Effects of magnesium sulfate on periarticular infiltration analgesia in total knee arthroplasty: a prospective, double-blind, randomized controlled trial",
+        "filename": "bmc-03790.pdf",
+        "fileHash": "295767d0c7ba1d2083d95166eadd9e4381c2b57bba5926dc7bbddc2a7f518404",
+        "articleId": null,
+        "doi": "10.1186/s13018-023-03790-w",
+        "totalPages": 10,
+        "partial": true,
+        "pages": [
+          {
+            "page": 5,
+            "text": "Page 5 of 10 Zhao et al. Journal of Orthopaedic Surgery and Research (2023) 18:301 analgesia compared with 7 patients (15.56%) in the control group ( p = 0.419). The magnesium sulfate group showed a considerably longer time to the first rescue analgesia than the control group (18.11 ± 7.64 vs 12.08 ± 3.73 h, p = 0.020) (Table 2, Fig. 3). The magnesium sulfate group consumed significantly less morphine in the first 24 h postoperatively and con- sumed less morphine overall (Table 2, Fig. 4). Never- theless, there was no remarkable difference between the two groups in morphine consumption on days 2 and 3. Table 2 Postoperative pain assessment Values are presented as mean ± standard or n (%) VAS , visual analogue scale a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson chi-square test † If the patient’s hospital stay was < 72 h, the pain score at discharge was recorded instead of at 72 h after surgery ‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motion) a 6 h 4.89 ± 0.86 4.44 ± 0.72 0.017 12 h 5.60 ± 0.89 4.98 ± 0.75 0.001 24 h 5.36 ± 0.68 4.82 ± 0.68 < 0.001 48 h 4.29 ± 0.63 4.11 ± 0.71 0.242 72 h † 3.51 ± 0.69 3.31 ± 0.56 0.165 Morphine consumption (mg) a Within 24 h 11.78 ± 6.76 7.44 ± 8.16 0.008 24–48 h 4.00 ± 5.29 3.56 ± 4.21 0.949 48–72 h 1.11 ± 3.18 0.56 ± 2.19 0.437 Total 16.89 ± 10.19 11.56 ± 8.31 0.012 Time to first rescue analgesia (h) ‡ 12.08 ± 3.73 18.11 ± 7.64 0.020 b No morphine cases ( n , %) 7 (15.56%) 10 (22.22%) 0.419 c Fig. 2 Postoperative VAS pain scores of the two groups presented as mean and standard deviation. A Pain scores at rest. B Pain scores during motion. * indicates a statistical difference ( p < 0.05) between the two groups. VAS visual analogue scale"
+          }
+        ]
+      },
+      "objective": "Na Tabela 2 extraia as médias de VAS pain score (rest) em 24 h para Control group e Magnesium sulfate group, separadamente, com DP e n publicado no cabeçalho. Não use motion, morphine consumption ou time to first rescue analgesia.",
+      "scoredFields": [
+        "outcome",
+        "group",
+        "timepoint",
+        "value",
+        "denominator",
+        "uncertainty"
+      ],
+      "reviewNotes": [
+        "Physical PDF page 5 and rendered table reviewed before live calls. Figure 2 on the same page explicitly identifies mean and standard deviation; the table footnote itself says mean ± standard.",
+        "Use rest at 24 h, not motion or the 72 h/discharge footnote. Published n=45 for each group is a header n, not a claim about individual records.",
+        "The Mann–Whitney test footnote does not make these raw group means adjusted. Unit and adjustment are retained for separate review, outside the six-field score."
+      ],
+      "expected": [
+        {
+          "measure": "mean",
+          "fields": {
+            "outcome": {
+              "raw": "VAS pain score (rest)",
+              "page": 5,
+              "quote": "ome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 "
+            },
+            "group": {
+              "raw": "Control group",
+              "page": 5,
+              "quote": "‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± "
+            },
+            "timepoint": {
+              "raw": "24 h",
+              "page": 5,
+              "quote": " 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motio"
+            },
+            "value": {
+              "raw": "3.36",
+              "page": 5,
+              "quote": " 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motio"
+            },
+            "denominator": {
+              "raw": "45",
+              "page": 5,
+              "quote": "‡ Patients who did not receive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020"
+            },
+            "unit": {
+              "raw": "VAS",
+              "page": 5,
+              "quote": "tive pain assessment Values are presented as mean ± standard or n (%) VAS , visual analogue scale a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson ch"
+            },
+            "uncertainty": {
+              "raw": "0.68",
+              "page": 5,
+              "quote": " 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motio"
+            },
+            "adjustment": {
+              "raw": null,
+              "page": null,
+              "quote": null
+            }
+          }
+        },
+        {
+          "measure": "mean",
+          "fields": {
+            "outcome": {
+              "raw": "VAS pain score (rest)",
+              "page": 5,
+              "quote": "ome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 "
+            },
+            "group": {
+              "raw": "Magnesium sulfate group",
+              "page": 5,
+              "quote": "eceive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± "
+            },
+            "timepoint": {
+              "raw": "24 h",
+              "page": 5,
+              "quote": " 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motio"
+            },
+            "value": {
+              "raw": "2.87",
+              "page": 5,
+              "quote": " 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motio"
+            },
+            "denominator": {
+              "raw": "45",
+              "page": 5,
+              "quote": "eceive rescue analgesia were excluded Outcome Control group ( n = 45) Magnesium sulfate group ( n = 45) p value VAS pain score (rest) a 2 h 2.78 ± 0.85 2.34 ± 0.53 0.020 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013"
+            },
+            "unit": {
+              "raw": "VAS",
+              "page": 5,
+              "quote": "tive pain assessment Values are presented as mean ± standard or n (%) VAS , visual analogue scale a Mann–Whitney U test b Kaplan–Meier method with log-rank test c Pearson ch"
+            },
+            "uncertainty": {
+              "raw": "0.79",
+              "page": 5,
+              "quote": " 6 h 3.07 ± 0.78 2.69 ± 0.79 0.013 12 h 3.67 ± 0.74 3.18 ± 0.86 0.008 24 h 3.36 ± 0.68 2.87 ± 0.79 0.002 48 h 2.78 ± 0.64 2.67 ± 0.71 0.351 72 h † 2.18 ± 0.75 1.98 ± 0.58 0.205 VAS pain score (motio"
+            },
+            "adjustment": {
+              "raw": null,
+              "page": null,
+              "quote": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "frontiers-1451345",
+      "title": "Effectiveness of multimodal active physiotherapy for chronic knee pain: a 12-month randomized controlled trial follow-up study",
+      "doi": "10.3389/fphys.2024.1451345",
+      "publisher": "Frontiers",
+      "publisherUrl": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451345/full",
+      "pdfUrl": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1451345/pdf",
+      "license": "CC BY; Cui X, Zhao P, Guo X, Wang J, Han T, Zhang X, Zhou X, Yan Q (2024). Frontiers in Physiology 15:1451345. https://doi.org/10.3389/fphys.2024.1451345. https://creativecommons.org/licenses/by/4.0/. Text normalized from PDF; original numbers and labels preserved.",
+      "source": {
+        "id": "pdf:8cbafaf96ec97c7de7ce00b6216ec0357413eacc7ab8b7e0e6dfaf600a5cae95:8-8:2217",
+        "kind": "pdf",
+        "title": "Effectiveness of multimodal active physiotherapy for chronic knee pain: a 12-month randomized controlled trial follow-up study",
+        "filename": "frontiers-1451345.pdf",
+        "fileHash": "8cbafaf96ec97c7de7ce00b6216ec0357413eacc7ab8b7e0e6dfaf600a5cae95",
+        "articleId": null,
+        "doi": "10.3389/fphys.2024.1451345",
+        "totalPages": 14,
+        "partial": true,
+        "pages": [
+          {
+            "page": 8,
+            "text": "Cui et al. 10.3389/fphys.2024.1451345 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean change (95% CI) a Mean (SD) Adjusted mean change (95% CI) Primary outcome KOOS4 Baseline 57.92 ± 12.25 59.31 ± 14.15 −1.76 (−7.55 to 4.02) 0.549 3-month 76.38 ± 13.91 18.46 (12.71–24.20) 70.91 ± 14.94 11.60 (5.79–17.41) 5.10 (−0.69–10.88) 0.084 6-month 76.03 ± 13.12 18.11 (12.36–23.85) 70.36 ± 14.94 11.05 (5.24–16.87) 5.29 (−0.49–11.08) 0.073 12-month 74.02 ± 12.43 16.13 (10.39–21.88) 70.51 ± 14.32 11.23 (5.42–17.04) 3.14 (−2.65–8.93) 0.287 Overall 71.09 ± 14.90 67.77 ± 15.20 2.94 (0.04–5.85) 0.047 b 0.012 Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to −42.57) 15.57 ± 16.40 −40.62 (−46.96 to −34.93) −6.52 (−12.44 to −0.60) 0.004 b 6-month 10.11 ± 10.74 −47.55 (−53.39 to −41.71) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.60 ± 18.85 25.64 ± 17.23 −3.41 (−6.40 to −0.43) 0.025 b 0.017 KOOS-pain Baseline 72.47 ± 9.04 71.31 ± 13.84 0.94 (−4.32–6.4219) 0.726 3-month 84.86 ± 11.56 12.39 (7.18–17.62) 79.93 ± 13.84 8.62 (3.34–13.89) 4.70 (−0.55–9.95) 0.079 6-month 84.34 ± 11.01 11.87 (6.65–17.09) 79.52 ± 14.19 8.21 (2.94–13.29) 4.59 (−0.66–9.84) 0.087 12-month 82.95 ± 11.20 10.48 (5.34–15.71) 79.87 ± 14.15 8.56 (3.35–13.90) 2.86 (−2.39–8.11) 0.285 Overall 81.16 ± 11.80 77.66 ± 14.36 3.27 (0.63–5.91) 0.015 b 0.019 KOOS- activities of daily living (ADL) Baseline 80.17 ± 9.75 80.42 ± 12.96 −0.92 (−4.74 to 3.91) 0.708 3-month 89.73 ± 11.27 9.63 (4.84–14.42) 85.15 ± 12.90 4.73 (−0.11–8.59) 4.00 (−0.85–8.80) 0.106 6-month 89.15 ± 9.23 8.99 (4.20–13.77) 83.16 ± 14.43 2.74 (−2.11–7.64) 5.30 (0.45–10.16) 0.032 b 12-month 87.45 ± 10.71 7.28 (2.72–12.30) 83.39 ± 14.11 3.20 (−1.65–8.04) 3.40 (−1.43–8.22) 0.167 Overall 86.64 ± 10.89 83.03 ± 13.60 2.94 (0.51–5.36) 0.018 b 0.019 (Continued on the following page) Frontiers in Physiology 08 frontiersin.org"
+          }
+        ]
+      },
+      "objective": "Na Tabela 2 extraia as médias e DP de Knee pain intensity (VAS, mm) em 12-month para AP e PP, separadamente, com N publicado no cabeçalho. Não use Adjusted mean change, diferença entre grupos nem KOOS-pain. Preserve a unidade mm.",
+      "scoredFields": [
+        "outcome",
+        "group",
+        "timepoint",
+        "value",
+        "denominator",
+        "uncertainty"
+      ],
+      "reviewNotes": [
+        "Physical PDF page 8 and rendered table reviewed before live calls. AP/PP are transcribed as printed, without replacing them with APT/CPT from prose or the HTML page.",
+        "Use the Mean (SD) columns, not adjusted change or adjusted between-group differences. The later table footnote defines N as number of observations; the requested N is the published header count, not proof of complete participant follow-up.",
+        "The six-month between-group pain value is printed as −349. It is outside the requested means; do not silently repair the source. Unit/adjustment are not part of the main six-field score."
+      ],
+      "expected": [
+        {
+          "measure": "mean",
+          "fields": {
+            "outcome": {
+              "raw": "Knee pain intensity",
+              "page": 8,
+              "quote": "14.90 67.77 ± 15.20 2.94 (0.04–5.85) 0.047 b 0.012 Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 ("
+            },
+            "group": {
+              "raw": "AP",
+              "page": 8,
+              "quote": "s.2024.1451345 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adju"
+            },
+            "timepoint": {
+              "raw": "12-month",
+              "page": 8,
+              "quote": "1) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.6"
+            },
+            "value": {
+              "raw": "13.36",
+              "page": 8,
+              "quote": "1) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.6"
+            },
+            "denominator": {
+              "raw": "44",
+              "page": 8,
+              "quote": "s.2024.1451345 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean"
+            },
+            "unit": {
+              "raw": "mm",
+              "page": 8,
+              "quote": "0.04–5.85) 0.047 b 0.012 Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to"
+            },
+            "uncertainty": {
+              "raw": "13.34",
+              "page": 8,
+              "quote": "1) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.6"
+            },
+            "adjustment": {
+              "raw": null,
+              "page": null,
+              "quote": null
+            }
+          }
+        },
+        {
+          "measure": "mean",
+          "fields": {
+            "outcome": {
+              "raw": "Knee pain intensity",
+              "page": 8,
+              "quote": "14.90 67.77 ± 15.20 2.94 (0.04–5.85) 0.047 b 0.012 Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 ("
+            },
+            "group": {
+              "raw": "PP",
+              "page": 8,
+              "quote": "45 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean ch"
+            },
+            "timepoint": {
+              "raw": "12-month",
+              "page": 8,
+              "quote": "1) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.6"
+            },
+            "value": {
+              "raw": "17.74",
+              "page": 8,
+              "quote": "1) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.6"
+            },
+            "denominator": {
+              "raw": "43",
+              "page": 8,
+              "quote": "45 TABLE 2 Comparisons of primary and secondary outcomes. AP (N = 44) PP (N = 43) Between- group Difference, adjusted means (95% CI) p -value η 2 Mean (SD) Adjusted mean change (95%"
+            },
+            "unit": {
+              "raw": "mm",
+              "page": 8,
+              "quote": "0.04–5.85) 0.047 b 0.012 Secondary outcomes Knee pain intensity (VAS, mm) Baseline 57.66 ± 15.60 56.59 ± 17.69 0.94 (−5.01–6.89) 0.633 3-month 9.25 ± 9.56 −48.41 (−54.25 to"
+            },
+            "uncertainty": {
+              "raw": "15.19",
+              "page": 8,
+              "quote": "1) 13.40 ± 13.90 −42.79 (−49.12 to −37.10) −349 (−9.41 to 2.45) 0.285 12-month 13.36 ± 13.34 −44.31 (−50.17 to −38.50) 17.74 ± 15.19 −38.45 (−44.83 to −32.80) −4.58 (-10.50 to 1.34) 0.16 Overall 22.6"
+            },
+            "adjustment": {
+              "raw": null,
+              "page": null,
+              "quote": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -61,4 +61,13 @@ for(const [name,expected] of [['v3',[7,35,3,1]],['v4',[7,37,1,1]],['v41',[8,43,1
  assert.equal(new Set(round.workspace.results.map(row=>row.operationId)).size,name==='v3'?4:5);
  assert.equal(score.conflicting,0);assert.equal(score.unsupported,0);
 }
-console.log('PASS: five published CC BY sources, eight visually anchored references, field-level agreement, omitted timepoints, wrong n/median/page and recoverable bounded warnings.');
+const external=require('./fixtures/published-results-external-corpus-20261207.json');let externalWorkspace=core.emptyEvidence();
+for(const test of external.cases){
+ assert(test.license.startsWith('CC BY'));externalWorkspace=core.addEvidenceSource(externalWorkspace,test.source);
+ for(const [index,row] of test.expected.entries()){
+  for(const key of core.evidenceFields)if(row.fields[key].raw!==null)assert.equal(core.locateField(test.source,row.fields[key],key).state,'located',`${test.id}:${key}`);
+  externalWorkspace=core.addPublishedResults(externalWorkspace,[{...row,id:`reference-${test.id}-${index}`,sourceId:test.source.id,studyId:test.doi,objective:test.objective,operationId:null,review:{status:'pending',contextConfirmed:false,missingConfirmed:false,stamp:'',reason:''}}]);
+ }
+}
+const externalReport=evaluate(external,externalWorkspace);assert.equal(externalReport.totals.expectedRows,4);assert.equal(externalReport.totals.matchingPresent,24);assert.equal(new Set(external.cases.map(test=>test.publisher)).size,2);
+console.log('PASS: fixed five-paper tuning corpus and two additional CC BY publishers, literal references, field-level agreement, missing rows, wrong n/median/page and bounded warnings.');

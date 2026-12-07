@@ -3,7 +3,7 @@ import type { AssistantOutput } from "../ai/assist";
 import { evidenceFields, evidenceMeasures, emptyField, locateField, normalizeEvidence, validEvidenceSource, validFieldEvidence,
   type EvidenceSource, type EvidenceValues, type PublishedResult } from "./evidence";
 
-export const resultsExtractionVersion = "reading.results.v4.1-complete-targets";
+export const resultsExtractionVersion = "reading.results.v5-bounded-anchor-review";
 export type ResultsExtractionContext = { task: "results_extraction"; source: EvidenceSource; objective: string; publishedArticleConfirmed: true };
 export function isResultsExtraction(value: unknown): value is ResultsExtractionContext {
   return !!value && typeof value === "object" && "task" in value && value.task === "results_extraction";
@@ -77,7 +77,8 @@ export function normalizeResultsExtractionOutput(value: unknown): AssistantOutpu
 }
 
 export type RejectedExtractionField = { row: number; field: typeof evidenceFields[number]; reason: string; proposed: EvidenceValues[typeof evidenceFields[number]]; anchorId?: string | null };
-export type GroundedExtraction = { results: { measure: PublishedResult["measure"]; fields: EvidenceValues }[]; discarded: number; clearedFields: number; verification: "literal_in_supplied_text"; rejectedFields?: RejectedExtractionField[] };
+export type AnchorReviewAudit = { status: "completed" | "skipped_budget" | "skipped_deadline" | "failed"; providerId?: string; decisions: { row: number; field: "outcome" | "unit"; raw: string; fromAnchorId: string; candidateIds: string[]; selectedAnchorId: string | null }[] };
+export type GroundedExtraction = { results: { measure: PublishedResult["measure"]; fields: EvidenceValues }[]; discarded: number; clearedFields: number; verification: "literal_in_supplied_text"; rejectedFields?: RejectedExtractionField[]; anchorReview?: AnchorReviewAudit };
 export function groundResultsExtraction(output: AssistantOutput, context: ResultsExtractionContext): GroundedExtraction {
   if (output.recommendations.length !== 1 || output.recommendations[0].targetField !== "reportedResults") throw Error("Formato da extração de resultados inválido.");
   const payload = JSON.parse(output.recommendations[0].content);
@@ -126,6 +127,13 @@ export function extractionVerificationWarnings(extraction: GroundedExtraction, l
   });
   if (extraction.discarded) warnings.push(es ? `${extraction.discarded} propuesta(s) descartada(s): estructura, valor sin apoyo literal o duplicación. Revise la fuente.`
     : `${extraction.discarded} proposta(s) descartada(s): estrutura, valor sem apoio literal ou duplicação. Confira a fonte.`);
+  for (const decision of extraction.anchorReview?.decisions || []) if (decision.selectedAnchorId) {
+    warnings.push(es ? `Propuesta ${decision.row} — ${labels[evidenceFields.indexOf(decision.field)]}: la IA seleccionó otro fragmento literal de apoyo. Verifique su relación con el resultado en el artículo.`
+      : `Proposta ${decision.row} — ${labels[evidenceFields.indexOf(decision.field)]}: a IA selecionou outro trecho literal de apoio. Confira sua relação com o resultado no artigo.`);
+  }
+  if (extraction.anchorReview && extraction.anchorReview.status !== "completed") warnings.push(es
+    ? "La segunda verificación del fragmento no se completó. Los campos sin apoyo siguen vacíos."
+    : "A segunda conferência do trecho não foi concluída. Os campos sem apoio continuam vazios.");
   return warnings;
 }
 

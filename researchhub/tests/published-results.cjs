@@ -79,6 +79,28 @@ const literalHeader={measure:'mean',fields:{...core.emptyEvidenceValues(),value:
 assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([literalHeader])),headerContext).results[0].fields.denominator.raw,'301');
 const badQuote=clone(literalHeader);badQuote.fields.denominator=field('301','First cohort ... Knee OA (n = 301).');
 assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([badQuote])),headerContext).rejectedFields[0].reason,'quote_not_literal');
+const reviewAnchors=require('../lib/research-data/anchor-review.ts'), corpus=require('./fixtures/published-results-corpus.json');
+for(const [id,key,raw,anchorId] of [['0295645','outcome','running pain','p1a7'],['0239429','unit','OR','p7a5']]){
+ const test=corpus.cases.find(c=>c.id===id),ctx={...context,source:test.source,objective:test.objective};
+ const actual=require('./fixtures/published-results-live-pilot-20261206-v41.json').workspace.results.filter(row=>row.sourceId===test.source.id);
+ const rowNumber=id==='0295645'?2:1;
+ const initial={results:actual.map(row=>({measure:row.measure,fields:row.fields})),discarded:0,clearedFields:1,verification:'literal_in_supplied_text',rejectedFields:[{row:rowNumber,field:key,reason:'raw_not_in_quote',proposed:{raw,page:test.source.pages[0].page,quote:'Incorrect original anchor'},anchorId}]};
+ const untouched=clone(initial),plan=reviewAnchors.planAnchorReview(initial,ctx);assert(plan&&plan.targets.length===1);assert(plan.targets[0].candidates.length<=4);
+ const target=plan.targets[0],choice={row:target.row,field:target.field,anchorId:target.candidates[0].id};
+ const fixed=reviewAnchors.applyAnchorReview(initial,ctx,plan,{decisions:[choice]},'review-provider');
+ assert.equal(fixed.results[rowNumber-1].fields[key].raw,raw);assert.equal(fixed.clearedFields,0);assert.equal(fixed.anchorReview.decisions[0].fromAnchorId,anchorId);
+ assert.equal(core.locateField(ctx.source,fixed.results[rowNumber-1].fields[key],key).state,'located');
+ for(let index=0;index<initial.results.length;index++)for(const fieldKey of core.evidenceFields)if(index!==rowNumber-1||fieldKey!==key)assert.deepEqual(fixed.results[index].fields[fieldKey],initial.results[index].fields[fieldKey],'No accepted descriptor or numeric field may be replaced');
+ assert.deepEqual(initial,untouched);assert(extraction.extractionVerificationWarnings(fixed,'pt-BR').some(w=>w.includes('outro trecho literal')));
+ assert.throws(()=>reviewAnchors.applyAnchorReview(initial,ctx,plan,{decisions:[choice,{...choice}]}),/invalid/,'Oversized or duplicate decisions are refused');
+ const unknown=reviewAnchors.applyAnchorReview(initial,ctx,plan,{decisions:[{...choice,anchorId:'p999a999'}]});assert.equal(unknown.results[rowNumber-1].fields[key].raw,null);
+ assert.throws(()=>reviewAnchors.applyAnchorReview(initial,{...ctx,source:{...ctx.source,pages:ctx.source.pages.map((page,i)=>({...page,text:page.text+(i===0?' Changed source.':'')}))}},plan,{decisions:[choice]}),/stale/);
+ const skipped=reviewAnchors.anchorReviewUnfinished(initial,plan,'skipped_budget');assert.deepEqual(skipped.results,initial.results);assert.equal(skipped.anchorReview.status,'skipped_budget');
+ const valueMistake=clone(initial);valueMistake.rejectedFields[0].field='value';assert.equal(reviewAnchors.planAnchorReview(valueMistake,ctx),null,'Numbers cannot be reanchored through descriptor review');
+ const groupMistake=clone(initial);groupMistake.rejectedFields[0].field='group';assert.equal(reviewAnchors.planAnchorReview(groupMistake,ctx),null,'Group labels cannot move to a different table block');
+ const invented=clone(initial);invented.rejectedFields[0].proposed.raw='fabricated-label-absent-from-source';assert.equal(reviewAnchors.planAnchorReview(invented,ctx),null);
+ const discarded=clone(initial);discarded.discarded=1;assert.equal(reviewAnchors.planAnchorReview(discarded,ctx),null,'Do not attach proposals after row indices have shifted');
+}
 const duplicated=extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([native.recommendations[0].content.results[0],native.recommendations[0].content.results[0]])),context);
 assert.equal(duplicated.results.length,1);assert.equal(duplicated.discarded,1);
 assert.equal(extraction.groundResultsExtraction(extraction.normalizeResultsExtractionOutput(output([])),context).results.length,0);

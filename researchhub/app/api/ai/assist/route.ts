@@ -1,5 +1,6 @@
 import { normalizeEvidence } from "@/lib/research-data/evidence";
 import { isResultsExtraction, resultsExtractionSchema, normalizeResultsExtractionOutput, groundResultsExtraction, resultsExtractionVersion, extractionVerificationWarnings } from "@/lib/research-data/extraction";
+import { planAnchorReview, applyAnchorReview, anchorReviewUnfinished, type AnchorReviewResponse } from "@/lib/research-data/anchor-review";
 import { ideaTranslationSource, validateIdeaTranslation } from "@/lib/ideas/translation";
 import { localizeAIError } from "@/lib/ai/localized-output";
 import { languageInstruction, requestOutputLanguage } from "@/lib/ai/language";
@@ -198,7 +199,30 @@ if(!isAssistantOutput(validatedOutput)){
 }
 output=validatedOutput;
 if(input.feature==="reading" && isResultsExtraction(input.context)){
- const checked=groundResultsExtraction(output,input.context);
+ let checked=groundResultsExtraction(output,input.context);
+ const review=planAnchorReview(checked,input.context);
+ if(review){
+  if(deadline-Date.now()<10_000)checked=anchorReviewUnfinished(checked,review,"skipped_deadline");
+  else{
+   let reviewBudget=0;
+   try{reviewBudget=outputBudget(review.prompt,review.schema,600,scholarAI.reservedTokens-i-o-500,256);}
+   catch{checked=anchorReviewUnfinished(checked,review,"skipped_budget");}
+   if(reviewBudget)try{
+    const reviewed=await generateText({model:usedModel.model,reasoning:scholarAI.reasoning,
+     providerOptions:{openai:{...scholarAIProviderOptions.openai,strictJsonSchema:true}},
+     instructions:"Selecione apenas apoio literal para revisão humana. Não altere valores ou dados do estudo.",
+     maxOutputTokens:reviewBudget,maxRetries:0,abortSignal:AbortSignal.timeout(Math.min(modelAttemptTimeoutMs,deadline-Date.now())),
+     output:Output.object({schema:jsonSchema<AnchorReviewResponse>(review.schema)}),prompt:review.prompt});
+    i+=reviewed.usage.inputTokens||0;o+=reviewed.usage.outputTokens||0;
+    metering={inputTokens:i,outputTokens:o,costUsd:estimatedCost(i,o,usedModel.id),providerId:providerResponseId};
+    checked=applyAnchorReview(checked,input.context,review,reviewed.output,reviewed.response.id);
+   }catch(error){
+    const failed=providerMetering(error);if(failed){i+=failed.inputTokens;o+=failed.outputTokens;}
+    metering={inputTokens:i,outputTokens:o,costUsd:estimatedCost(i,o,usedModel.id),providerId:providerResponseId};
+    checked=anchorReviewUnfinished(checked,review,"failed");
+   }
+  }
+ }
  output.recommendations[0].content=JSON.stringify(checked);
  output.warnings=[...extractionVerificationWarnings(checked,language),...output.warnings].slice(0,8);
 }
